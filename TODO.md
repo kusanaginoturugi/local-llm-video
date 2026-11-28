@@ -14,3 +14,7 @@
 - サムネイル（`video/make_thumbnail.py`）はまだ SD 絵。Live2D にするか決める
 - 第7弾の `meta.py` のクレジット：「Live2D モデル: 四国めたん・ずんだもん（坂本アヒル式）東北ずん子・ずんだもんプロジェクト公式ショップ」
   （`characters.md` の「見た目」）
+
+## 第7弾（抜粋版）：HumanLM の架空読者会
+
+- 台本の初稿まで（`episodes/ep07/build_script.py`）。続きは `episodes/ep07/notes.md` の「残り」

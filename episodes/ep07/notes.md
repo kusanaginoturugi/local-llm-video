@@ -181,9 +181,27 @@
 - 第7弾から、めたんとずんだもんは Live2D（つむぎは SD 絵のまま）。公開前に、公式ショップのモデルの利用条件を問い合わせるか決める（TODO.md）。
 - 締め案：人間の仕事は、アイデアと「読む価値があるか」の判断だけ。冒頭の「未読の人は見ないで」とつながる。
 
-## 残り
+## 残り（2026-11-28 夜の時点。再開はここから）
 
-- v2 の結果（推移表、v1 との比べ、REASON）
-- agy に頼んでから HumanLM が動くまでの時間
-- humanlm-opinion の README・LICENSE・パスの直書き（agy に依頼済み、v2 のあと）
-- 抜粋版の台本（`build_script.py`）、演出、画面（推移のグラフ、三層の図、run.py の先頭）
+済み：抜粋版の台本の初稿（`build_script.py` → `script.tsv`、160 行・14 分見込み）、`run.py` の実録（`demo/rec/`）、読者会 v1〜v7 と締めの聞き直し、humanlm-opinion の公開（README・LICENSE・パスの直し込み）。
+
+次にやること（抜粋版）：
+
+1. 台本を通しで読んで、口調と間を直す（制作者と）。長さが気になれば #7 か #10（v5・v6 をまとめる）を削る
+2. `screens.tsv`・`direction.tsv`（第7弾から Live2D の react 名。`characters.md` の「見た目」）・`build_direction.py`
+3. `slides.py` の画面：HF のページ、「できんの？」の押し問答、三層の図（人間 → Claude → Gemini → HumanLM）、`run.py` の先頭（uv のスクリプト形式）と実録（`demo/rec/run-ja.jsonl` を termrec で動画に）、
+   ペルソナ、推移表（v1 全員 4、v2〜v6 の振り子、v7 の期待値のグラフ。章名は伏せて番号だけ）、確率の説明（p1〜p5 の棒）、本音タイム
+4. `dict.tsv`（HumanLM、Gemini、bitsandbytes、transformers、uv、ダンチェッカー、ヴィクター・ハント など）、`meta.py`（概要欄の先頭にネタバレの注意、humanlm-opinion のリンク、Live2D のクレジット）
+5. 合成と確認：`voice/synth.py`、`voice/check.py`、`video/render.py --preview`
+
+あとで：
+
+- 完全版（v7 の結果で中継。3 人の声の配役、司会めたん、章ごとのチャプター、長さ 35〜40 分）
+- agy に頼んでから HumanLM が動くまでの時間（制作者に聞く。モデルのダウンロードは 17:02 ごろ、`run.py` は 17:10）
+- Live2D の利用条件の問い合わせ（TODO.md）
+
+材料の場所：
+
+- 読者会の結果：`~/src/humanlm-opinion/bookclub_hoshi_full_v1.md`〜`_v7.md`、`bookclub_wrapup_v7.md`（git に入れない）。完全版の土台は v7
+- 経緯の原記録：`~/.claude/projects/-home-onoue-src-summa/c636ea78-….jsonl`（Claude Code のセッションログ）
+- agy は tmux の pair-summa-4a74 の右ペイン。指示は `agy-send -t %0`
