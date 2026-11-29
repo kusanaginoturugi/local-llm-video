@@ -56,11 +56,8 @@ SLIDES = {
     1: title("ローカル LLM で遊ぼう 第7弾", "人間を演じる AI で、架空の読者会"),
     4: big("後半で、ある SF 小説の話が出ます（核心には触れません）"),
     # 2. 人間を演じる AI
-    10: bullets("HumanLM（snap-stanford/humanlm-opinion）", [
-        "スタンフォードの人たちが出したモデル",
-        "手伝う側ではなく、人間（ユーザー）の側を演じる",
-        "元は Qwen3-8B",
-    ]),
+    # 2026-11-29 に chromium --headless --force-dark-mode で撮った（1600×900）
+    10: image("hf-humanlm.png"),
     12: table("ふつうの LLM と HumanLM", ["", "ふつうの LLM", "HumanLM"], [
         ["役", "アシスタント", "人間（ユーザー）"],
         ["すること", "聞かれたら答える", "質問する・文句を言う・感想を書く"],

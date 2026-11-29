@@ -212,7 +212,7 @@
 
 - `build_direction.py` → `screens.tsv`・`direction.tsv`（Live2D の react、間、ミオ・ユカは react なし）。
 - `slides.py`：56 枚。読者の台詞は画面では出力そのまま（途中は「……」で省く）、台本の読み上げは読点を足したまま。
-  HumanLM の紹介（10 行）は今は文字のカード。Hugging Face のページの画面写真に替えるかは未定。
+  HumanLM の紹介（10 行）は Hugging Face のモデルページの画面写真（`slides/hf-humanlm.png`、ヘッドレスの chromium でダークモード）。
 - `demo/charts.py` → `slides/v1-all4.png`（全部 4 の表）、`v3-grumpy.png`（飲み会で不機嫌に）、`v7-final.png`（期待値）。章は番号だけ。
 - `demo/rec/run-ja.mp4`：`run-ja.jsonl` を `video/termrec.py render --speed 1 --hold 4` で動画にしたもの（20.2 秒）。
 - 合成前の確認：`render.py --still` は音声のタイムラインが要るので、スライドだけは `render.draw_slide` を直接呼んで描いた（meta.py がまだないので空で渡した）。
