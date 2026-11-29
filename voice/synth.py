@@ -49,6 +49,9 @@ SPEAKERS = {
     # 第3弾のデモで voice-chat に話しかける役（冥鳴ひまり）。解説の 2 人と聞き分けやすいよう別の声にし、中央から鳴らす
     "ひまり": {"slug": "himari", "id": 14, "speedScale": 1.0, "pan": 0.0, "sing_id": 3014},
     "つむぎ": {"slug": "tsumugi", "id": 8, "speedScale": 1.0, "pan": 0.0},
+    # 第7弾の読者会で HumanLM が演じる読者（2026-11-29 のオーディションで決定）。話し言葉なので速めにする
+    "ミオ": {"slug": "mio", "id": 99, "speedScale": 1.2, "pan": 0.0},  # 離途。進化生物学の院生
+    "ユカ": {"slug": "yuka", "id": 16, "speedScale": 1.4, "pan": 0.0},  # 九州そら。ハード SF が苦手な人
     # 番外編の落語の出囃子・追い出し太鼓。声は合成せず、direction.tsv の sound 列の wav をそのまま鳴らす
     "お囃子": {"slug": "ohayashi", "id": None, "speedScale": 1.0, "pan": 0.0},
 }
