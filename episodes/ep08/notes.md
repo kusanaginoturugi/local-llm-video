@@ -35,4 +35,4 @@
 
 - 動画・サムネイル・概要欄・字幕は `episodes/ep08/out/video/` に生成済み（`.gitignore` 対象）。
 - YouTube 公開後に `README.md` の第8弾 URL と次回以降の `meta.py` の「これまでの回」へ URL を反映する。
-- 関連ツール `~/src/kandinsky-imagesr` を GitHub に公開した場合は、`episodes/ep08/meta.py` の「■ リンク」にもリポジトリ URL を足せる。
+- 関連ツール `~/src/kandinsky-imagesr` は https://github.com/kusanaginoturugi/kandinsky-imagesr として公開し、`episodes/ep08/meta.py` と `README.md` にリンクを反映済み。

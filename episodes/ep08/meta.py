@@ -1,6 +1,7 @@
 """第8弾の概要欄とサムネイル。"""
 
 REPO = "https://github.com/kusanaginoturugi/local-llm-video"
+TOOL_REPO = "https://github.com/kusanaginoturugi/kandinsky-imagesr"
 MODEL = "https://huggingface.co/kandinskylab/Kandinsky-ImageSR-2.0-GGUF"
 
 THUMBNAIL = {
@@ -25,6 +26,7 @@ def description(chapters):
         *chapters,
         "",
         "■ リンク",
+        f"作った CLI と Web デモ（kandinsky-imagesr）: {TOOL_REPO}",
         f"Kandinsky-ImageSR-2.0-GGUF: {MODEL}",
         f"台本と演出のメモ: {REPO}/tree/main/episodes/ep08",
         "",

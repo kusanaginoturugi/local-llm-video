@@ -50,6 +50,7 @@ YouTube の解説動画シリーズ「ローカル LLM で遊ぼう」を作る�
   - 候補の噺、権利、LLM で現代語訳を試した結果、決めたことは `episodes/sp01/notes.md`
 
 - 第8弾：GGUF なのに動かない！？ Kandinsky ImageSR 2.0 で爆速超解像（`episodes/ep08/`）
+  - 作った CLI と Web デモ（kandinsky-imagesr）: https://github.com/kusanaginoturugi/kandinsky-imagesr
   - 台本は `episodes/ep08/build_script.py`、演出と章は `episodes/ep08/build_direction.py` から生成する
   - 比較スライドは `demo/make_demo_images.py` で CC0 背景写真 `assets/bg/rgb_desk.jpg` を `256×256` に縮小し、`Kandinsky-ImageSR-2.0-GGUF` で実際に `×4` 超解像（`1024×1024`）した実測出力から生成している
   - 実測値、OOM 回避（自動 CPU offload）、制作メモは `episodes/ep08/notes.md` を参照
