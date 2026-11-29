@@ -208,6 +208,15 @@
   ハント＝物の中身を壊さずに透かして見る装置を作ったイギリスの物理学者（1 章）、ダンチェッカー＝自分の説を曲げずハントとぶつかる生物学者（6 章あたり）。謎の答えには触れない。
   ずんだもん「ヴィクター・ハント、覚えたのだ」が、あとの「主人公は、ヴィクター・ハントなのだ……」の前振り。台本は 148 行。
 
+### 画面と演出（2026-11-29）
+
+- `build_direction.py` → `screens.tsv`・`direction.tsv`（Live2D の react、間、ミオ・ユカは react なし）。
+- `slides.py`：56 枚。読者の台詞は画面では出力そのまま（途中は「……」で省く）、台本の読み上げは読点を足したまま。
+  HumanLM の紹介（10 行）は今は文字のカード。Hugging Face のページの画面写真に替えるかは未定。
+- `demo/charts.py` → `slides/v1-all4.png`（全部 4 の表）、`v3-grumpy.png`（飲み会で不機嫌に）、`v7-final.png`（期待値）。章は番号だけ。
+- `demo/rec/run-ja.mp4`：`run-ja.jsonl` を `video/termrec.py render --speed 1 --hold 4` で動画にしたもの（20.2 秒）。
+- 合成前の確認：`render.py --still` は音声のタイムラインが要るので、スライドだけは `render.draw_slide` を直接呼んで描いた（meta.py がまだないので空で渡した）。
+
 ## 残り（2026-11-28 夜の時点。再開はここから）
 
 済み：抜粋版の台本の初稿（`build_script.py` → `script.tsv`、160 行・14 分見込み）、`run.py` の実録（`demo/rec/`）、読者会 v1〜v7 と締めの聞き直し、humanlm-opinion の公開（README・LICENSE・パスの直し込み）。
