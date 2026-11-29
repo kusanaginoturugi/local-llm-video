@@ -195,6 +195,13 @@
   VOICEVOX は話者を読み込むたびに VRAM が増える（オーディションで十数人読み込んだら 11.9GB まで埋まった）。合成の前に `systemctl --user stop llama.cpp.service` と `docker restart voicevox`。
   終わったら `systemctl --user start llama.cpp.service`。
 
+### スコアの説明を縮めた（2026-11-29）
+
+- 制作者「スコアの部分はあまり面白くないし、よく分からないと思う。省略するか少なくする」→ 台本 166 行 → 144 行（約 12 分の見込み）。
+  - 残した：全員 4 事件（例の数字を真似する）、キャラを濃くした話（ウザい、ジョージ・ハント、壊れたラジオ）、苦手な人が科学の章で下がる、心の中と口が違う（4 割＝78 回中 31 回）
+  - 削った：v2 の「ちゃんと動いた」、v5・v6 の振り子とすごろくの説明、確率で測る説明（p1〜p5、3.9 の例）、技術者の 4.00 が 18 章。結果は「黙って付けさせたら、やっと動いた」のひと言に
+  - 構成の見出しは「10. キャラを濃くする」「11. やっと動く」。slides の「確率の説明（p1〜p5 の棒）」は不要になった
+
 ## 残り（2026-11-28 夜の時点。再開はここから）
 
 済み：抜粋版の台本の初稿（`build_script.py` → `script.tsv`、160 行・14 分見込み）、`run.py` の実録（`demo/rec/`）、読者会 v1〜v7 と締めの聞き直し、humanlm-opinion の公開（README・LICENSE・パスの直し込み）。
@@ -204,7 +211,7 @@
 1. 台本を通しで読んで、口調と間を直す（制作者と）。長さが気になれば #7 か #10（v5・v6 をまとめる）を削る
 2. `screens.tsv`・`direction.tsv`（第7弾から Live2D の react 名。`characters.md` の「見た目」）・`build_direction.py`
 3. `slides.py` の画面：HF のページ、「できんの？」の押し問答、三層の図（人間 → Claude → Gemini → HumanLM）、`run.py` の先頭（uv のスクリプト形式）と実録（`demo/rec/run-ja.jsonl` を termrec で動画に）、
-   ペルソナ、推移表（v1 全員 4、v2〜v6 の振り子、v7 の期待値のグラフ。章名は伏せて番号だけ）、確率の説明（p1〜p5 の棒）、本音タイム
+   ペルソナ、推移表（v1 全員 4、v7 の期待値のグラフ。章名は伏せて番号だけ）、本音タイム
 4. `dict.tsv`（HumanLM、Gemini、bitsandbytes、transformers、uv、ダンチェッカー、ヴィクター・ハント など）、`meta.py`（概要欄の先頭にネタバレの注意、humanlm-opinion のリンク、Live2D のクレジット）
 5. 合成と確認：`voice/synth.py`、`voice/check.py`、`video/render.py --preview`
 
