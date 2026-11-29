@@ -27,6 +27,8 @@ import episode  # noqa: E402
 SLIDES = episode.module("slides").SLIDES
 # 画面の下の空きに出す補足（※）。{行番号: (文, 何行のあいだ出すか)}。番外編から（今の言葉で分かりにくい語の説明）
 NOTES = getattr(episode.module("slides"), "NOTES", {})
+# 会話の吹き出しを、画面の下端からどれだけ上に積むか（px）。第7弾から：Live2D のキャラが下に大きく出て、下の吹き出しが隠れるので
+CHAT_BOTTOM = getattr(episode.module("slides"), "CHAT_BOTTOM", 0)
 META = episode.module("meta")  # 概要欄の文面とリンク
 VOICE = episode.VOICE_OUT
 CHARS = os.path.join(ROOT, "assets", "chars")
@@ -266,7 +268,7 @@ def draw_slide(img, spec, section, elapsed=0):
         for i, (who, text) in enumerate(msgs):
             lines = [l for para in text.split("\n") for l in (wrap(para, f, bw - 60) or [""])]
             blocks.append((i, who, lines, 40 + len(lines) * 52 + 30))
-        y = y1 - 30
+        y = y1 - 30 - CHAT_BOTTOM
         for i, who, lines, h in reversed(blocks):
             if y - h < y0 + 80:
                 # いちばん新しい発言が長すぎるときは、入るところまで出して「…」で切る
