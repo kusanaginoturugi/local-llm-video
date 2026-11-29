@@ -49,7 +49,12 @@ YouTube の解説動画シリーズ「ローカル LLM で遊ぼう」を作る�
   - 台本は `build_script.py`、演出と章は `build_direction.py` から生成する。出囃子と追い出し太鼓は `demo/debayashi.py`（ホルスト「木星」より）
   - 候補の噺、権利、LLM で現代語訳を試した結果、決めたことは `episodes/sp01/notes.md`
 
-第1〜3弾の制作には Claude Code、画面の撮影には Claude in Chrome を使用しました。第4弾の台本・記事・検証・動画の組み立てには Codex GPT-6-Sol、第5・6弾には Claude Code（Claude Opus 5.5）を使用しました。
+- 第8弾：GGUF なのに動かない！？ Kandinsky ImageSR 2.0 で爆速超解像（`episodes/ep08/`）
+  - 台本は `episodes/ep08/build_script.py`、演出と章は `episodes/ep08/build_direction.py` から生成する
+  - 比較スライドは `demo/make_demo_images.py` で CC0 背景写真 `assets/bg/rgb_desk.jpg` を `256×256` に縮小し、`Kandinsky-ImageSR-2.0-GGUF` で実際に `×4` 超解像（`1024×1024`）した実測出力から生成している
+  - 実測値、OOM 回避（自動 CPU offload）、制作メモは `episodes/ep08/notes.md` を参照
+
+第1〜3弾の制作には Claude Code、画面の撮影には Claude in Chrome を使用しました。第4弾の台本・記事・検証・動画の組み立てには Codex GPT-6-Sol、第5・6弾には Claude Code（Claude Opus 5.5）、第8弾の環境構築・Web デモ・台本・演出・動画の組み立てには Gemini（Antigravity）を使用しました。
 
 ## 構成
 

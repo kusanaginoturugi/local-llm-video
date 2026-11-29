@@ -1,0 +1,78 @@
+no	speaker	style	intonation	speed	gap	motion	react	sound	yomi	kana	memo
+1	めたん						pose_microphone				
+2	つむぎ						exp_1+mtnBody_think				
+3	めたん						exp_wink				
+4	ずんだもん					jump	exp_surprise+mtnFace_surprise				
+5	めたん				0.6		exp_sad+mtnFace_sad				
+6	つむぎ				0.15		exp_angry				
+7	めたん						exp_laugh+mtnBody_point				
+8	ずんだもん						exp_laugh+mtnBody_laugh				
+9	めたん						exp_1				
+10	つむぎ						exp_laugh				
+11	めたん				0.4		exp_sad2				
+12	ずんだもん				0.2	shake	exp_surprise2+mtnBody_tremble				
+13	めたん						exp_1+mtnBody_point				
+14	つむぎ						exp_surprise				
+15	めたん						exp_1				
+16	ずんだもん				0.5		exp_surprise+mtnFace_surprise				
+17	つむぎ						exp_laugh2				
+18	ずんだもん				0.2	jump	exp_angry3+mtnBody_angry				
+19	めたん						exp_wink				
+20	めたん						exp_laugh+mtnBody_point				
+21	ずんだもん						pose_Jaw+mtnBody_think				
+22	めたん						exp_1				
+23	つむぎ						exp_surprise2				
+24	めたん						exp_laugh+mtnBody_yes				
+25	ずんだもん						exp_smile				
+26	めたん						exp_1+mtnBody_point				
+27	つむぎ						exp_1+mtnBody_think				
+28	めたん						exp_laugh				
+29	めたん						exp_1				
+30	つむぎ						exp_sad				
+31	めたん						exp_laugh+mtnBody_point				
+32	ずんだもん						exp_laugh+mtnBody_yes				
+33	めたん						exp_1				
+34	ずんだもん				0.25		exp_surprise				
+35	めたん				0.6	shake	exp_sad3+mtnFace_sad				
+36	つむぎ						exp_surprise2+mtnFace_surprise				
+37	めたん						exp_sad2				
+38	ずんだもん						exp_surprise+mtnFace_surprise				
+39	めたん						exp_sad				
+40	つむぎ						exp_angry+mtnBody_no				
+41	めたん						exp_wink				
+42	ずんだもん						pose_Jaw+mtnBody_think				
+43	めたん						exp_1+mtnBody_point				
+44	つむぎ						exp_1+mtnBody_think				
+45	めたん						exp_laugh2+mtnBody_laugh				
+46	ずんだもん				0.2	jump	exp_surprise2+mtnBody_tremble				
+47	めたん						exp_laugh+mtnBody_yes				
+48	つむぎ						pose_peacesign				
+49	めたん						exp_1+mtnBody_point				
+50	ずんだもん				0.4		exp_sad3				
+51	めたん						exp_laugh+mtnBody_point				
+52	つむぎ				0.2		exp_surprise2				
+53	めたん						exp_wink				
+54	ずんだもん				0.2	jump	exp_surprise+mtnFace_surprise				
+55	つむぎ						exp_laugh2+mtnFace_laugh				
+56	めたん						exp_1+mtnBody_point				
+57	ずんだもん						exp_laugh+mtnBody_laugh				
+58	つむぎ						exp_1+mtnBody_yes				
+59	めたん						exp_laugh+mtnBody_point				
+60	つむぎ						exp_laugh				
+61	めたん						exp_1				
+62	ずんだもん						pose_Jaw+mtnBody_think				
+63	めたん						exp_1+mtnBody_point				
+64	つむぎ						exp_laugh2+mtnBody_laugh				
+65	めたん						exp_wink				
+66	ずんだもん						exp_laugh+mtnBody_yes				
+67	めたん						exp_1		長押し=ながおし		
+68	つむぎ						exp_laugh				
+69	めたん						exp_1+mtnBody_point				
+70	ずんだもん						pose_cross				
+71	めたん						exp_laugh				
+72	めたん						exp_laugh+mtnBody_yes				
+73	つむぎ						exp_wink				
+74	ずんだもん					jump	exp_laugh2+mtnBody_laugh				
+75	つむぎ				0.7		pose_pointing				
+76	めたん				0.6		exp_shy				
+77	ずんだもん						exp_smile+mtnBody_wave				

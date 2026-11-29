@@ -1,0 +1,78 @@
+no	section	speaker	screen
+1	1. はじめに	めたん	タイトル
+2	1. はじめに	つむぎ	
+3	1. はじめに	めたん	制作担当の変遷（Claude / Codex → Gemini）
+4	1. はじめに	ずんだもん	
+5	1. はじめに	めたん	
+6	1. はじめに	つむぎ	
+7	1. はじめに	めたん	Kandinsky ImageSR 2.0 GGUF
+8	1. はじめに	ずんだもん	
+9	2. GGUF なのに llama-server で動かない	めたん	Gemini に丸投げした会話
+10	2. GGUF なのに llama-server で動かない	つむぎ	
+11	2. GGUF なのに llama-server で動かない	めたん	
+12	2. GGUF なのに llama-server で動かない	ずんだもん	
+13	2. GGUF なのに llama-server で動かない	めたん	GGUF の中身の違い（LLM vs Diffusion）
+14	2. GGUF なのに llama-server で動かない	つむぎ	
+15	2. GGUF なのに llama-server で動かない	めたん	
+16	2. GGUF なのに llama-server で動かない	ずんだもん	今回 LLM の出番ゼロ
+17	2. GGUF なのに llama-server で動かない	つむぎ	
+18	2. GGUF なのに llama-server で動かない	ずんだもん	
+19	2. GGUF なのに llama-server で動かない	めたん	
+20	3. Kandinsky ImageSR 2.0 の特徴	めたん	Kandinsky ImageSR 2.0 の特徴
+21	3. Kandinsky ImageSR 2.0 の特徴	ずんだもん	
+22	3. Kandinsky ImageSR 2.0 の特徴	めたん	
+23	3. Kandinsky ImageSR 2.0 の特徴	つむぎ	
+24	3. Kandinsky ImageSR 2.0 の特徴	めたん	1 ファイルで ×1 / ×2 / ×4（Q8_0・約 4GB）
+25	3. Kandinsky ImageSR 2.0 の特徴	ずんだもん	
+26	3. Kandinsky ImageSR 2.0 の特徴	めたん	Creativity (0〜8) と自動タイリング
+27	3. Kandinsky ImageSR 2.0 の特徴	つむぎ	
+28	3. Kandinsky ImageSR 2.0 の特徴	めたん	
+29	4. Python と uv で動かす、そして OOM	めたん	専用フォルダと uv sync
+30	4. Python と uv で動かす、そして OOM	つむぎ	
+31	4. Python と uv で動かす、そして OOM	めたん	
+32	4. Python と uv で動かす、そして OOM	ずんだもん	
+33	4. Python と uv で動かす、そして OOM	めたん	
+34	4. Python と uv で動かす、そして OOM	ずんだもん	
+35	4. Python と uv で動かす、そして OOM	めたん	CUDA Out of Memory（VRAM の内訳）
+36	4. Python と uv で動かす、そして OOM	つむぎ	
+37	4. Python と uv で動かす、そして OOM	めたん	
+38	4. Python と uv で動かす、そして OOM	ずんだもん	
+39	4. Python と uv で動かす、そして OOM	めたん	
+40	4. Python と uv で動かす、そして OOM	つむぎ	
+41	5. 自動 CPU offload で 3 秒台に	めたん	自動 CPU offload の仕組み
+42	5. 自動 CPU offload で 3 秒台に	ずんだもん	
+43	5. 自動 CPU offload で 3 秒台に	めたん	
+44	5. 自動 CPU offload で 3 秒台に	つむぎ	
+45	5. 自動 CPU offload で 3 秒台に	めたん	実測タイム（読み込み 1.72 秒 / 推論 3.13 秒）
+46	5. 自動 CPU offload で 3 秒台に	ずんだもん	
+47	5. 自動 CPU offload で 3 秒台に	めたん	
+48	5. 自動 CPU offload で 3 秒台に	つむぎ	
+49	6. 実測：いつもの背景写真を ×4 で蘇らせる	めたん	テスト入力（背景写真を 256×256 に縮小）
+50	6. 実測：いつもの背景写真を ×4 で蘇らせる	ずんだもん	
+51	6. 実測：いつもの背景写真を ×4 で蘇らせる	めたん	実測：256×256 → 1024×1024（×4 比較）
+52	6. 実測：いつもの背景写真を ×4 で蘇らせる	つむぎ	
+53	6. 実測：いつもの背景写真を ×4 で蘇らせる	めたん	400% 拡大比較（タスクバーとケーブル）
+54	6. 実測：いつもの背景写真を ×4 で蘇らせる	ずんだもん	
+55	6. 実測：いつもの背景写真を ×4 で蘇らせる	つむぎ	
+56	6. 実測：いつもの背景写真を ×4 で蘇らせる	めたん	Creativity 1 / 4 / 7 の違い
+57	6. 実測：いつもの背景写真を ×4 で蘇らせる	ずんだもん	
+58	6. 実測：いつもの背景写真を ×4 で蘇らせる	つむぎ	
+59	7. グイグイ動かせる Web デモを作った	めたん	Web デモ（FastAPI + 単一 HTML）
+60	7. グイグイ動かせる Web デモを作った	つむぎ	
+61	7. グイグイ動かせる Web デモを作った	めたん	
+62	7. グイグイ動かせる Web デモを作った	ずんだもん	
+63	7. グイグイ動かせる Web デモを作った	めたん	3 つの比較モード（Split / Loupe / Hold）
+64	7. グイグイ動かせる Web デモを作った	つむぎ	
+65	7. グイグイ動かせる Web デモを作った	めたん	
+66	7. グイグイ動かせる Web デモを作った	ずんだもん	
+67	7. グイグイ動かせる Web デモを作った	めたん	
+68	7. グイグイ動かせる Web デモを作った	つむぎ	
+69	8. まとめ	めたん	まとめ
+70	8. まとめ	ずんだもん	
+71	8. まとめ	めたん	
+72	8. まとめ	めたん	
+73	8. まとめ	つむぎ	
+74	8. まとめ	ずんだもん	
+75	8. まとめ	つむぎ	エンディング
+76	8. まとめ	めたん	
+77	8. まとめ	ずんだもん	次回も見てね
