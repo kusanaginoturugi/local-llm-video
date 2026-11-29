@@ -31,10 +31,12 @@ def ask(n):
     return chat("Gemini に聞いてみた", ASK[:n])
 
 
-# run.py の先頭（uv のスクリプト形式）。~/src/humanlm-opinion/run.py の 1〜9 行目
+# run.py の先頭（uv のスクリプト形式）。~/src/humanlm-opinion/run.py の 1〜9 行目から requires-python を抜いたもの
+# （Live2D のめたんに下の行が隠れるので、1 行でも短くする）
 RUN_HEAD = [
+    "$ uv run run.py",
+    "",
     "# /// script",
-    '# requires-python = ">=3.11,<3.13"',
     "# dependencies = [",
     '#   "torch",',
     '#   "transformers>=4.51.0",',
@@ -42,8 +44,6 @@ RUN_HEAD = [
     '#   "bitsandbytes",',
     "# ]",
     "# ///",
-    "",
-    "$ uv run run.py",
 ]
 
 # 会話の吹き出しを下端から持ち上げる（Live2D のめたん・ずんだもんに隠れないように）
@@ -80,7 +80,7 @@ SLIDES = {
         ["量子化", "bitsandbytes で 4 ビット"],
         ["VRAM", "約 6.3GB（12GB の RTX 4070）"],
     ]),
-    40: code("run.py の先頭（uv のスクリプト形式）", RUN_HEAD, hl=[10]),
+    40: code("run.py の先頭（uv のスクリプト形式）", RUN_HEAD, hl=[0]),
     # 5. 試しのペルソナ
     42: bullets("試しのペルソナ（Gemini 作）", [
         "東京に住む 30〜40 代のエンジニア",

@@ -47,6 +47,7 @@ CHAPTERS = list(range(1, 27))
 
 
 def figure():
+    """下の 4 分の 1 は空けておく（動画では Live2D のめたんとずんだもんが画面の下の角にかぶる）。"""
     fig = plt.figure(figsize=(17.6, 7.48), dpi=100, facecolor=BG)   # SLIDE_BOX（1760×748）
     return fig
 
@@ -54,7 +55,7 @@ def figure():
 def grid(name, title, data):
     """3 人 × 26 章の表。数字を升目に書く（全部 4 が一目で分かるように）。"""
     fig = figure()
-    ax = fig.add_axes([0.17, 0.12, 0.81, 0.7], facecolor=BG)
+    ax = fig.add_axes([0.17, 0.34, 0.81, 0.5], facecolor=BG)
     for r, (who, color) in enumerate(READERS):
         for c, v in enumerate(data[r]):
             hot = v != 4
@@ -66,7 +67,7 @@ def grid(name, title, data):
     ax.set_ylim(0, 3)
     ax.axis("off")
     for c in CHAPTERS:
-        ax.text(c - 0.54, -0.25, str(c), ha="center", va="center", fontsize=13, color=MUTED)
+        ax.text(c - 0.54, -0.2, str(c), ha="center", va="center", fontsize=13, color=MUTED)
     fig.text(0.5, 0.9, title, ha="center", fontsize=30, color=TEXT)
     fig.savefig(OUT / name, facecolor=BG)
     plt.close(fig)
@@ -74,7 +75,7 @@ def grid(name, title, data):
 
 def lines(name, title, data, note="", readers=READERS):
     fig = figure()
-    ax = fig.add_axes([0.06, 0.14, 0.7, 0.68], facecolor=BG)
+    ax = fig.add_axes([0.06, 0.36, 0.7, 0.48], facecolor=BG)
     for (who, color), ys in zip(readers, data):
         ax.plot(CHAPTERS, ys, color=color, linewidth=4, marker="o", markersize=8, label=who)
     ax.set_xlim(0.5, 26.5)
@@ -90,7 +91,7 @@ def lines(name, title, data, note="", readers=READERS):
     for t, (_, color) in zip(leg.get_texts(), readers):
         t.set_color(color)
     if note:
-        fig.text(0.785, 0.3, note, fontsize=17, color=MUTED, va="top", linespacing=1.6)
+        fig.text(0.785, 0.55, note, fontsize=17, color=MUTED, va="top", linespacing=1.6)
     fig.text(0.5, 0.9, title, ha="center", fontsize=30, color=TEXT)
     fig.savefig(OUT / name, facecolor=BG)
     plt.close(fig)
