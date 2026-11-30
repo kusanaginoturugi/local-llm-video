@@ -233,6 +233,16 @@
 - 制作者：「出囃子のネタばらしはいらない」。字幕（15 行）と画面から「ホルスト『木星』より」を消し、「（出囃子）」だけにした。
   概要欄（`meta.py`）の「■ 出囃子と追い出し太鼓」には書いたまま。動画はまだ作り直していない。
 
+## お囃子の音をリポジトリに（2026-11-30）
+
+- 制作者：自宅でリリースしようとしたら、ファイルが足りなかった。
+  `direction.tsv` の sound 列が `out/debayashi/*.wav`（生成物で `.gitignore` の対象）を指していて、ほかの PC では `synth.py` が
+  「音のファイルがありません」で止まる。作り直すには fluidsynth と FluidR3、gaya には VOICEVOX も要り、エンジンの版で声が変わりうる。
+- → 動画で使う 2 つ（`open_yose.wav`、`close_gaya_yose.wav`）を、可逆の FLAC にして `sound/` に入れ、sound 列はそこを指すようにした（約 2MB）。
+  `synth.py` は ffmpeg で読むので FLAC のままでよい。がやの声は VOICEVOX のめたん・ずんだもん・つむぎで、クレジットは本編と同じ。
+- お囃子を作り直したときは、`demo/debayashi.py` と `demo/gaya.py` を流したあと、次で `sound/` に入れ直す：
+  `for f in open_yose close_gaya_yose; do ffmpeg -y -i out/debayashi/$f.wav -c:a flac sound/$f.flac; done`
+
 ## 残っていること
 
 - 画面（`slides.py`）と概要欄（`meta.py`）。`screens.tsv` に画面の案（めくり、詰将棋の盤など）を書いた。

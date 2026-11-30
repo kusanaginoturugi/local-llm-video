@@ -13,7 +13,9 @@ HERE = Path(__file__).parent
 LINES, CHAPTERS = parse()
 STARTS = dict(CHAPTERS)
 NARRATION = {99, 217}  # めたんが語る地の文
-OHAYASHI = {15: "out/debayashi/open_yose.wav", 268: "out/debayashi/close_gaya_yose.wav"}  # demo/debayashi.py と gaya.py で作る
+# 出囃子と追い出し。demo/debayashi.py と gaya.py で作った out/debayashi/*_yose.wav を、FLAC にしてリポジトリに入れたもの
+# （ほかの PC でも作り直さずに組み立てられるように。作り直したら sound/ に入れ直す。notes.md の「お囃子の音をリポジトリに」）
+OHAYASHI = {15: "sound/open_yose.flac", 268: "sound/close_gaya_yose.flac"}
 
 SCREENS = {
     1: "タイトル", 4: "国会図書館の速記本", 9: "めくり『二人癖』", 15: "高座（出囃子）", 16: "熊さんの家",

@@ -13,7 +13,7 @@ no	speaker	style	intonation	speed	gap	motion	react	sound	yomi	kana	memo
 12	めたん			1.155	0.318						
 13	つむぎ			1.155	0.318		exp_angry2				
 14	めたん			1.155	0.318		exp_wink+mtnBody_yes				
-15	お囃子				0.909			out/debayashi/open_yose.wav			
+15	お囃子				0.909			sound/open_yose.flac			
 16	ずんだもん			1.408	0.545		exp_smile+mtnBody_wave				
 17	めたん	ツンツン		1.232	0.182		exp_sad+mtnFace_sad				
 18	ずんだもん			1.408	0.136		exp_surprise+mtnFace_surprise				
@@ -266,4 +266,4 @@ no	speaker	style	intonation	speed	gap	motion	react	sound	yomi	kana	memo
 265	ずんだもん	ヘロヘロ		1.342	0.455		exp_sad3				
 266	めたん			1.155	0.909		exp_laugh+mtnBody_yes				
 267	ずんだもん		1.2	1.342	0.318	jump	exp_laugh+mtnBody_wave				
-268	お囃子				0.727			out/debayashi/close_gaya_yose.wav			
+268	お囃子				0.727			sound/close_gaya_yose.flac			

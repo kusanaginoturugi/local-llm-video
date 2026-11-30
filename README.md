@@ -46,7 +46,8 @@ YouTube の解説動画シリーズ「ローカル LLM で遊ぼう」を作る�
 
 - 番外編：めたんとずんだもんの落語『二人癖』（制作中、`episodes/sp01/`）
   - 原作は柳家小さん（3代目）口演の速記（国立国会図書館デジタルコレクション、保護期間満了）。翻刻は `source/futari-guse.txt`
-  - 台本は `build_script.py`、演出と章は `build_direction.py` から生成する。出囃子と追い出し太鼓は `demo/debayashi.py`（ホルスト「木星」より）
+  - 台本は `build_script.py`、演出と章は `build_direction.py` から生成する。出囃子と追い出し太鼓は `demo/debayashi.py`（ホルスト「木星」より）と `demo/gaya.py`（客席のがや）で作り、
+    動画で使う音は `sound/` に FLAC で入れてある（ほかの PC で作り直さずに組み立てられるように）
   - 候補の噺、権利、LLM で現代語訳を試した結果、決めたことは `episodes/sp01/notes.md`
 
 - 第8弾：GGUF なのに動かない！？ Kandinsky ImageSR 2.0 で爆速超解像（`episodes/ep08/`）
