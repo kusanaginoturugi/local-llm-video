@@ -4,7 +4,7 @@
 文言と色はその回の meta.py の THUMBNAIL で決める。
 
   THUMBNAIL = {
-      "number": 3,                       # 第何弾か（左上の札に「#3」と出る）
+      "number": 3,                       # 第何弾か（左上の札に「#3」と出る）。番外編は "番外"（「#番外」）
       "color": (164, 222, 70),           # 背景の色（回ごとに変えて、一覧で見分けられるようにする）
       "title": "ずんだもんと",            # 1 行目
       "title2": "声で会話",               # 2 行目（いちばん大きく）
@@ -56,9 +56,12 @@ def sd(name, height):
 
 def badges(d):
     """左上にシリーズ名と回数、右上にキャッチフレーズ。どちらも黒い角丸の札に白い文字。"""
-    d.rounded_rectangle((24, 22, 470, 74), 26, fill=INK)
-    d.text((48, 48), "ローカル LLM で遊ぼう", font=font(BOLD, 30), fill=WHITE, anchor="lm")
-    d.text((440, 48), f"#{THUMB['number']}", font=font(BLACK, 30), fill=WHITE, anchor="rm")
+    # 回数の札は「#8」のような数字なら今までどおりの幅。番外編（"番外"）のように長いときは、シリーズ名とのあいだを空けて札を広げる
+    series, number = "ローカル LLM で遊ぼう", f"#{THUMB['number']}"
+    right = max(470, round(48 + font(BOLD, 30).getlength(series) + 24 + font(BLACK, 30).getlength(number) + 30))
+    d.rounded_rectangle((24, 22, right, 74), 26, fill=INK)
+    d.text((48, 48), series, font=font(BOLD, 30), fill=WHITE, anchor="lm")
+    d.text((right - 30, 48), number, font=font(BLACK, 30), fill=WHITE, anchor="rm")
     f = font(BLACK, 26)
     w = f.getlength(CATCH)
     d.rounded_rectangle((W - 24 - w - 48, 22, W - 24, 74), 26, fill=INK)

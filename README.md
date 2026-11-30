@@ -12,7 +12,8 @@ YouTube の解説動画シリーズ「ローカル LLM で遊ぼう」を作る�
   - 記事: https://claude.ai/artifact/Bdmebajj8SxkXZtU4cznmS
   - 台本: https://claude.ai/artifact/PJcRLgEeSwghav4EFVSSHE
   - 解説しているスクリプト: https://github.com/kusanaginoturugi/voice-input/tree/main/lite
-- 第3弾：声で話しかけると声で返事をする AI（制作中、`episodes/ep03/`）
+- 第3弾：声で話しかけると声で返事をする AI（`episodes/ep03/`）
+  - 動画: https://youtu.be/y-qOTJw_oSw
   - 記事: https://claude.ai/artifact/XUxWANTPfE6osvRi4zTb6U
   - 台本: https://claude.ai/artifact/XVRqxtD2fCeVedg1qbSC9c
   - 作った voice-chat: https://github.com/kusanaginoturugi/voice-chat
@@ -29,6 +30,7 @@ YouTube の解説動画シリーズ「ローカル LLM で遊ぼう」を作る�
   - つむぎの乱入は公式イラストを参考にしたSD絵の怒り・笑顔差分を中央に表示する。画像は再配布せず、ローカルの `assets/official/tsumugi-sd-angry.png` と `assets/official/tsumugi-sd-happy.png` に置く
 
 - 第5弾：スキャンした本を NDLOCR-Lite で検索できる PDF に（`episodes/ep05/`）
+  - 動画: https://youtu.be/jIOJKEpbWB0
   - 記事: https://claude.ai/artifact/QaLfsP48pZJ9tTHoK1QNLQ（ソースは `episodes/ep05/article.html`）
   - 台本は `episodes/ep05/build_script.py`、演出と章は `episodes/ep05/build_direction.py` から生成する
   - デモの本は国立国会図書館デジタルコレクションの江戸川亂歩『一寸法師』（1935、保護期間満了）。`demo/fetch_ndl.sh` で取ってきて PDF にし、青空文庫版も落とす
@@ -37,6 +39,7 @@ YouTube の解説動画シリーズ「ローカル LLM で遊ぼう」を作る�
   - 計測と答え合わせの数字、判断の経緯は `episodes/ep05/notes.md`
 
 - 第6弾：Kindle の英語の本を、手元の LLM で訳して読む（`episodes/ep06/`）
+  - 動画: https://youtu.be/H36xadg0i-M
   - 作った kindle-ja: https://github.com/kusanaginoturugi/kindle-ja
   - 台本は `episodes/ep06/build_script.py`、演出と章は `episodes/ep06/build_direction.py` から生成する
   - デモの本は Kindle の 0 円の『地下の国のアリス』（Alice's Adventures Under Ground、1886 年の手書き本の複製、保護期間満了）。制作者が買った本のページや本文は出さない

@@ -69,7 +69,7 @@ def description(chapters):
         "■ これまでの回",
         "第1弾：llama-server を立ち上げよう https://youtu.be/3Sk9T1VqNsg",
         "第2弾：音声入力で Hello, Computer? https://youtu.be/k-ploGYRc_Q",
-        "第3弾：声で会話するローカル AI（シリーズの前回）",
+        "第3弾：声で会話するローカル AI（シリーズの前回） https://youtu.be/y-qOTJw_oSw",
         "",
         "■ 制作",
         "台本・記事・検証・動画の組み立て: Codex GPT-6-Sol",
