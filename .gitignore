@@ -6,6 +6,7 @@ assets/chars/
 assets/live2d/
 # Live2D を動かす Python の環境（README の「Live2D」で作る）
 .venv-live2d/
+.venv-sudachi/
 
 # 生成物（スクリプトで作り直せる）
 assets/bgm/

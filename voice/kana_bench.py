@@ -5,6 +5,11 @@
   python3 voice/kana_bench.py run gemma-4-12b-it-qat-imatrix   # LLM に解かせる → voice/kana_bench/<モデル>.tsv
   python3 voice/kana_bench.py score                  # モデルごとの成績
   PROMPT=2 python3 voice/kana_bench.py run <モデル>   # VOICEVOX のカナの書き方を説明した問い方で → <モデル>.p2.tsv
+  .venv-sudachi/bin/python voice/kana_bench.py sudachi           # Sudachi の読みと食い違う語に印を付けるだけ → sudachi.tsv
+  .venv-sudachi/bin/python voice/kana_bench.py sudachi <モデル>  # 食い違う語を LLM に読ませ、VOICEVOX と比べる
+                                                                 # → <モデル>.sudachi-read.tsv
+  METHOD=choose ...（同じ）   # 読ませずに、VOICEVOX と Sudachi のどちらの読みか二択で選ばせる → .sudachi-choose.tsv
+  METHOD=readall ...（同じ）  # 食い違わない語も含めて、漢字・数字の語を全部読ませる → .sudachi-readall.tsv
 
 問題は 2 種類。
 - 読み違い：これまでの回で辞書（dict.tsv・dict_common.tsv）や行ごとの読み（yomi 列）で直した語。
@@ -167,6 +172,105 @@ def run(model):
     print(path)
 
 
+CHOOSE = """台本の 1 行の中の「{surface}」を、この文ではどう読むのが正しいか選んでください。
+カナは発音どおりに書いてあります（伸ばす音は母音を重ねる。センセエ＝せんせい）。
+
+台本: {text}
+A: {a}
+B: {b}
+C: どちらも間違い
+
+JSON だけで答えてください。例: {{"answer": "A"}}"""
+
+
+def choose(model, text, surface, a, b):
+    body = {"model": model, "temperature": 0, "max_tokens": 4096,
+            "messages": [{"role": "user", "content": CHOOSE.format(text=text, surface=surface, a=a, b=b)}],
+            "response_format": {"type": "json_object"},
+            "chat_template_kwargs": {"enable_thinking": False}}
+    req = urllib.request.Request(f"{LLM}/v1/chat/completions", data=json.dumps(body).encode(), method="POST",
+                                 headers={"Content-Type": "application/json"})
+    with urllib.request.urlopen(req, timeout=600) as res:
+        return json.load(res)["choices"][0]["message"]["content"]
+
+
+READ = """次の文の中の「{surface}」は、この文ではどう読みますか。カタカナで答えてください。
+文: {text}
+JSON だけで答えてください。例: {{"reading": "カタカナ"}}"""
+
+
+def read_word(model, text, surface):
+    body = {"model": model, "temperature": 0, "max_tokens": 4096,
+            "messages": [{"role": "user", "content": READ.format(text=text, surface=surface)}],
+            "response_format": {"type": "json_object"},
+            "chat_template_kwargs": {"enable_thinking": False}}
+    req = urllib.request.Request(f"{LLM}/v1/chat/completions", data=json.dumps(body).encode(), method="POST",
+                                 headers={"Content-Type": "application/json"})
+    with urllib.request.urlopen(req, timeout=600) as res:
+        return json.load(res)["choices"][0]["message"]["content"]
+
+
+def sudachi(model=None):
+    """Sudachi の読みと食い違う語を取り出す。model があれば、語ごとに VOICEVOX と Sudachi のどちらの読みか選ばせる。
+    VOICEVOX の読みを選べばその語は正しい、Sudachi か「どちらも間違い」を選べば読み違いとする。
+    A と B のどちらに VOICEVOX を置くかは問題ごとに入れ替える（いつも A を選ぶ癖で点が取れないように）。"""
+    import zlib
+    import reading_diff
+    method = os.environ.get("METHOD", "read")
+    cases = synth.load_tsv(CASES)
+    name = "sudachi" if model is None else re.sub(r"[^A-Za-z0-9._-]", "_", model) + f".sudachi-{method}"
+    path = os.path.join(OUT, name + ".tsv")
+    fields = ["id", "label", "verdict", "word", "read", "correct", "seconds", "raw"]
+    with open(path, "w", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=fields, delimiter="\t")
+        w.writeheader()
+        for i, c in enumerate(cases, 1):
+            t = time.time()
+            flags = reading_diff.diff(c["text"], c["kana"], every=model is not None and method == "readall")
+            bad, notes = [], []
+            for fl in flags:
+                vv, su = reading_diff.canon(fl["voicevox"]), reading_diff.canon(fl["sudachi"])
+                if model is None:
+                    bad.append(fl)
+                    notes.append(f"{fl['surface']}={vv}/{su}")
+                    continue
+                if method in ("read", "readall"):
+                    raw = read_word(model, c["text"], fl["surface"])
+                    try:
+                        said = str(json.loads(raw).get("reading", ""))
+                    except (json.JSONDecodeError, AttributeError):
+                        said = ""
+                    said = "".join(chr(ord(ch) + 0x60) if "ぁ" <= ch <= "ゖ" else ch for ch in said)
+                    a_, b_ = (reading_diff.loose(x, fl["after_number"]) for x in (said, fl["voicevox"]))
+                    # 語の切れ目が LLM と Sudachi で違う（お互い／互い、来た／来）ことがあるので、片方が片方を含めば同じとみなす
+                    agree = bool(a_ and b_) and (a_ in b_ or b_ in a_)
+                    notes.append(f"{fl['surface']}={vv}/{su}:{'VOICEVOX' if agree else said}")
+                    if not agree:
+                        fl["sudachi"] = said or fl["sudachi"]  # 正しい読みの欄には、LLM が読んだものを書く
+                        bad.append(fl)
+                    continue
+                swap = zlib.crc32(f"{c['id']}{fl['surface']}".encode()) % 2 == 1
+                a, b = (su, vv) if swap else (vv, su)
+                raw = choose(model, c["text"], fl["surface"], a, b)
+                try:
+                    ans = str(json.loads(raw).get("answer", "")).strip().upper()[:1]
+                except (json.JSONDecodeError, AttributeError):
+                    ans = "?"
+                picked_vv = ans == ("B" if swap else "A")
+                notes.append(f"{fl['surface']}={vv}/{su}:{'VOICEVOX' if picked_vv else ans}")
+                if not picked_vv:
+                    bad.append(fl)
+            w.writerow({"id": c["id"], "label": c["label"], "verdict": "ng" if bad else "ok",
+                        "word": " ".join(b["surface"] for b in bad),
+                        "read": " ".join(reading_diff.canon(b["voicevox"]) for b in bad),
+                        "correct": " ".join(reading_diff.canon(b["sudachi"]) for b in bad),
+                        "seconds": f"{time.time() - t:.1f}", "raw": "; ".join(notes)})
+            f.flush()
+            print(f"\r{i}/{len(cases)}", end="", file=sys.stderr)
+    print(file=sys.stderr)
+    print(path)
+
+
 def same(r):
     kata = lambda t: "".join(chr(ord(c) + 0x60) if "ぁ" <= c <= "ゖ" else c for c in plain(t)).replace("ー", "")  # noqa: E731
     return r["verdict"] == "ng" and r["read"] and kata(r["read"]) == kata(r["correct"])
@@ -195,4 +299,5 @@ def score():
 
 if __name__ == "__main__":
     cmd = sys.argv[1] if len(sys.argv) > 1 else "score"
-    {"build": build, "run": lambda: run(sys.argv[2]), "score": score}[cmd]()
+    {"build": build, "run": lambda: run(sys.argv[2]), "score": score,
+     "sudachi": lambda: sudachi(sys.argv[2] if len(sys.argv) > 2 else None)}[cmd]()

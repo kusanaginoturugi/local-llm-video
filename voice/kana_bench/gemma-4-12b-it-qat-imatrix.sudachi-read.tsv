@@ -1,0 +1,385 @@
+id	label	verdict	word	read	correct	seconds	raw
+ep01-67-0	ng	ng	gpu	エヌグウレエヤアズ	ジイピイユウ	0.9	gpu=エヌグウレエヤアズ/ジイピイユウ:ジーピーユー; all=オオル/エエエルエル:VOICEVOX
+ep01-24-1	ng	ok				0.0	
+ep01-34-2	ng	ok				0.0	
+ep01-23-3	ng	ok				0.0	
+ep01-13-4	ng	ng	12		ジュウニ	1.9	今日=キョオワブイアアルエエエムジュウ/キョオ:VOICEVOX; 12=/イチニ:ジュウニ; GB=ギガバイト/ギルバアト:VOICEVOX; 4070=アアルティイエックスヨンセンナナジュウ/ヨンレエナナレエ:VOICEVOX
+ep01-85-5	ng	ok				0.0	
+ep01-112-6	ng	ok				0.4	1=ヒト/イチ:VOICEVOX
+ep01-117-7	ng	ok				0.0	
+ep01-33-8	ng	ok				1.2	2=フタ/ニ:VOICEVOX; 4=ジェマフォオトアリババノクウェン/ヨン:VOICEVOX; 2=フタ/ニ:VOICEVOX
+ep01-33-9	ng	ng	3	クウェン	スリイ	1.2	2=フタ/ニ:VOICEVOX; 3=クウェン/サン:スリー; 2=フタ/ニ:VOICEVOX
+ep01-29-10	ng	ng	M	ケエエム	エム	0.9	M=ケエエム/メエトル:エム; GB=ニイテンゴギガバイト/ギルバアト:VOICEVOX
+ep01-32-11	ng	ok				0.5	hf=フ/エエチエフ:VOICEVOX
+ep01-36-12	ng	ok				0.0	
+ep01-17-13	ng	ng	Windows	ブルウウィンドオズ	ウィンドオズ	1.3	Windows=ブルウウィンドオズ/ウィンドオズ:ウィンドウズ; 今日=ウィンゲットキョオ/キョオ:VOICEVOX; 用=クウダヨオ/ヨオ:VOICEVOX
+ep01-17-14	ng	ng	Windows	ブルウウィンドオズ	ウィンドオズ	1.1	Windows=ブルウウィンドオズ/ウィンドオズ:ウィンドウズ; 今日=ウィンゲットキョオ/キョオ:VOICEVOX; 用=シイユウディイエエヨオ/ヨオ:VOICEVOX
+ep01-33-15	ng	ng	作り手 3	ツクリシュ イ	ツクリテ スリイ	2.0	作り手=ツクリシュ/ツクリテ:ツクリテ; 2=フタ/ニ:VOICEVOX; 4=ジェマフォオトアリババノクウェン/ヨン:VOICEVOX; 3=イ/サン:スリー; 2=フタ/ニ:VOICEVOX
+ep01-48-16	ng	ok				0.0	
+ep01-48-17	ng	ng	黄色	オオショク	キイロ	1.0	黄色=オオショク/キイロ:キイロ; 九割五分=キュウワリゴブ/キュウワリゴフン:VOICEVOX
+ep01-58-18	ng	ng	者	シャガ	モノ	0.4	者=シャガ/モノ:モノ
+ep01-80-19	ng	ng	0 8080	テン ロオカルホストノハッセンハチジュウバン	ゼロ ハチセンハチジュウ	2.4	127=ヒャクニジュウナナ/イチニナナ:VOICEVOX; 0=テンゼロレエテン/レエ:VOICEVOX; 0=テン/レエ:ゼロ; 8080=ハッセンハチジュウ/ハチレエハチレエ:VOICEVOX; 8080=ロオカルホストノハッセンハチジュウバン/ハチレエハチレエ:ハチセンハチジュウ
+ep01-80-20	ng	ng	8080	ノハッセンハチジュウバン	ハチセンハチジュウ	1.7	0=ゼロゼロ/レエ:VOICEVOX; 0=ゼロ/レエ:VOICEVOX; 8080=ノハッセンハチジュウバン/ハチレエハチレエ:ハチセンハチジュウ; 8080=ロカルホストハッセンハチジュウ/ハチレエハチレエ:VOICEVOX
+ep01-88-21	ng	ok				0.0	
+ep01-95-22	ng	ng	Of	オオエフ	オブ	0.9	Of=オオエフ/オブ:オブ; KV=ケエブイ/キロボルト:VOICEVOX
+ep02-1-23	ng	ok				0.4	whisper=ウィスパア/ウイスパア:VOICEVOX
+ep02-25-24	ng	ok				1.3	whisper=ウィスパア/ウイスパア:VOICEVOX; 常駐=クリジョオチュウ/ジョオチュウ:VOICEVOX; whisper=ウィスパア/ウイスパア:VOICEVOX
+ep02-33-25	ng	ok				0.4	v=ブイ/ボルト:VOICEVOX
+ep02-35-26	ng	ng	本	ボン	ホン	1.4	本=ボン/ホン:ホン; 0=ゼロ/レエ:VOICEVOX; 539=ゴヒャクサンジュウキュウ/ゴサンキュウ:VOICEVOX
+ep02-38-27	ng	ok				1.4	whisper=ィスパア/ウイスパア:VOICEVOX; 16=ジュウロッ/イチロク:VOICEVOX; WAV=ワブ/ダブリュウエエブイ:VOICEVOX
+ep02-38-28	ng	ng	WAV	ワヴ	ワブ	1.2	whisper=ィスパア/ウイスパア:VOICEVOX; 16=ジュウロッ/イチロク:VOICEVOX; WAV=ワヴ/ダブリュウエエブイ:ワブ
+ep02-38-29	ng	ok				1.2	whisper=ィスパア/ウイスパア:VOICEVOX; 16=ジュウロク/イチロク:VOICEVOX; WAV=ワブ/ダブリュウエエブイ:VOICEVOX
+ep02-39-30	ng	ok				0.4	l=エル/リットル:VOICEVOX
+ep02-55-31	ng	ok				0.0	
+ep02-59-32	ng	ok				0.0	
+ep02-71-33	ng	ok				0.0	
+ep02-85-34	ng	ok				0.8	H=エエチ/エッチ:VOICEVOX; 間=アイダ/マ:VOICEVOX
+ep02-95-35	ng	ok				0.0	
+ep02-45-36	ng	ng	8080	ハチマルハチマル	ハチセンハチジュウ	1.1	8082=ハッセンハチジュウニ/ハチレエハチニ:VOICEVOX; 8080=ハチマルハチマル/ハチレエハチレエ:ハチセンハチジュウ
+ep02-45-37	ng	ng	8082	ハチマルハチニ	ハチセンハチジュウニ	1.0	8082=ハチマルハチニ/ハチレエハチニ:ハチセンハチジュウニ; 8080=ハッセンハチジュウ/ハチレエハチレエ:VOICEVOX
+ep02-59-38	ng	ng	一行	イッコオイネエブル	イッキョオ	0.5	一行=イッコオイネエブル/イチギョオ:イッキョウ
+ep02-85-39	ng	ok				0.8	H=タスエエチ/エッチ:VOICEVOX; 間=アイダ/マ:VOICEVOX
+ep02-106-40	ng	ng	上	ジョオ	ウエ	0.4	上=ジョオ/ウエ:ウエ
+ep03-15-41	ng	ng	4070	アアルティイエックスヨンセンナナジュウブイ	ヨンセンナナジュウ	1.5	4070=アアルティイエックスヨンセンナナジュウブイ/ヨンレエナナレエ:ヨンセンナナジュウ; 12=ジュウニ/イチニ:VOICEVOX; GB=ギガバイト/ギルバアト:VOICEVOX
+ep03-129-42	ng	ng	タメ口	タメコオ	タメグチ	0.5	タメ口=タメコオ/タメグチ:タメグチ
+ep03-45-43	ng	ok				0.5	秒=イッテンハチサンビョオ/ビョオ:VOICEVOX
+ep03-88-44	ng	ok				0.0	
+ep04-7-45	ng	ng	タメ口	タメコオ	タメグチ	0.5	タメ口=タメコオ/タメグチ:タメグチ
+ep04-34-46	ng	ng	12	トランスレエトジェマジュウニ	トオェルブ	0.5	12=トランスレエトジェマジュウニ/イチニ:トウェルブ
+ep04-38-47	ng	ok				0.0	
+ep04-19-48	ng	ok				0.6	約570=ヤクゴヒャクナナジュウ/ヤクゴナナレエ:VOICEVOX
+ep04-67-49	ng	ok				0.0	
+ep04-68-50	ng	ok				0.0	
+ep04-61-51	ng	ng	0	クプレエテン	ゼロ	1.2	0=クプレエテン/レエ:ゼロ; 0=ゼロ/レエ:VOICEVOX; 3=トオクナイザアプラモスリイ/サン:VOICEVOX
+ep04-61-52	ng	ng	0	シイピイピイレエテン	ゼロ	0.7	0=シイピイピイレエテン/レエ:ゼロ; 0=ゼロ/レエ:VOICEVOX
+ep04-29-53	ng	ok				0.0	
+ep04-61-54	ng	ng	0	シイピイピイレエテン	ゼロ	1.1	0=シイピイピイレエテン/レエ:ゼロ; 0=ゼロ/レエ:VOICEVOX; 3=トオケナイザアプラモスリイ/サン:VOICEVOX
+ep05-21-55	ng	ok				0.0	
+ep05-49-56	ng	ok				0.0	
+ep05-5-57	ng	ok				0.0	
+ep05-79-58	ng	ng	紋三 鮫三	モンサン サメゾオ	モンゾ サメミ	0.9	紋三=モンサン/モンゾオ:モンゾ; 鮫三=サメゾオ/サメサン:サメミ
+ep05-79-59	ng	ok				0.0	
+ep05-71-60	ng	ng	屠 可良相	ホフガカ カリョオソオ	ト カアソオ	0.9	屠=ホフガカ/ト:ト; 可良相=カリョオソオ/カリョオショオ:カアソウ
+ep05-71-61	ng	ng	可哀相	ケンカワイソオ	カアイソオ	0.5	可哀相=ケンカワイソオ/カワイソオ:カアイソウ
+ep05-20-62	ng	ok				0.0	
+ep05-57-63	ng	ng	明智	メエチ	アケチ	0.5	明智=メエチ/アケチ:アケチ
+ep05-84-64	ng	ng	行	クダリ	ギョオ	0.5	行=クダリ/ギョオ:ギョウ
+ep06-6-65	ng	ok				0.9	It=アニョンビルズイットエヴェリョオネディイ/アイティイ:VOICEVOX; Dies=ズ/ダイス:VOICEVOX
+ep06-28-66	ng	ok				0.4	ja=ジャ/ジェエエエ:VOICEVOX
+ep06-11-67	ng	ok				0.0	
+ep06-70-68	ng	ok				0.0	
+ep06-27-69	ng	ok				0.5	日本語用=ニホンゴヨオ/ニッポンゴヨオ:VOICEVOX
+ep06-62-70	ng	ng	4	イ	フォオ	0.4	4=イ/ヨン:フォー
+ep06-66-71	ng	ng	3060	アアルティイエックスサンゼンロクジュウブイ	サンマルロクマル	1.4	3060=アアルティイエックスサンゼンロクジュウブイ/サンレエロクレエ:サンマルロクマル; 12=ジュウニ/イチニ:VOICEVOX; GB=ギガバイト/ギルバアト:VOICEVOX
+ep06-55-72	ng	ok				0.0	
+ep06-3-73	ng	ng	目	モク	メ	0.4	目=モク/メ:メ
+ep06-32-74	ng	ok				0.4	訳=ヤク/ワケ:VOICEVOX
+ep06-32-75	ng	ok				0.4	訳=ヤク/ワケ:VOICEVOX
+ep06-86-76	ng	ok				0.4	10=ジュウ/イチレエ:VOICEVOX
+ep06-91-77	ng	ng	分	フン	ブン	0.9	秒=イッテンゴビョオ/ビョオ:VOICEVOX; 分=フン/ブン:ブン
+ep06-94-78	ng	ok				0.4	late=トゥウレエト/レエト:VOICEVOX
+ep06-99-79	ng	ok				0.0	
+ep06-103-80	ng	ok				0.0	
+ep06-123-81	ng	ok				0.0	
+ep07-38-82	ng	ok				0.5	GB=ロクテンサンギガバイト/ギルバアト:VOICEVOX
+ep07-40-83	ng	ok				0.0	
+ep07-40-84	ng	ng	uv	ウ	ユウブイ	0.5	uv=ウ/ユウブイ:ユーブイ
+ep07-91-85	ng	ng	SCORE	エスシイオオア	スコア	0.4	SCORE=エスシイオオア/スコア:スコア
+ep07-77-86	ng	ok				0.4	仮=カユウ/カリ:VOICEVOX
+ep07-77-87	ng	ng	根拵	コンソン	ネゴシ	0.5	根拵=コンソン/ネコシラエ:ネゴシ
+ep07-104-88	ng	ng	被る	コオムル	カサル	0.5	被る=コオムル/カブル:カサル
+ep07-91-89	ng	ng	行	クダリ	ギョオ	0.5	行=クダリ/ギョオ:ギョウ
+ep07-52-90	ng	ok				0.0	
+ep07-82-91	ng	ok				0.5	20万字=ニジュウマンジ/ニレエマンジ:VOICEVOX
+ep07-87-92	ng	ok				0.4	章=ショオ/アキラ:VOICEVOX
+ep07-41-93	ng	ng	大違い	ダイチガイ	オオチガイ	0.5	大違い=ダイチガイ/オオチガイ:オオチガイ
+ep08-7-94	ng	ok				0.0	
+ep08-15-95	ng	ng	FLUX	エフエルユウエックス	フラックス	0.9	FLUX=エフエルユウエックス/フラックス:フラックス; 専用=ブイエルエムセンヨオ/センヨオ:VOICEVOX
+ep08-65-96	ng	ok				0.0	
+ep08-67-97	ng	ng	Hold	エエチオオルド	ホオルド	1.0	Hold=エエチオオルド/ホオルド:ホールド; 1600=センロッピャク/イチロクレエレエ:VOICEVOX
+ep08-31-98	ng	ng	wheel	ィイル	ホイイル	0.4	wheel=ィイル/ホイイル:ホイール
+ep08-10-99	ng	ok				0.0	
+ep08-24-100	ng	ng	1	ヒト	イチ	1.3	GB=ギガバイト/ギルバアト:VOICEVOX; 0=ゼロ/レエ:VOICEVOX; 1=ヒト/イチ:イチ
+ep08-24-101	ng	ng	1	ヒト	イチ	1.1	GB=ギガバイト/ギルバアト:VOICEVOX; 0=ゼロ/レエ:VOICEVOX; 1=ヒト/イチ:イチ
+ep08-24-102	ng	ng	1	ヒト	イチ	1.1	GB=ギガバイト/ギルバアト:VOICEVOX; 0=ゼロ/レエ:VOICEVOX; 1=ヒト/イチ:イチ
+ep08-67-103	ng	ng	長押し	ナゲシシ	ナガオシ	1.0	長押し=ナゲシシ/ナガオシ:ナガオシ; 1600=センロッピャク/イチロクレエレエ:VOICEVOX
+sp01-97-104	ng	ok				0.0	
+sp01-213-105	ng	ok				0.5	三日三晩寝=ミッカミバンネ/ミッカサンバンネ:VOICEVOX
+sp01-99-106	ng	ng	米屋	ベエヤ	コメヤ	0.5	米屋=ベエヤ/コメヤ:コメヤ
+sp01-174-107	ng	ng	一枚上	イチマイジョオ	イチマイウエ	0.4	一枚上=イチマイジョオ/イチマイウエ:イチマイウエ
+sp01-260-108	ng	ng	旧仮名	キュウカメエ	キュウカナ	0.4	旧仮名=キュウカメエ/キュウカナ:キュウカナ
+sp01-10-109	ng	ng	八五郎	ハチジュウゴロオ	ハゴロオ	1.2	何=ナニ/ナン:VOICEVOX; 八五郎=ハチジュウゴロオ/ハチゴロオ:ハゴロウ; 何=ナニ/ナン:VOICEVOX
+sp01-9-110	ng	ng	二人癖	フタリヘキ	フタリグセ	0.9	三代目=サンダイメ/ミヨメ:VOICEVOX; 二人癖=フタリヘキ/フタリクセ:フタリグセ
+sp01-213-111	ng	ng	藤吉	トオキチ	フジヨシ	0.5	藤吉=トオキチ/フジヨシ:フジヨシ
+sp01-122-112	ng	ok				1.0	百本=ヒャッポン/モモモト:VOICEVOX; 醤油樽=ショオユダル/ショオユソン:VOICEVOX
+sp01-24-113	ng	ok				0.0	
+sp01-25-114	ng	ok				0.0	
+sp01-177-115	ng	ng	面の皮	メンノカワ	ツラ	0.4	面の皮=メンノカワ/ツラノカワ:ツラ
+sp01-99-116	ng	ok				0.0	
+sp01-192-117	ng	ok				0.0	
+sp01-1	ok	ok				0.0	
+sp01-2	ok	ok				0.0	
+sp01-3	ok	ok				0.0	
+sp01-4	ok	ok				0.0	
+sp01-5	ok	ok				0.0	
+sp01-6	ok	ok				0.0	
+sp01-7	ok	ok				0.0	
+sp01-8	ok	ok				0.0	
+sp01-9	ok	ok				0.8	三代目=サンダイメ/ミヨメ:VOICEVOX; 二人癖=フタリグセ/フタリクセ:VOICEVOX
+sp01-10	ok	ok				0.7	何=ナニ/ナン:VOICEVOX; 何=ナニ/ナン:VOICEVOX
+sp01-11	ok	ok				0.0	
+sp01-12	ok	ok				0.0	
+sp01-13	ok	ok				0.0	
+sp01-14	ok	ok				0.0	
+sp01-16	ok	ok				0.0	
+sp01-17	ok	ok				0.0	
+sp01-18	ok	ok				0.0	
+sp01-19	ok	ok				0.0	
+sp01-20	ok	ok				0.4	何=ナニ/ナン:VOICEVOX
+sp01-21	ok	ok				0.0	
+sp01-22	ok	ok				0.4	何=ナニ/ナン:VOICEVOX
+sp01-23	ok	ok				0.0	
+sp01-24	ok	ng	開く	アク	ヒラク	0.4	開く=アク/ヒラク:ヒラク
+sp01-25	ok	ng	開い	アイ	アケ	0.4	開い=アイ/ヒライ:アケ
+sp01-26	ok	ok				0.0	
+sp01-27	ok	ok				0.0	
+sp01-28	ok	ok				0.0	
+sp01-29	ok	ok				0.0	
+sp01-30	ok	ok				0.0	
+sp01-31	ok	ok				0.0	
+sp01-32	ok	ok				0.0	
+sp01-33	ok	ok				0.0	
+sp01-34	ok	ok				0.0	
+sp01-35	ok	ok				0.4	何=ナニ/ナン:VOICEVOX
+sp01-36	ok	ok				0.0	
+sp01-37	ok	ok				0.0	
+sp01-38	ok	ng	身代 身代	シンダイ シンダイ	ミカタ ミカタ	0.8	身代=シンダイ/ミノシロ:ミカタ; 身代=シンダイ/ミノシロ:ミカタ
+sp01-39	ok	ok				0.0	
+sp01-40	ok	ok				0.0	
+sp01-41	ok	ok				0.0	
+sp01-42	ok	ok				0.0	
+sp01-43	ok	ok				0.0	
+sp01-44	ok	ok				0.0	
+sp01-45	ok	ok				0.0	
+sp01-46	ok	ok				0.0	
+sp01-47	ok	ok				0.0	
+sp01-48	ok	ok				0.0	
+sp01-49	ok	ok				0.0	
+sp01-50	ok	ok				0.0	
+sp01-51	ok	ok				0.0	
+sp01-52	ok	ok				0.0	
+sp01-53	ok	ok				0.0	
+sp01-54	ok	ok				0.0	
+sp01-55	ok	ok				0.0	
+sp01-56	ok	ok				0.0	
+sp01-57	ok	ok				0.0	
+sp01-58	ok	ok				0.0	
+sp01-59	ok	ok				0.0	
+sp01-60	ok	ok				0.0	
+sp01-61	ok	ok				0.0	
+sp01-62	ok	ok				0.4	何=ナニ/ナン:VOICEVOX
+sp01-63	ok	ok				0.0	
+sp01-64	ok	ok				0.0	
+sp01-65	ok	ok				0.0	
+sp01-66	ok	ok				0.0	
+sp01-67	ok	ok				0.0	
+sp01-68	ok	ok				0.0	
+sp01-69	ok	ok				0.0	
+sp01-70	ok	ok				0.0	
+sp01-71	ok	ok				0.0	
+sp01-72	ok	ok				0.0	
+sp01-73	ok	ok				0.0	
+sp01-74	ok	ok				0.0	
+sp01-75	ok	ok				0.5	一杯=イッパイ/イチバイ:VOICEVOX
+sp01-76	ok	ok				0.0	
+sp01-77	ok	ok				0.0	
+sp01-78	ok	ok				0.0	
+sp01-79	ok	ok				0.0	
+sp01-80	ok	ok				0.0	
+sp01-81	ok	ok				0.4	一割=イチワリ/ヒトワリ:VOICEVOX
+sp01-82	ok	ok				0.0	
+sp01-83	ok	ok				0.0	
+sp01-84	ok	ok				0.0	
+sp01-85	ok	ok				0.0	
+sp01-86	ok	ok				0.0	
+sp01-87	ok	ok				0.0	
+sp01-88	ok	ok				0.0	
+sp01-89	ok	ok				0.0	
+sp01-90	ok	ok				0.0	
+sp01-91	ok	ok				0.0	
+sp01-92	ok	ok				1.9	四斗樽=シトダル/ヨントソン:VOICEVOX; 醤油樽=ショオユダル/ショオユソン:VOICEVOX; 百本=ヒャッポン/モモモト:VOICEVOX; 醤油樽=ショオユダル/ショオユソン:VOICEVOX
+sp01-93	ok	ok				0.5	醤油樽=ショオユダル/ショオユソン:VOICEVOX
+sp01-94	ok	ok				0.0	
+sp01-95	ok	ok				0.0	
+sp01-96	ok	ok				1.9	四斗樽=シトダル/ヨントソン:VOICEVOX; 醤油樽=ショオユダル/ショオユソン:VOICEVOX; 百本=ヒャッポン/モモモト:VOICEVOX; 醤油樽=ショオユダル/ショオユソン:VOICEVOX
+sp01-97	ok	ng	気取ら	ケドラ	キトラレル	0.4	気取ら=ケドラ/キドラ:キトラレル
+sp01-98	ok	ok				0.0	
+sp01-99	ok	ok				0.0	
+sp01-100	ok	ok				0.0	
+sp01-101	ok	ok				0.0	
+sp01-102	ok	ok				0.0	
+sp01-103	ok	ok				0.0	
+sp01-104	ok	ok				0.4	何=ナニ/ナン:VOICEVOX
+sp01-105	ok	ok				0.0	
+sp01-106	ok	ok				0.0	
+sp01-107	ok	ok				0.0	
+sp01-108	ok	ok				0.0	
+sp01-109	ok	ok				0.0	
+sp01-110	ok	ok				0.0	
+sp01-111	ok	ok				0.0	
+sp01-112	ok	ok				0.0	
+sp01-113	ok	ok				0.0	
+sp01-114	ok	ok				0.0	
+sp01-115	ok	ok				0.9	樽=タルシ/ソン:VOICEVOX; 四斗樽=シトダル/ヨントソン:VOICEVOX
+sp01-116	ok	ok				0.4	四斗樽=シトダル/ヨントソン:VOICEVOX
+sp01-117	ok	ok				1.3	四斗=シト/ヨント:VOICEVOX; 四斗樽=シトダル/ヨントソン:VOICEVOX; 醤油樽=ショオユダル/ショオユソン:VOICEVOX
+sp01-118	ok	ok				0.0	
+sp01-119	ok	ok				0.9	四斗樽=シトダル/ヨントソン:VOICEVOX; 醤油樽=ショオユダル/ショオユソン:VOICEVOX
+sp01-120	ok	ok				0.0	
+sp01-121	ok	ok				0.0	
+sp01-122	ok	ok				1.0	百本=ヒャッポン/モモモト:VOICEVOX; 醤油樽=ショオユダル/ショオユソン:VOICEVOX
+sp01-123	ok	ok				0.0	
+sp01-124	ok	ok				0.0	
+sp01-125	ok	ok				0.0	
+sp01-126	ok	ok				0.0	
+sp01-127	ok	ok				0.0	
+sp01-128	ok	ok				0.0	
+sp01-129	ok	ok				0.5	百本=ヒャッポン/モモモト:VOICEVOX
+sp01-130	ok	ok				0.0	
+sp01-131	ok	ok				0.0	
+sp01-132	ok	ok				0.0	
+sp01-133	ok	ok				0.0	
+sp01-134	ok	ok				0.0	
+sp01-135	ok	ok				0.0	
+sp01-136	ok	ok				0.0	
+sp01-137	ok	ok				0.0	
+sp01-138	ok	ok				0.0	
+sp01-139	ok	ok				0.0	
+sp01-140	ok	ok				0.0	
+sp01-141	ok	ok				0.0	
+sp01-142	ok	ok				0.0	
+sp01-143	ok	ok				0.0	
+sp01-144	ok	ok				0.0	
+sp01-145	ok	ok				0.0	
+sp01-146	ok	ok				0.0	
+sp01-147	ok	ok				0.0	
+sp01-148	ok	ok				0.0	
+sp01-149	ok	ok				0.0	
+sp01-150	ok	ok				0.0	
+sp01-151	ok	ok				0.0	
+sp01-152	ok	ok				0.0	
+sp01-153	ok	ok				0.0	
+sp01-154	ok	ok				0.0	
+sp01-155	ok	ok				0.0	
+sp01-156	ok	ok				0.0	
+sp01-157	ok	ok				0.0	
+sp01-158	ok	ok				0.0	
+sp01-159	ok	ok				0.0	
+sp01-160	ok	ok				0.0	
+sp01-161	ok	ok				0.0	
+sp01-162	ok	ok				0.0	
+sp01-163	ok	ok				0.0	
+sp01-164	ok	ok				0.0	
+sp01-165	ok	ok				0.0	
+sp01-166	ok	ok				0.0	
+sp01-167	ok	ok				0.0	
+sp01-168	ok	ok				0.0	
+sp01-169	ok	ok				0.0	
+sp01-170	ok	ok				0.0	
+sp01-171	ok	ok				0.0	
+sp01-172	ok	ok				0.0	
+sp01-173	ok	ok				0.0	
+sp01-174	ok	ok				0.0	
+sp01-175	ok	ok				0.0	
+sp01-176	ok	ok				0.0	
+sp01-177	ok	ok				0.0	
+sp01-178	ok	ok				0.0	
+sp01-179	ok	ok				0.0	
+sp01-180	ok	ok				0.0	
+sp01-181	ok	ok				0.0	
+sp01-182	ok	ok				0.0	
+sp01-183	ok	ok				0.0	
+sp01-184	ok	ok				0.0	
+sp01-185	ok	ok				0.0	
+sp01-186	ok	ok				0.0	
+sp01-187	ok	ok				0.0	
+sp01-188	ok	ok				0.0	
+sp01-189	ok	ok				0.0	
+sp01-190	ok	ok				0.0	
+sp01-191	ok	ok				0.0	
+sp01-192	ok	ok				0.0	
+sp01-193	ok	ok				0.0	
+sp01-194	ok	ok				0.0	
+sp01-195	ok	ok				0.0	
+sp01-196	ok	ok				0.0	
+sp01-197	ok	ok				0.0	
+sp01-198	ok	ok				0.0	
+sp01-199	ok	ok				0.5	何=ナニ/ナン:VOICEVOX
+sp01-200	ok	ok				0.0	
+sp01-201	ok	ok				0.0	
+sp01-202	ok	ok				0.0	
+sp01-203	ok	ok				0.4	何=ナニ/ナン:VOICEVOX
+sp01-204	ok	ok				0.0	
+sp01-205	ok	ok				0.0	
+sp01-206	ok	ok				0.0	
+sp01-207	ok	ok				0.0	
+sp01-208	ok	ok				0.0	
+sp01-209	ok	ok				0.0	
+sp01-210	ok	ok				0.0	
+sp01-211	ok	ok				0.0	
+sp01-212	ok	ok				0.0	
+sp01-213	ok	ng	藤吉	トオキチ	フジヨシ	0.9	藤吉=トオキチ/フジヨシ:フジヨシ; 三日三晩寝=ミッカミバンネ/ミッカサンバンネ:VOICEVOX
+sp01-214	ok	ok				0.0	
+sp01-215	ok	ok				0.0	
+sp01-216	ok	ok				0.0	
+sp01-217	ok	ok				0.0	
+sp01-218	ok	ok				0.0	
+sp01-219	ok	ok				0.0	
+sp01-220	ok	ok				0.0	
+sp01-221	ok	ok				0.0	
+sp01-222	ok	ok				0.0	
+sp01-223	ok	ok				0.0	
+sp01-224	ok	ok				0.0	
+sp01-225	ok	ok				0.0	
+sp01-226	ok	ok				0.0	
+sp01-227	ok	ok				0.0	
+sp01-228	ok	ok				0.0	
+sp01-229	ok	ok				0.0	
+sp01-230	ok	ok				0.0	
+sp01-231	ok	ok				0.4	何=ナニ/ナン:VOICEVOX
+sp01-232	ok	ok				0.0	
+sp01-233	ok	ok				0.0	
+sp01-234	ok	ok				0.0	
+sp01-235	ok	ok				0.0	
+sp01-236	ok	ok				0.0	
+sp01-237	ok	ng	藤吉	トオキチ	フジヨシ	0.4	藤吉=トオキチ/フジヨシ:フジヨシ
+sp01-238	ok	ok				0.0	
+sp01-239	ok	ok				0.0	
+sp01-240	ok	ok				0.5	三日三晩=ミッカミバン/ミッカサンバン:VOICEVOX
+sp01-241	ok	ok				0.0	
+sp01-242	ok	ok				0.0	
+sp01-243	ok	ok				0.0	
+sp01-244	ok	ok				0.0	
+sp01-245	ok	ok				0.0	
+sp01-246	ok	ok				0.0	
+sp01-247	ok	ok				0.0	
+sp01-248	ok	ok				0.0	
+sp01-249	ok	ok				0.0	
+sp01-250	ok	ok				0.0	
+sp01-251	ok	ok				0.0	
+sp01-252	ok	ok				0.0	
+sp01-253	ok	ok				0.0	
+sp01-254	ok	ok				0.0	
+sp01-255	ok	ok				0.0	
+sp01-256	ok	ok				0.0	
+sp01-257	ok	ok				0.0	
+sp01-258	ok	ok				0.0	
+sp01-259	ok	ok				0.0	
+sp01-260	ok	ok				0.0	
+sp01-261	ok	ok				0.0	
+sp01-262	ok	ok				0.0	
+sp01-263	ok	ok				0.0	
+sp01-264	ok	ok				0.0	
+sp01-265	ok	ok				0.0	
+sp01-266	ok	ok				0.0	
+sp01-267	ok	ok				0.0	

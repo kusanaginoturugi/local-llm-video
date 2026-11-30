@@ -1,0 +1,385 @@
+id	label	verdict	word	read	correct	seconds	raw
+ep01-67-0	ng	ng	gpu 作業場	エヌグウレエヤアズ サギョオバ	ジイピイユウ サキヤバ	4.8	gpu=エヌグウレエヤアズ/ジイピイユウ:ジーピーユー; 本体=ホンタイ/ホンタイ:VOICEVOX; 何層=ナンソオ/ナンソオ:VOICEVOX; GPU=ジイピイユウ/ジイピイユウ:VOICEVOX; 載せる=ノセル/ノセル:VOICEVOX; all=オオル/エエエルエル:VOICEVOX; 全部=ゼンブ/ゼンブ:VOICEVOX; 載せ=ノセ/ノセ:VOICEVOX; 作業場=サギョオバ/サギョオバ:サキヤバ; 別=ベツ/ベツ:VOICEVOX; 設定=セッテエ/セッテエ:VOICEVOX
+ep01-24-1	ng	ok				3.6	llama=ラマ/ラマ:VOICEVOX; 使える=ツカエル/ツカエル:VOICEVOX; 形式=ケエシキ/ケエシキ:VOICEVOX; 絞っ=シボッ/シボッ:VOICEVOX; 名=メエ/メエ:VOICEVOX; 検索=ケンサク/ケンサク:VOICEVOX; 並び順=ナラビジュン/ナラビジュン:VOICEVOX; 数順=スウジュン/スウジュン:VOICEVOX
+ep01-34-2	ng	ok				1.8	llama=ラマ/ラマ:VOICEVOX; 話しかける=ハナシカケル/ハナシカケル:VOICEVOX; 動作確認=ドオサカクニン/ドオサカクニン:VOICEVOX; 一度=イチド/イチド:VOICEVOX
+ep01-23-3	ng	ok				1.3	Face=エエチアギングフェエス/フェエス:VOICEVOX; AI=エエアイ/エエアイ:VOICEVOX; 倉庫=ソオコ/ソオコ:VOICEVOX
+ep01-13-4	ng	ng	12		ジュウニ	3.8	GPU=ジイピイユウ/ジイピイユウ:VOICEVOX; 速い=ハヤイ/ハヤイ:VOICEVOX; 小さい=チイサイ/チイサイ:VOICEVOX; 動き=ウゴキ/ウゴキ:VOICEVOX; 今日=キョオワブイアアルエエエムジュウ/キョオ:VOICEVOX; 12=/イチニ:ジュウニ; GB=ギガバイト/ギルバアト:VOICEVOX; 4070=アアルティイエックスヨンセンナナジュウ/ヨンレエナナレエ:VOICEVOX
+ep01-85-5	ng	ok				1.6	端=ハシ/ハシ:VOICEVOX; 出し=ダシ/ダシ:VOICEVOX; 画面=ガメン/ガメン:VOICEVOX; 版=バン/バン:VOICEVOX
+ep01-112-6	ng	ok				3.9	任せ=マカセ/マカセ:VOICEVOX; Linux=リナックス/リナックス:VOICEVOX; 裏=ウラ/ウラ:VOICEVOX; 動く=ウゴク/ウゴク:VOICEVOX; 面倒見=メンドオミ/メンドオミ:VOICEVOX; 仕組み=シクミ/シクミ:VOICEVOX; 設定=セッテエ/セッテエ:VOICEVOX; 1=ヒト/イチ:VOICEVOX; 置き=オキ/オキ:VOICEVOX
+ep01-117-7	ng	ok				1.8	状態=ジョオタイ/ジョオタイ:VOICEVOX; 見=ミ/ミ:VOICEVOX; 書き換え=カキカエ/カキカエ:VOICEVOX; 忘れ=ワスレ/ワスレ:VOICEVOX
+ep01-33-8	ng	ng	違う 3	チガウ サン	コトオ スリイ	5.7	今日=キョオ/キョオ:VOICEVOX; 作り手=ツクリテ/ツクリテ:VOICEVOX; 違う=チガウ/チガウ:コトウ; 小さな=チイサナ/チイサナ:VOICEVOX; 2=フタ/ニ:VOICEVOX; 入れ=イレ/イレ:VOICEVOX; Google=グウグル/グウグル:VOICEVOX; 4=ジェマフォオトアリババノクウェン/ヨン:VOICEVOX; 3=サン/サン:スリー; 後=アト/アト:VOICEVOX; 2=フタ/ニ:VOICEVOX; 切り替え=キリカエ/キリカエ:VOICEVOX; 使い=ツカイ/ツカイ:VOICEVOX
+ep01-33-9	ng	ng	違う 4 3	チガウ ジェマヨン クウェン	コトオ フォオ スリイ	5.1	今日=キョオ/キョオ:VOICEVOX; 作り手=ツクリテ/ツクリテ:VOICEVOX; 違う=チガウ/チガウ:コトウ; 小さな=チイサナ/チイサナ:VOICEVOX; 2=フタ/ニ:VOICEVOX; 入れ=イレ/イレ:VOICEVOX; Google=グウグル/グウグル:VOICEVOX; 4=ジェマヨン/ヨン:フォー; 3=クウェン/サン:スリー; 後=アト/アト:VOICEVOX; 2=フタ/ニ:VOICEVOX; 切り替え=キリカエ/キリカエ:VOICEVOX; 使い=ツカイ/ツカイ:VOICEVOX
+ep01-29-10	ng	ng	粗く 圧縮 4 M	アラク アッシュク キュウヨン ケエエム	アラカ アツリョク クォオタア エム	3.7	少し=スコシ/スコシ:VOICEVOX; 粗く=アラク/アラク:アラカ; 小さく=チイサク/チイサク:VOICEVOX; 圧縮=アッシュク/アッシュク:アツリョク; 迷っ=マヨッ/マヨッ:VOICEVOX; 4=キュウヨン/ヨン:クォーター; M=ケエエム/メエトル:エム; GB=ニイテンゴギガバイト/ギルバアト:VOICEVOX
+ep01-32-11	ng	ng	後ろ	ウシロ	アト	7.0	気づき=キズキ/キヅキ:VOICEVOX; 新しい=アタラシイ/アタラシイ:VOICEVOX; まとめ役=マトメヤク/マトメヤク:VOICEVOX; 中身=ナカミ/ナカミ:VOICEVOX; 同じ=オナジ/オナジ:VOICEVOX; 今日=キョオ/キョオ:VOICEVOX; 入れ=イレ/イレ:VOICEVOX; 方=カタ/カタ:VOICEVOX; 入っ=ハイッ/ハイッ:VOICEVOX; llama=ラマ/ラマ:VOICEVOX; server=サアバア/サアバア:VOICEVOX; 読み替え=ヨミカエ/ヨミカエ:VOICEVOX; hf=フ/エエチエフ:VOICEVOX; 後ろ=ウシロ/ウシロ:アト; 使え=ツカエ/ツカエ:VOICEVOX
+ep01-36-12	ng	ng	Ctrl	シイティイアアルエル	コントロオル	3.5	確かめ=タシカメ/タシカメ:VOICEVOX; Ctrl=シイティイアアルエル/シイティイアアルエル:コントロール; 抜け=ヌケ/ヌケ:VOICEVOX; 構い=カマイ/カマイ:VOICEVOX; 手元=テモト/テモト:VOICEVOX; 残り=ノコリ/ノコリ:VOICEVOX; 同じ=オナジ/オナジ:VOICEVOX; 落とし=オトシ/オトシ:VOICEVOX
+ep01-17-13	ng	ng	Windows	ブルウウィンドオズ	ウィンドオズ	4.4	Mac=マック/マック:VOICEVOX; Windows=ブルウウィンドオズ/ウィンドオズ:ウィンドウズ; 今日=ウィンゲットキョオ/キョオ:VOICEVOX; PC=ピイシイ/ピイシイ:VOICEVOX; Arch=アアチ/アアチ:VOICEVOX; Linux=リナックス/リナックス:VOICEVOX; 本体=ホンタイ/ホンタイ:VOICEVOX; 用=クウダヨオ/ヨオ:VOICEVOX; 部品=ブヒン/ブヒン:VOICEVOX; 入れ=イレ/イレ:VOICEVOX
+ep01-17-14	ng	ng	Windows	ブルウウィンドオズ	ウィンドオズ	3.8	Mac=マック/マック:VOICEVOX; Windows=ブルウウィンドオズ/ウィンドオズ:ウィンドウズ; 今日=ウィンゲットキョオ/キョオ:VOICEVOX; PC=ピイシイ/ピイシイ:VOICEVOX; Arch=アアチ/アアチ:VOICEVOX; Linux=リナックス/リナックス:VOICEVOX; 本体=ホンタイ/ホンタイ:VOICEVOX; 用=シイユウディイエエヨオ/ヨオ:VOICEVOX; 部品=ブヒン/ブヒン:VOICEVOX; 入れ=イレ/イレ:VOICEVOX
+ep01-33-15	ng	ng	作り手 違う 3	ツクリシュ チガウ イ	ツクリテ コトオ スリイ	5.3	今日=キョオ/キョオ:VOICEVOX; 作り手=ツクリシュ/ツクリテ:ツクリテ; 違う=チガウ/チガウ:コトウ; 小さな=チイサナ/チイサナ:VOICEVOX; 2=フタ/ニ:VOICEVOX; 入れ=イレ/イレ:VOICEVOX; Google=グウグル/グウグル:VOICEVOX; 4=ジェマフォオトアリババノクウェン/ヨン:VOICEVOX; 3=イ/サン:スリー; 後=アト/アト:VOICEVOX; 2=フタ/ニ:VOICEVOX; 切り替え=キリカエ/キリカエ:VOICEVOX; 使い=ツカイ/ツカイ:VOICEVOX
+ep01-48-16	ng	ok				4.0	乗せる=ノセル/ノセル:VOICEVOX; 使っ=ツカッ/ツカッ:VOICEVOX; 量=リョオ/リョオ:VOICEVOX; 残り=ノコリ/ノコリ:VOICEVOX; 出=デ/デ:VOICEVOX; 八割=ハチワリ/ハチワリ:VOICEVOX; 黄色=キイロ/キイロ:VOICEVOX; 九割五分=キュウワリゴフン/キュウワリゴフン:VOICEVOX; 赤=アカ/アカ:VOICEVOX
+ep01-48-17	ng	ng	黄色	オオショク	キイロ	3.6	乗せる=ノセル/ノセル:VOICEVOX; 使っ=ツカッ/ツカッ:VOICEVOX; 量=リョオ/リョオ:VOICEVOX; 残り=ノコリ/ノコリ:VOICEVOX; 出=デ/デ:VOICEVOX; 八割=ハチワリ/ハチワリ:VOICEVOX; 黄色=オオショク/キイロ:キイロ; 九割五分=キュウワリゴブ/キュウワリゴフン:VOICEVOX; 赤=アカ/アカ:VOICEVOX
+ep01-58-18	ng	ng	者	シャガ	モノ	1.2	早い=ハヤイ/ハヤイ:VOICEVOX; 者=シャガ/モノ:モノ; 勝ち=ガチ/カチ:VOICEVOX
+ep01-80-19	ng	ng	0 8080	テン ロオカルホストノハッセンハチジュウバン	ゼロ ハチセンハチジュウ	6.5	実際=ジッサイ/ジッサイ:VOICEVOX; 使っ=ツカッ/ツカッ:VOICEVOX; 欄=ラン/ラン:VOICEVOX; http://=エエチティイティイピイ/エエチティイティイピイ:VOICEVOX; 127=ヒャクニジュウナナ/イチニナナ:VOICEVOX; 0=テンゼロレエテン/レエ:VOICEVOX; 0=テン/レエ:ゼロ; 1=イチ/イチ:VOICEVOX; 8080=ハッセンハチジュウ/ハチレエハチレエ:VOICEVOX; 入れる=イレル/イレル:VOICEVOX; 画面=ガメン/ガメン:VOICEVOX; 出=デ/デ:VOICEVOX; 8080=ロオカルホストノハッセンハチジュウバン/ハチレエハチレエ:ハチセンハチジュウ; 同じ=オナジ/オナジ:VOICEVOX
+ep01-80-20	ng	ng	127 8080	イチニイナナ ノハッセンハチジュウバン	ヒャクニジュウナナ ハチセンハチジュウ	5.7	実際=ジッサイ/ジッサイ:VOICEVOX; 使っ=ツカッ/ツカッ:VOICEVOX; 欄=ラン/ラン:VOICEVOX; http://=エエチティイティイピイ/エエチティイティイピイ:VOICEVOX; 127=イチニイナナ/イチニナナ:ヒャクニジュウナナ; 0=ゼロゼロ/レエ:VOICEVOX; 0=ゼロ/レエ:VOICEVOX; 1=イチ/イチ:VOICEVOX; 8080=ノハッセンハチジュウバン/ハチレエハチレエ:ハチセンハチジュウ; 入れる=イレル/イレル:VOICEVOX; 画面=ガメン/ガメン:VOICEVOX; 出=デ/デ:VOICEVOX; 8080=ロカルホストハッセンハチジュウ/ハチレエハチレエ:VOICEVOX; 同じ=オナジ/オナジ:VOICEVOX
+ep01-88-21	ng	ng	一行	イッコオ	イッキョオ	2.2	子分=コブン/コブン:VOICEVOX; 立て=タテ/タテ:VOICEVOX; CPU=シイピイユウ/シイピイユウ:VOICEVOX; 一行=イッコオ/イッコオ:イッキョウ; 分かり=ワカリ/ワカリ:VOICEVOX
+ep01-95-22	ng	ng	Of	オオエフ	オブ	5.7	全然=ゼンゼン/ゼンゼン:VOICEVOX; 違い=チガイ/チガイ:VOICEVOX; Out=アウト/アウト:VOICEVOX; Of=オオエフ/オブ:オブ; Memory=メモリイ/メモリイ:VOICEVOX; 足り=タリ/タリ:VOICEVOX; 略=リャク/リャク:VOICEVOX; 本体=ホンタイ/ホンタイ:VOICEVOX; KV=ケエブイ/キロボルト:VOICEVOX; 合わせ=アワセ/アワセ:VOICEVOX; 量=リョオ/リョオ:VOICEVOX; 入り=ハイリ/ハイリ:VOICEVOX; 起きる=オキル/オキル:VOICEVOX
+ep02-1-23	ng	ok				3.2	LLM=エルエルエム/エルエルエム:VOICEVOX; 遊ぼう=アソボオ/アソボオ:VOICEVOX; 第2弾=ダイニダン/ダイニダン:VOICEVOX; 今日=キョオ/キョオ:VOICEVOX; whisper=ウィスパア/ウイスパア:VOICEVOX; 音声入力=オンセエニュウリョク/オンセエニュウリョク:VOICEVOX; 作り=ツクリ/ツクリ:VOICEVOX
+ep02-25-24	ng	ok				2.6	使い方=ツカイカタ/ツカイカタ:VOICEVOX; 試す=タメス/タメス:VOICEVOX; whisper=ウィスパア/ウイスパア:VOICEVOX; 常駐=クリジョオチュウ/ジョオチュウ:VOICEVOX; whisper=ウィスパア/ウイスパア:VOICEVOX; server=サアバア/サアバア:VOICEVOX
+ep02-33-25	ng	ng	3	サン	バアジョン	3.4	軽い=カルイ/カルイ:VOICEVOX; 人気=ニンキ/ニンキ:VOICEVOX; large=ラアジ/ラアジ:VOICEVOX; v=ブイ/ボルト:VOICEVOX; 3=サン/サン:バージョン; turbo=タアボ/タアボ:VOICEVOX; 清書=セエショ/セエショ:VOICEVOX; 聖書=セエショ/セエショ:VOICEVOX
+ep02-35-26	ng	ng	本	ボン	ホン	6.3	3=サン/サン:VOICEVOX; 本=ボン/ホン:ホン; 正しかっ=タダシカッ/タダシカッ:VOICEVOX; medium=ミディアム/ミディアム:VOICEVOX; medium=ミディアム/ミディアム:VOICEVOX; 小さく=チイサク/チイサク:VOICEVOX; 版=ハン/バン:VOICEVOX; 5=キュウゴ/ゴ:VOICEVOX; 0=ゼロ/レエ:VOICEVOX; 539=ゴヒャクサンジュウキュウ/ゴサンキュウ:VOICEVOX; MB=メガバイト/メガバイト:VOICEVOX; 全部=ゼンブ/ゼンブ:VOICEVOX; 正しく=タダシク/タダシク:VOICEVOX; 書き取れ=カキトレ/カキトレ:VOICEVOX
+ep02-38-27	ng	ng	受け付ける	ウケツケル	ウケトメル	3.7	文字=モジ/モジ:VOICEVOX; whisper=ィスパア/ウイスパア:VOICEVOX; 受け付ける=ウケツケル/ウケツケル:ウケトメル; 16=ジュウロッ/イチロク:VOICEVOX; kHz=キロヘルツ/キロヘルツ:VOICEVOX; WAV=ワブ/ダブリュウエエブイ:VOICEVOX; 形式=ケエシキ/ケエシキ:VOICEVOX; 変換=ヘンカン/ヘンカン:VOICEVOX
+ep02-38-28	ng	ng	受け付ける WAV	ウケツケル ワヴ	ウケトメル ワブ	3.3	文字=モジ/モジ:VOICEVOX; whisper=ィスパア/ウイスパア:VOICEVOX; 受け付ける=ウケツケル/ウケツケル:ウケトメル; 16=ジュウロッ/イチロク:VOICEVOX; kHz=キロヘルツ/キロヘルツ:VOICEVOX; WAV=ワヴ/ダブリュウエエブイ:ワブ; 形式=ケエシキ/ケエシキ:VOICEVOX; 変換=ヘンカン/ヘンカン:VOICEVOX
+ep02-38-29	ng	ng	受け付ける	ウケツケル	ウケトメル	3.3	文字=モジ/モジ:VOICEVOX; whisper=ィスパア/ウイスパア:VOICEVOX; 受け付ける=ウケツケル/ウケツケル:ウケトメル; 16=ジュウロク/イチロク:VOICEVOX; kHz=キロヘルツ/キロヘルツ:VOICEVOX; WAV=ワブ/ダブリュウエエブイ:VOICEVOX; 形式=ケエシキ/ケエシキ:VOICEVOX; 変換=ヘンカン/ヘンカン:VOICEVOX
+ep02-39-30	ng	ok				3.5	音声=オンセエ/オンセエ:VOICEVOX; 指定=シテエ/シテエ:VOICEVOX; l=エル/リットル:VOICEVOX; ja=ジェエエエ/ジェエエエ:VOICEVOX; 日本語=ニホンゴ/ニホンゴ:VOICEVOX; 忘れる=ワスレル/ワスレル:VOICEVOX; 英語=エエゴ/エエゴ:VOICEVOX; 聞い=キイ/キイ:VOICEVOX
+ep02-55-31	ng	ok				3.1	答え=コタエ/コタエ:VOICEVOX; 形=カタチ/カタチ:VOICEVOX; text=テキスト/テキスト:VOICEVOX; 固定=コテエ/コテエ:VOICEVOX; 清書=セエショ/セエショ:VOICEVOX; 前置き=マエオキ/マエオキ:VOICEVOX; 混ざり=マザリ/マザリ:VOICEVOX
+ep02-59-32	ng	ng	一行	イチギョオ	イッキョオ	2.2	今日=キョオ/キョオ:VOICEVOX; 発見=ハッケン/ハッケン:VOICEVOX; 一行=イチギョオ/イチギョオ:イッキョウ; thinking=イネエブルシンキング/シンキング:VOICEVOX; false=フォルス/フォオルス:VOICEVOX
+ep02-71-33	ng	ng	打ち込み	ジェエキュウウチコミ	ウチコミ	3.1	録音=ロクオン/ロクオン:VOICEVOX; pw=ピイダブリュウ/ピイダブリュウ:VOICEVOX; record=レコオド/レコオド:VOICEVOX; 送る=オクル/オクル:VOICEVOX; curl=カアル/カアル:VOICEVOX; 打ち込み=ジェエキュウウチコミ/ウチコミ:ウチコミ; 順番=ジュンバン/ジュンバン:VOICEVOX
+ep02-85-34	ng	ok				3.1	SUPER=スウパア/スウパア:VOICEVOX; H=エエチ/エッチ:VOICEVOX; 起動=キドオ/キドオ:VOICEVOX; 打ち込む=ウチコム/ウチコム:VOICEVOX; 間=アイダ/マ:VOICEVOX; 日本語入力=ニホンゴニュウリョク/ニホンゴニュウリョク:VOICEVOX; 切り=キリ/キリ:VOICEVOX
+ep02-95-35	ng	ok				0.4	見つけ=ミツケ/ミツケ:VOICEVOX
+ep02-45-36	ng	ng	8080	ハチマルハチマル	ハチセンハチジュウ	4.6	前回=ゼンカイ/ゼンカイ:VOICEVOX; 同じく=オナジク/オナジク:VOICEVOX; 常駐=ジョオチュウ/ジョオチュウ:VOICEVOX; 8082=ハッセンハチジュウニ/ハチレエハチニ:VOICEVOX; 番=バン/バン:VOICEVOX; 既定=キテエ/キテエ:VOICEVOX; 8080=ハチマルハチマル/ハチレエハチレエ:ハチセンハチジュウ; 番=バン/バン:VOICEVOX; llama=ラマ/ラマ:VOICEVOX; server=サアバア/サアバア:VOICEVOX
+ep02-45-37	ng	ng	8082	ハチマルハチニ	ハチセンハチジュウニ	4.1	前回=ゼンカイ/ゼンカイ:VOICEVOX; 同じく=オナジク/オナジク:VOICEVOX; 常駐=ジョオチュウ/ジョオチュウ:VOICEVOX; 8082=ハチマルハチニ/ハチレエハチニ:ハチセンハチジュウニ; 番=バン/バン:VOICEVOX; 既定=キテエ/キテエ:VOICEVOX; 8080=ハッセンハチジュウ/ハチレエハチレエ:VOICEVOX; 番=バン/バン:VOICEVOX; llama=ラマ/ラマ:VOICEVOX; server=サアバア/サアバア:VOICEVOX
+ep02-59-38	ng	ok				2.0	今日=キョオ/キョオ:VOICEVOX; 発見=ハッケン/ハッケン:VOICEVOX; 一行=イッコオイネエブル/イチギョオ:VOICEVOX; thinking=シンキング/シンキング:VOICEVOX; false=フォルス/フォオルス:VOICEVOX
+ep02-85-39	ng	ok				2.8	SUPER=スウパア/スウパア:VOICEVOX; H=タスエエチ/エッチ:VOICEVOX; 起動=キドオ/キドオ:VOICEVOX; 打ち込む=ウチコム/ウチコム:VOICEVOX; 間=アイダ/マ:VOICEVOX; 日本語入力=ニホンゴニュウリョク/ニホンゴニュウリョク:VOICEVOX; 切り=キリ/キリ:VOICEVOX
+ep02-106-40	ng	ng	上	ジョオ	ウエ	0.4	上=ジョオ/ウエ:ウエ
+ep03-15-41	ng	ng	4070	アアルティイエックスヨンセンナナジュウブイ	ヨンセンナナジュウ	2.8	良い=ヨイ/ヨイ:VOICEVOX; PC=ピイシイ/ピイシイ:VOICEVOX; 今回=コンカイ/コンカイ:VOICEVOX; 4070=アアルティイエックスヨンセンナナジュウブイ/ヨンレエナナレエ:ヨンセンナナジュウ; 12=ジュウニ/イチニ:VOICEVOX; GB=ギガバイト/ギルバアト:VOICEVOX
+ep03-129-42	ng	ng	基本的 タメ口	キホンテキ タメコオ	キホンテキニ タメグチ	3.2	公式=コオシキ/コオシキ:VOICEVOX; 設定=セッテエ/セッテエ:VOICEVOX; 本当=ホントオ/ホントオ:VOICEVOX; 誰=ダレ/ダレ:VOICEVOX; 遠慮=エンリョ/エンリョ:VOICEVOX; 基本的=キホンテキ/キホンテキ:キホンテキニ; タメ口=タメコオ/タメグチ:タメグチ
+ep03-45-43	ng	ng	間	アイダ	マ	3.0	話し=ハナシ/ハナシ:VOICEVOX; 終え=オエ/オエ:VOICEVOX; 声=コエ/コエ:VOICEVOX; 出る=デル/デル:VOICEVOX; 秒=イッテンハチサンビョオ/ビョオ:VOICEVOX; 会話=カイワ/カイワ:VOICEVOX; 間=アイダ/アイダ:マ
+ep03-88-44	ng	ng	渡し	ワタシ	ワタス	3.1	返事=ヘンジ/ヘンジ:VOICEVOX; 全部=ゼンブ/ゼンブ:VOICEVOX; 待た=マタ/マタ:VOICEVOX; 少し=スコシ/スコシ:VOICEVOX; 受け取る=ウケトル/ウケトル:VOICEVOX; 来=キ/キ:VOICEVOX; 渡し=ワタシ/ワタシ:ワタス
+ep04-7-45	ng	ng	タメ口	タメコオ	タメグチ	0.5	タメ口=タメコオ/タメグチ:タメグチ
+ep04-34-46	ng	ng	12	トランスレエトジェマジュウニ	トオェルブ	2.7	速さ=ハヤサ/ハヤサ:VOICEVOX; 読み=ヨミ/ヨミ:VOICEVOX; 続け=ツズケ/ツヅケ:VOICEVOX; 以前=イゼン/イゼン:VOICEVOX; 12=トランスレエトジェマジュウニ/イチニ:トウェルブ; 使っ=ツカッ/ツカッ:VOICEVOX
+ep04-38-47	ng	ng	2	ニ	ツウ	1.7	MT=エエチワイエムティイ/エムティイ:VOICEVOX; 2=ニ/ニ:ツー; 試し=タメシ/タメシ:VOICEVOX; 驚い=オドロイ/オドロイ:VOICEVOX
+ep04-19-48	ng	ng	3 使っ	プラモサン トランスレエトゼロテンハチビイツカッ	スリイ ツカッタ	2.9	3=プラモサン/サン:スリー; 使っ=トランスレエトゼロテンハチビイツカッ/ツカッ:ツカッタ; 量子化版=リョオシカバン/リョオシカバン:VOICEVOX; 約570=ヤクゴヒャクナナジュウ/ヤクゴナナレエ:VOICEVOX; 場所=バショ/バショ:VOICEVOX; 取ら=トラ/トラ:VOICEVOX
+ep04-67-49	ng	ok				3.4	Translation=トランスレエション/トランスレエション:VOICEVOX; 開く=ヒラク/ヒラク:VOICEVOX; Target=タアゲット/タアゲット:VOICEVOX; Language=ランゲエジ/ランゲエジ:VOICEVOX; Japanese=ジャパニイズ/ジャパニイズ:VOICEVOX; Request=リクエスト/リクエスト:VOICEVOX; Format=フォオマット/フォオマット:VOICEVOX; Custom=カスタム/カスタム:VOICEVOX
+ep04-68-50	ng	ok				0.8	Prompt=プロンプト/プロンプト:VOICEVOX; Template=テンプレエト/テンプレエト:VOICEVOX
+ep04-61-51	ng	ng	0 6	クプレエテン ロク	ゼロ ゼロ	3.4	入れ=イレ/イレ:VOICEVOX; llama=ラマ/ラマ:VOICEVOX; 0=クプレエテン/レエ:ゼロ; 6=ロク/ロク:ゼロ; 0=ゼロ/レエ:VOICEVOX; unknown=アンノオン/アンノオン:VOICEVOX; 3=トオクナイザアプラモスリイ/サン:VOICEVOX; 読み込め=ヨミコメ/ヨミコメ:VOICEVOX
+ep04-61-52	ng	ng	0 6 3	シイピイピイレエテン ロク トオクナイザアプラモサン	ゼロ ゼロ スリイ	3.0	入れ=イレ/イレ:VOICEVOX; llama=ラマ/ラマ:VOICEVOX; 0=シイピイピイレエテン/レエ:ゼロ; 6=ロク/ロク:ゼロ; 0=ゼロ/レエ:VOICEVOX; unknown=アンノオン/アンノオン:VOICEVOX; 3=トオクナイザアプラモサン/サン:スリー; 読み込め=ヨミコメ/ヨミコメ:VOICEVOX
+ep04-29-53	ng	ng	訳	ワケ	ヤク	1.3	箇所=カショ/カショ:VOICEVOX; 訳=ワケ/ワケ:ヤク; 読み=ヨミ/ヨミ:VOICEVOX
+ep04-61-54	ng	ng	0 6	シイピイピイレエテン ロク	ゼロ ゼロ	3.0	入れ=イレ/イレ:VOICEVOX; llama=ラマ/ラマ:VOICEVOX; 0=シイピイピイレエテン/レエ:ゼロ; 6=ロク/ロク:ゼロ; 0=ゼロ/レエ:VOICEVOX; unknown=アンノオン/アンノオン:VOICEVOX; 3=トオケナイザアプラモスリイ/サン:VOICEVOX; 読み込め=ヨミコメ/ヨミコメ:VOICEVOX
+ep05-21-55	ng	ok				2.8	使う=ツカウ/ツカウ:VOICEVOX; 国立国会図書館=エヌディイエルオオシイアアルライトコクリツコッカイトショカン/コクリツコッカイトショカン:VOICEVOX; 作っ=ツクッ/ツクッ:VOICEVOX; 無料=ムリョオ/ムリョオ:VOICEVOX; 公開=コオカイ/コオカイ:VOICEVOX; OCR=オオシイアアル/オオシイアアル:VOICEVOX
+ep05-49-56	ng	ok				1.7	GPU=ジイピイユウ/ジイピイユウ:VOICEVOX; 版=バン/バン:VOICEVOX; 入れ替え=イレカエ/イレカエ:VOICEVOX; 付ける=ツケル/ツケル:VOICEVOX
+ep05-5-57	ng	ng	描い	エガイ	カイタ	1.7	前回=ゼンカイ/ゼンカイ:VOICEVOX; 絵=エ/エ:VOICEVOX; 描い=エガイ/エガイ:カイタ; 感謝=カンシャ/カンシャ:VOICEVOX
+ep05-79-58	ng	ng	間違い 紋三 鮫三	マチガイ モンサン サメゾオ	モンサン モンゾ サメミ	6.2	抜け=ヌケ/ヌケ:VOICEVOX; 字=ジ/ジ:VOICEVOX; 拾える=ヒロエル/ヒロエル:VOICEVOX; 読み=ヨミ/ヨミ:VOICEVOX; 間違い=マチガイ/マチガイ:モンサン; 以上=イジョオ/イジョオ:VOICEVOX; 増え=フエ/フエ:VOICEVOX; 墨=スミ/スミ:VOICEVOX; 薄く=ウスク/ウスク:VOICEVOX; 細い=ホソイ/ホソイ:VOICEVOX; 線=セン/セン:VOICEVOX; 消え=キエ/キエ:VOICEVOX; 紋三=モンサン/モンゾオ:モンゾ; 鮫三=サメゾオ/サメサン:サメミ
+ep05-79-59	ng	ng	間違い 鮫三	マチガイ サメサン	モンサン サメミ	5.5	抜け=ヌケ/ヌケ:VOICEVOX; 字=ジ/ジ:VOICEVOX; 拾える=ヒロエル/ヒロエル:VOICEVOX; 読み=ヨミ/ヨミ:VOICEVOX; 間違い=マチガイ/マチガイ:モンサン; 以上=イジョオ/イジョオ:VOICEVOX; 増え=フエ/フエ:VOICEVOX; 墨=スミ/スミ:VOICEVOX; 薄く=ウスク/ウスク:VOICEVOX; 細い=ホソイ/ホソイ:VOICEVOX; 線=セン/セン:VOICEVOX; 消え=キエ/キエ:VOICEVOX; 紋三=モンゾオ/モンゾオ:VOICEVOX; 鮫三=サメサン/サメサン:サメミ
+ep05-71-60	ng	ng	屠 可哀相 可良相	ホフガカ カワイソオ カリョオソオ	ト カアイソオ カアソオ	3.5	間違い=マチガイ/マチガイ:VOICEVOX; 感じ=カンジ/カンジ:VOICEVOX; 屋台=ヤタイ/ヤタイ:VOICEVOX; 屠=ホフガカ/ト:ト; 可哀相=カワイソオ/カワイソオ:カアイソウ; 可良相=カリョオソオ/カリョオショオ:カアソウ; 句=ク/ク:VOICEVOX; 抜ける=ヌケル/ヌケル:VOICEVOX
+ep05-71-61	ng	ng	可哀相 可良相	ケンカワイソオ カリョオショオ	カアイソオ カアソオ	3.1	間違い=マチガイ/マチガイ:VOICEVOX; 感じ=カンジ/カンジ:VOICEVOX; 屋台=ヤタイ/ヤタイ:VOICEVOX; 屠=ト/ト:VOICEVOX; 可哀相=ケンカワイソオ/カワイソオ:カアイソウ; 可良相=カリョオショオ/カリョオショオ:カアソウ; 句=ク/ク:VOICEVOX; 抜ける=ヌケル/ヌケル:VOICEVOX
+ep05-20-62	ng	ok				0.9	中二病=チュウニビョオ/チュウニビョオ:VOICEVOX; 出=デ/デ:VOICEVOX
+ep05-57-63	ng	ng	明智	メエチ	アケチ	1.8	PDF=ピイディイエフ/ピイディイエフ:VOICEVOX; 開い=ヒライ/ヒライ:VOICEVOX; 明智=メエチ/アケチ:アケチ; 検索=ケンサク/ケンサク:VOICEVOX
+ep05-84-64	ng	ng	行	クダリ	ギョオ	4.8	行=クダリ/ギョオ:ギョウ; 画像=ガゾオ/ガゾオ:VOICEVOX; 余白=ヨハク/ヨハク:VOICEVOX; 足し=タシ/タシ:VOICEVOX; 一回=イッカイ/イチカイ:VOICEVOX; 読ま=ヨマ/ヨマ:VOICEVOX; 枠=ワク/ワク:VOICEVOX; 数=スウ/スウ:VOICEVOX; 違う=チガウ/チガウ:VOICEVOX; 句=ク/ク:VOICEVOX; 抜け=ヌケ/ヌケ:VOICEVOX
+ep06-6-65	ng	ok				4.8	読み=ヨミ/ヨミ:VOICEVOX; If=イフ/イフ:VOICEVOX; It=アニョンビルズイットエヴェリョオネディイ/アイティイ:VOICEVOX; Dies=ズ/ダイス:VOICEVOX; 人=ヒト/ヒト:VOICEVOX; 賢い=カシコイ/カシコイ:VOICEVOX; AI=エエアイ/エエアイ:VOICEVOX; 作っ=ツクッ/ツクッ:VOICEVOX; 人類=ジンルイ/ジンルイ:VOICEVOX; 死ぬ=シヌ/シヌ:VOICEVOX; 本=ホン/ホン:VOICEVOX
+ep06-28-66	ng	ok				1.3	作っ=ツクッ/ツクッ:VOICEVOX; kindle=キンドル/キンドル:VOICEVOX; ja=ジャ/ジェエエエ:VOICEVOX
+ep06-11-67	ng	ok				1.3	Local=ロオカル/ロオカル:VOICEVOX; LLM=エルエルエム/エルエルエム:VOICEVOX; Translator=トランスレエタア/トランスレエタア:VOICEVOX
+ep06-70-68	ng	ok				0.0	
+ep06-27-69	ng	ok				1.8	前回=ゼンカイ/ゼンカイ:VOICEVOX; 日本語用=ニホンゴヨオ/ニッポンゴヨオ:VOICEVOX; 英語=エエゴ/エエゴ:VOICEVOX; 昔=ムカシ/ムカシ:VOICEVOX
+ep06-62-70	ng	ng	4	イ	フォオ	2.1	訳し=ヤクシ/ヤクシ:VOICEVOX; 4=ジェマフォオノイイヨン/ヨン:VOICEVOX; 4=イ/ヨン:フォー; 音声入力=オンセエニュウリョク/オンセエニュウリョク:VOICEVOX; 載せ=ノセ/ノセ:VOICEVOX
+ep06-66-71	ng	ng	3060	アアルティイエックスサンゼンロクジュウブイ	サンマルロクマル	4.0	足り=タリ/タリ:VOICEVOX; 言っ=イッ/イッ:VOICEVOX; 翻訳=ホンヤク/ホンヤク:VOICEVOX; 止まる=トマル/トマル:VOICEVOX; 今回=コンカイ/コンカイ:VOICEVOX; PC=ピイシイ/ピイシイ:VOICEVOX; 3060=アアルティイエックスサンゼンロクジュウブイ/サンレエロクレエ:サンマルロクマル; 12=ジュウニ/イチニ:VOICEVOX; GB=ギガバイト/ギルバアト:VOICEVOX
+ep06-55-72	ng	ng	一幕劇	ヒトマクゲキ	イチマクゲキ	2.7	題名=ダイメエ/ダイメエ:VOICEVOX; 同じ=オナジ/オナジ:VOICEVOX; 別=ベツ/ベツ:VOICEVOX; 本=ホン/ホン:VOICEVOX; 短い=ミジカイ/ミジカイ:VOICEVOX; 一幕劇=ヒトマクゲキ/ヒトマクゲキ:イチマクゲキ
+ep06-3-73	ng	ng	目	モク	メ	1.7	今日=キョオ/キョオ:VOICEVOX; 先輩=センパイ/センパイ:VOICEVOX; 死ん=シン/シン:VOICEVOX; 目=モク/メ:メ
+ep06-32-74	ng	ng	訳 Emacs	ワケ イイマックス	ヤク エマックス	3.8	訳=ワケ/ワケ:ヤク; Emacs=イイマックス/イイマックス:エマックス; 足さ=タサ/タサ:VOICEVOX; 原文=ゲンブン/ゲンブン:VOICEVOX; 畳ん=タタン/タタン:VOICEVOX; 新しい=アタラシイ/アタラシイ:VOICEVOX; 訳=ヤク/ワケ:VOICEVOX; 上=ウエ/ウエ:VOICEVOX; 来る=クル/クル:VOICEVOX
+ep06-32-75	ng	ng	Emacs 訳	イイマックス ワケ	エマックス ヤク	3.5	訳=ヤク/ワケ:VOICEVOX; Emacs=イイマックス/イイマックス:エマックス; 足さ=タサ/タサ:VOICEVOX; 原文=ゲンブン/ゲンブン:VOICEVOX; 畳ん=タタン/タタン:VOICEVOX; 新しい=アタラシイ/アタラシイ:VOICEVOX; 訳=ワケ/ワケ:ヤク; 上=ウエ/ウエ:VOICEVOX; 来る=クル/クル:VOICEVOX
+ep06-86-76	ng	ng	別	ベツ	ベツニ	2.6	入れる=イレル/イレル:VOICEVOX; 10=ジュウ/イチレエ:VOICEVOX; Python=パイソン/パイソン:VOICEVOX; 古い=フルイ/フルイ:VOICEVOX; 別=ベツ/ベツ:ベツニ; 用意=ヨオイ/ヨオイ:VOICEVOX
+ep06-91-77	ng	ng	一画面 分	イチガメン フン	イッガメン ブン	3.4	一画面=イチガメン/イチガメン:イッガメン; 秒=イッテンゴビョオ/ビョオ:VOICEVOX; 最初=サイショ/サイショ:VOICEVOX; 8=ハチ/ハチ:VOICEVOX; 秒=ビョオ/ビョオ:VOICEVOX; 5=ゴ/ゴ:VOICEVOX; 分=フン/ブン:ブン; 1=イチ/イチ:VOICEVOX
+ep06-94-78	ng	ok				3.3	同じ=オナジ/オナジ:VOICEVOX; 三=ミッ/ミッ:VOICEVOX; 比べ=クラベ/クラベ:VOICEVOX; dear=ディア/ディア:VOICEVOX; dear=アディア/ディア:VOICEVOX; I=アアイ/アイ:VOICEVOX; be=シャルビイ/ビイ:VOICEVOX; late=トゥウレエト/レエト:VOICEVOX
+ep06-99-79	ng	ok				2.2	dear=ディアア/ディア:VOICEVOX; 意味=イミ/イミ:VOICEVOX; 呼びかけ=ヨビカケ/ヨビカケ:VOICEVOX; 遅刻=チコク/チコク:VOICEVOX; 手遅れ=テオクレ/テオクレ:VOICEVOX
+ep06-103-80	ng	ok				2.1	軽く=カルク/カルク:VOICEVOX; 一=ヒト/ヒト:VOICEVOX; 足し=タシ/タシ:VOICEVOX; 訳=ワケ/ワケ:VOICEVOX; 読み上げる=ヨミアゲル/ヨミアゲル:VOICEVOX
+ep06-123-81	ng	ng	訳 敵わ	ワケ カナワ	ヤク アタワナイ	2.5	訳=ワケ/ワケ:ヤク; 読み=ヨミ/ヨミ:VOICEVOX; 人=ヒト/ヒト:VOICEVOX; 訳し=ヤクシ/ヤクシ:VOICEVOX; 本=ホン/ホン:VOICEVOX; 敵わ=カナワ/カナワ:アタワナイ
+ep07-38-82	ng	ok				2.8	読み込む=ヨミコム/ヨミコム:VOICEVOX; 4=ヨン/ヨン:VOICEVOX; 量子化=リョオシカ/リョオシカ:VOICEVOX; 8=ハチ/ハチ:VOICEVOX; GB=ロクテンサンギガバイト/ギルバアト:VOICEVOX; 収まっ=オサマッ/オサマッ:VOICEVOX
+ep07-40-83	ng	ng	一行	イッコオ	イッキョオ	5.7	uv=ユウブイ/ユウブイ:VOICEVOX; 動く=ウゴク/ウゴク:VOICEVOX; 一本=イッポン/イチポン:VOICEVOX; 必要=ヒツヨオ/ヒツヨオ:VOICEVOX; 頭=アタマ/アタマ:VOICEVOX; 書い=カイ/カイ:VOICEVOX; uv=ユウブイ/ユウブイ:VOICEVOX; run=ラン/ラン:VOICEVOX; run=ラン/ラン:VOICEVOX; 一行=イッコオ/イッコオ:イッキョウ; 全部=ゼンブ/ゼンブ:VOICEVOX; 入っ=ハイッ/ハイッ:VOICEVOX; 動く=ウゴク/ウゴク:VOICEVOX
+ep07-40-84	ng	ng	uv 一行	ウ イッコオ	ユウブイ イッキョオ	5.1	uv=ウ/ユウブイ:ユーブイ; 動く=ウゴク/ウゴク:VOICEVOX; 一本=イッポン/イチポン:VOICEVOX; 必要=ヒツヨオ/ヒツヨオ:VOICEVOX; 頭=アタマ/アタマ:VOICEVOX; 書い=カイ/カイ:VOICEVOX; uv=ユウブイ/ユウブイ:VOICEVOX; run=ラン/ラン:VOICEVOX; run=ラン/ラン:VOICEVOX; 一行=イッコオ/イッコオ:イッキョウ; 全部=ゼンブ/ゼンブ:VOICEVOX; 入っ=ハイッ/ハイッ:VOICEVOX; 動く=ウゴク/ウゴク:VOICEVOX
+ep07-91-85	ng	ng	SCORE	エスシイオオア	スコア	4.3	原因=ゲンイン/ゲンイン:VOICEVOX; 側=ガワ/ガワ:VOICEVOX; 頼む=タノム/タノム:VOICEVOX; 最後=サイゴ/サイゴ:VOICEVOX; 行=ギョオ/ギョオ:VOICEVOX; SCORE=エスシイオオア/スコア:スコア; 4=アルイイヨン/ヨン:VOICEVOX; 書い=カイ/カイ:VOICEVOX; 例=レエ/レエ:VOICEVOX; 書い=カイ/カイ:VOICEVOX
+ep07-77-86	ng	ok				3.9	根拠=コンキョ/コンキョ:VOICEVOX; 根拵=ネコシラエ/ネコシラエ:VOICEVOX; 仮説=カセツ/カセツ:VOICEVOX; 仮=カユウ/カリ:VOICEVOX; 漢字=カンジ/カンジ:VOICEVOX; 似=ニ/ニ:VOICEVOX; 別=ベツ/ベツ:VOICEVOX; 字=ジ/ジ:VOICEVOX; 化ける=バケル/バケル:VOICEVOX
+ep07-77-87	ng	ng	根拵	コンソン	ネゴシ	3.5	根拠=コンキョ/コンキョ:VOICEVOX; 根拵=コンソン/ネコシラエ:ネゴシ; 仮説=カセツ/カセツ:VOICEVOX; 仮=カリ/カリ:VOICEVOX; 漢字=サソエカンジ/カンジ:VOICEVOX; 似=ニ/ニ:VOICEVOX; 別=ベツ/ベツ:VOICEVOX; 字=ジ/ジ:VOICEVOX; 化ける=バケル/バケル:VOICEVOX
+ep07-104-88	ng	ng	被る	コオムル	カサル	4.1	教授=キョオジュ/キョオジュ:VOICEVOX; 聞い=キイ/キイ:VOICEVOX; 院生=インセエ/インセエ:VOICEVOX; 論法=ロンポオ/ロンポオ:VOICEVOX; 俺=オレ/オレ:VOICEVOX; 指導教員=シドオキョオイン/シドオキョオイン:VOICEVOX; 被る=コオムル/カブル:カサル; 胃=イ/イ:VOICEVOX; 痛い=イタイ/イタイ:VOICEVOX
+ep07-91-89	ng	ng	行	クダリ	ギョオ	3.8	原因=ゲンイン/ゲンイン:VOICEVOX; 側=ガワ/ガワ:VOICEVOX; 頼む=タノム/タノム:VOICEVOX; 最後=サイゴ/サイゴ:VOICEVOX; 行=クダリ/ギョオ:ギョウ; SCORE=スコア/スコア:VOICEVOX; 4=ヨン/ヨン:VOICEVOX; 書い=カイ/カイ:VOICEVOX; 例=レエ/レエ:VOICEVOX; 書い=カイ/カイ:VOICEVOX
+ep07-52-90	ng	ng	違う 章 盛り上がっ	チガウ アキラ モリアガッ	コトナル ショオ モリ上ガッテ	4.9	性格=セエカク/セエカク:VOICEVOX; 違う=チガウ/チガウ:コトナル; 3人=サンニン/サンニン:VOICEVOX; 読者=ドクシャ/ドクシャ:VOICEVOX; 作っ=ツクッ/ツクッ:VOICEVOX; 同じ=オナジ/オナジ:VOICEVOX; 本=ホン/ホン:VOICEVOX; 章=アキラ/アキラ:ショウ; 読ま=ヨマ/ヨマ:VOICEVOX; 盛り上がっ=モリアガッ/モリアガッ:モリ上ガッテ; 飽きる=アキル/アキル:VOICEVOX
+ep07-82-91	ng	ok				3.2	入ら=ハイラ/ハイラ:VOICEVOX; 本文=ホンブン/ホンブン:VOICEVOX; 20万字=ニジュウマンジ/ニレエマンジ:VOICEVOX; 一度=イチド/イチド:VOICEVOX; 読める=ヨメル/ヨメル:VOICEVOX; 5分=ゴフン/ゴブン:VOICEVOX; 1=イチ/イチ:VOICEVOX
+ep07-87-92	ng	ng	度	タビ	ド	6.1	読者=ドクシャ/ドクシャ:VOICEVOX; 自分=ジブン/ジブン:VOICEVOX; 感想=カンソオ/カンソオ:VOICEVOX; 覚え=オボエ/オボエ:VOICEVOX; 次=ツギ/ツギ:VOICEVOX; 章=ショオ/ショオ:VOICEVOX; 進む=ススム/ススム:VOICEVOX; 章=ショオ/アキラ:VOICEVOX; 続き=ツズキ/ツヅキ:VOICEVOX; 読み=ヨミ/ヨミ:VOICEVOX; 度=タビ/タビ:ド; 1=イチ/イチ:VOICEVOX; 5=ゴ/ゴ:VOICEVOX; 答える=コタエル/コタエル:VOICEVOX
+ep07-41-93	ng	ng	大違い	ダイチガイ	オオチガイ	2.5	第1弾=ダイイチダン/ダイイチダン:VOICEVOX; llama=ラマ/ラマ:VOICEVOX; server=サアバア/サアバア:VOICEVOX; 手=テ/テ:VOICEVOX; 立ち上げ=タチアゲ/タチアゲ:VOICEVOX; 大違い=ダイチガイ/オオチガイ:オオチガイ
+ep08-7-94	ng	ok				0.0	
+ep08-15-95	ng	ng	5 画像超解像 FLUX	ゴ ガゾオチョオカイゾオ エフエルユウエックス	ファイブ ガゾオチョオカイショオ フラックス	3.7	5=ゴ/ゴ:ファイブ; 画像超解像=ガゾオチョオカイゾオ/ガゾオチョオカイゾオ:ガゾウチョウカイショウ; 推論=スイロン/スイロン:VOICEVOX; FLUX=エフエルユウエックス/フラックス:フラックス; 必要=ヒツヨオ/ヒツヨオ:VOICEVOX; llama=ラマ/ラマ:VOICEVOX; 専用=ブイエルエムセンヨオ/センヨオ:VOICEVOX; 読み込め=ヨミコメ/ヨミコメ:VOICEVOX
+ep08-65-96	ng	ng	2	ニ	バイ	2.6	虫眼鏡=ムシメガネ/ムシメガネ:VOICEVOX; 覗い=ノゾイ/ノゾイ:VOICEVOX; After=アフタア/アフタア:VOICEVOX; 2=ニ/ニ:バイ; 倍=バイ/バイ:VOICEVOX; 拡大=カクダイ/カクダイ:VOICEVOX
+ep08-67-97	ng	ng	Hold 瞬時切替	エエチオオルド シュンジキリカエ	ホオルド シュンジキテツエ	4.3	Hold=エエチオオルド/ホオルド:ホールド; 長押し=ナガオシ/ナガオシ:VOICEVOX; 瞬時切替=シュンジキリカエ/シュンジキリカエ:シュンジキテツエ; 最大=サイダイ/サイダイ:VOICEVOX; 1600=センロッピャク/イチロクレエレエ:VOICEVOX; 寄れ=ヨレ/ヨレ:VOICEVOX; 画面=ガメン/ガメン:VOICEVOX; 自由=ジユウ/ジユウ:VOICEVOX; 動かせる=ウゴカセル/ウゴカセル:VOICEVOX
+ep08-31-98	ng	ng	wheel 書い	ィイル カイ	ホイイル カクテ	4.9	uv=ユウブイ/ユウブイ:VOICEVOX; 使え=ツカエ/ツカエ:VOICEVOX; 一発=イッパツ/イチハツ:VOICEVOX; Python=パイソン/パイソン:VOICEVOX; 版=クウダバン/バン:VOICEVOX; 公式=コオシキ/コオシキ:VOICEVOX; 専用=センヨオオ/センヨオ:VOICEVOX; wheel=ィイル/ホイイル:ホイール; 書い=カイ/カイ:カクテ; uv=ユウブイ/ユウブイ:VOICEVOX; sync=シンク/シンク:VOICEVOX
+ep08-10-99	ng	ok				0.4	書く=カク/カク:VOICEVOX
+ep08-24-100	ng	ng	1 2	ヒト ニ	イチ ツウ	5.2	速い=ハヤイ/ハヤイ:VOICEVOX; 約=ヤク/ヤク:VOICEVOX; 4=ヨン/ヨン:VOICEVOX; GB=ギガバイト/ギルバアト:VOICEVOX; 8=キュウハチ/ハチ:VOICEVOX; 0=ゼロ/レエ:VOICEVOX; 1=ヒト/イチ:イチ; 1=カケルイチ/イチ:VOICEVOX; 高画質化=コオガシツカ/コオガシツカ:VOICEVOX; 2=ニ/ニ:ツー; 4=バイヨン/ヨン:VOICEVOX; 全部=ゼンブ/ゼンブ:VOICEVOX
+ep08-24-101	ng	ng	1 2	ヒト カケルニ	イチ ツウ	4.6	速い=ハヤイ/ハヤイ:VOICEVOX; 約=ヤク/ヤク:VOICEVOX; 4=ヨン/ヨン:VOICEVOX; GB=ギガバイト/ギルバアト:VOICEVOX; 8=キュウハチ/ハチ:VOICEVOX; 0=ゼロ/レエ:VOICEVOX; 1=ヒト/イチ:イチ; 1=イチ/イチ:VOICEVOX; 高画質化=コオガシツカ/コオガシツカ:VOICEVOX; 2=カケルニ/ニ:ツー; 4=ヨン/ヨン:VOICEVOX; 全部=ゼンブ/ゼンブ:VOICEVOX
+ep08-24-102	ng	ng	1 2	ヒト ニ	イチ ツウ	4.6	速い=ハヤイ/ハヤイ:VOICEVOX; 約=ヤク/ヤク:VOICEVOX; 4=ヨン/ヨン:VOICEVOX; GB=ギガバイト/ギルバアト:VOICEVOX; 8=キュウハチ/ハチ:VOICEVOX; 0=ゼロ/レエ:VOICEVOX; 1=ヒト/イチ:イチ; 1=イチ/イチ:VOICEVOX; 高画質化=コオガシツカ/コオガシツカ:VOICEVOX; 2=ニ/ニ:ツー; 4=バイカケルヨン/ヨン:VOICEVOX; 全部=ゼンブ/ゼンブ:VOICEVOX
+ep08-67-103	ng	ng	長押し 瞬時切替	ナゲシシ シュンジキリカエ	ナガオシ シュンジキテツエ	3.8	Hold=ホオルド/ホオルド:VOICEVOX; 長押し=ナゲシシ/ナガオシ:ナガオシ; 瞬時切替=シュンジキリカエ/シュンジキリカエ:シュンジキテツエ; 最大=サイダイ/サイダイ:VOICEVOX; 1600=センロッピャク/イチロクレエレエ:VOICEVOX; 寄れ=ヨレ/ヨレ:VOICEVOX; 画面=ガメン/ガメン:VOICEVOX; 自由=ジユウ/ジユウ:VOICEVOX; 動かせる=ウゴカセル/ウゴカセル:VOICEVOX
+sp01-97-104	ng	ng	気取ら	キドラ	キトラレル	1.4	トントン拍子=トントンビョオシ/トントンビョオシ:VOICEVOX; 運ば=ハコバ/ハコバ:VOICEVOX; 気取ら=キドラ/キドラ:キトラレル
+sp01-213-105	ng	ng	所沢 所沢	トコロザワ トコロザワ	トコルザワ トコルザワ	4.2	聞か=キカ/キカ:VOICEVOX; 所沢=トコロザワ/トコロザワ:トコルザワ; 藤吉=フジヨシ/フジヨシ:VOICEVOX; 三日三晩寝=ミッカミバンネ/ミッカサンバンネ:VOICEVOX; 考え=カンガエ/カンガエ:VOICEVOX; 詰将棋=ツメショオギ/ツメショオギ:VOICEVOX; 言う=イウ/イウ:VOICEVOX; 所沢=トコロザワ/トコロザワ:トコルザワ; 埼玉=サイタマ/サイタマ:VOICEVOX
+sp01-99-106	ng	ng	米屋 妙	ベエヤ ミョオ	コメヤ タエ	4.2	一生懸命=イッショオケンメエ/イッショオケンメエ:VOICEVOX; 帰っ=カエッ/カエッ:VOICEVOX; 米屋=ベエヤ/コメヤ:コメヤ; 三升=サンジョオ/サンショオ:VOICEVOX; 買っ=カッ/カッ:VOICEVOX; 頭=アタマ/アタマ:VOICEVOX; 掛け=カケ/カケ:VOICEVOX; 飛び出し=トビダシ/トビダシ:VOICEVOX; 妙=ミョオ/ミョオ:タエ
+sp01-174-107	ng	ng	一枚上	イチマイジョオ	イチマイウエ	1.3	先輩=センパイ/センパイ:VOICEVOX; 役者=ヤクシャ/ヤクシャ:VOICEVOX; 一枚上=イチマイジョオ/イチマイウエ:イチマイウエ
+sp01-260-108	ng	ng	旧仮名 書い 直さ	キュウカメエ カイ ナオサ	キュウカナ カク ナオス	4.9	明治=メエジ/メエジ:VOICEVOX; 速記=ソッキ/ソッキ:VOICEVOX; 旧字=キュウジ/キュウジ:VOICEVOX; 旧仮名=キュウカメエ/キュウカナ:キュウカナ; 書い=カイ/カイ:カク; 最初=サイショ/サイショ:VOICEVOX; 手元=テモト/テモト:VOICEVOX; LLM=エルエルエム/エルエルエム:VOICEVOX; 今=イマ/イマ:VOICEVOX; 言葉=コトバ/コトバ:VOICEVOX; 直さ=ナオサ/ナオサ:ナオス
+sp01-10-109	ng	ng	言う 八五郎 言う	イウ ハチジュウゴロオ イウ	トオ ハゴロオ トオ	3.3	何=ナニ/ナン:VOICEVOX; 見=ミ/ミ:VOICEVOX; 飲める=ノメル/ノメル:VOICEVOX; 言う=イウ/イウ:トウ; 八五郎=ハチジュウゴロオ/ハチゴロオ:ハゴロウ; 何=ナニ/ナン:VOICEVOX; 言う=イウ/イウ:トウ; 熊=クマ/クマ:VOICEVOX
+sp01-9-110	ng	ng	今日 二人癖	キョオ フタリヘキ	コンニチウ フタリグセ	4.0	今日=キョオ/キョオ:コンニチウ; 噺=ハナシ/ハナシ:VOICEVOX; 口癖=クチグセ/クチグセ:VOICEVOX; 二人=フタリ/フタリ:VOICEVOX; 笑い=ワライ/ワライ:VOICEVOX; 三代目=サンダイメ/ミヨメ:VOICEVOX; 柳家=ヤナギヤ/ヤナギヤ:VOICEVOX; 小さん=コサン/コサン:VOICEVOX; 二人癖=フタリヘキ/フタリクセ:フタリグセ
+sp01-213-111	ng	ng	所沢 藤吉 三日三晩寝 所沢	トコロザワ トオキチ ミッカサンバンネ トコロザワ	トコルザワ フジヨシ ミッカミバンネ トコルザワ	3.8	聞か=キカ/キカ:VOICEVOX; 所沢=トコロザワ/トコロザワ:トコルザワ; 藤吉=トオキチ/フジヨシ:フジヨシ; 三日三晩寝=ミッカサンバンネ/ミッカサンバンネ:ミッカミバンネ; 考え=カンガエ/カンガエ:VOICEVOX; 詰将棋=ツメショオギ/ツメショオギ:VOICEVOX; 言う=イウ/イウ:VOICEVOX; 所沢=トコロザワ/トコロザワ:トコルザワ; 埼玉=サイタマ/サイタマ:VOICEVOX
+sp01-122-112	ng	ok				1.9	考えれ=カンガエレ/カンガエレ:VOICEVOX; 百本=ヒャッポン/モモモト:VOICEVOX; 大根=ダイコン/ダイコン:VOICEVOX; 醤油樽=ショオユダル/ショオユソン:VOICEVOX
+sp01-24-113	ng	ok				2.6	幕=マク/マク:VOICEVOX; 冷や=ヒヤ/ヒヤ:VOICEVOX; 酒=サケ/サケ:VOICEVOX; 飲める=ノメル/ノメル:VOICEVOX; 幕=マク/マク:VOICEVOX; 開く=ヒラク/ヒラク:VOICEVOX
+sp01-25-114	ng	ng	開い	ヒライ	アケ	1.8	幕=マク/マク:VOICEVOX; 開い=ヒライ/ヒライ:アケ; 面白い=オモシロイ/オモシロイ:VOICEVOX; 幕=マク/マク:VOICEVOX
+sp01-177-115	ng	ng	面の皮	メンノカワ	ツラ	2.8	五十銭=ゴジュッセン/ゴジュウセン:VOICEVOX; 取ら=トラ/トラ:VOICEVOX; 扱い=アツカイ/アツカイ:VOICEVOX; 面の皮=メンノカワ/ツラノカワ:ツラ; 手=テ/テ:VOICEVOX; 当事者=トオジシャ/トオジシャ:VOICEVOX
+sp01-99-116	ng	ng	妙	ミョオ	タエ	3.7	一生懸命=イッショオケンメエ/イッショオケンメエ:VOICEVOX; 帰っ=カエッ/カエッ:VOICEVOX; 米屋=コメヤ/コメヤ:VOICEVOX; 三升=サンショオ/サンショオ:VOICEVOX; 買っ=カッ/カッ:VOICEVOX; 頭=アタマ/アタマ:VOICEVOX; 掛け=カケ/カケ:VOICEVOX; 飛び出し=トビダシ/トビダシ:VOICEVOX; 妙=ミョオ/ミョオ:タエ
+sp01-192-117	ng	ng	桂馬	ケエマ	ケエバ	0.9	桂馬=ケエマ/ケエマ:ケイバ; 知っ=シッ/シッ:VOICEVOX
+sp01-1	ok	ok				2.7	LLM=エルエルエム/エルエルエム:VOICEVOX; 遊ぼう=アソボオ/アソボオ:VOICEVOX; 番外編=バンガイヘン/バンガイヘン:VOICEVOX; 今日=キョオ/キョオ:VOICEVOX; LLM=エルエルエム/エルエルエム:VOICEVOX; 休み=ヤスミ/ヤスミ:VOICEVOX
+sp01-2	ok	ok				0.4	休み=ヤスミ/ヤスミ:VOICEVOX
+sp01-3	ok	ok				0.0	
+sp01-4	ok	ng	速記本 著作権	ソッキホン チョサッケン	ソッキボン チョサケン	3.6	落語=ラクゴ/ラクゴ:VOICEVOX; 明治時代=メエジジダイ/メエジジダイ:VOICEVOX; 速記本=ソッキホン/ソッキホン:ソッキボン; 国会図書館=コッカイトショカン/コッカイトショカン:VOICEVOX; 見つけ=ミツケ/ミツケ:VOICEVOX; 著作権=チョサッケン/チョサクケン:チョサケン; 切れ=キレ/キレ:VOICEVOX; 本=ホン/ホン:VOICEVOX
+sp01-5	ok	ok				0.9	落語=ラクゴ/ラクゴ:VOICEVOX; 初めて=ハジメテ/ハジメテ:VOICEVOX
+sp01-6	ok	ok				2.1	無く=ナク/ナク:VOICEVOX; 七癖=ナナクセ/ナナクセ:VOICEVOX; 人=ヒト/ヒト:VOICEVOX; 癖=クセ/クセ:VOICEVOX; 癖=クセ/クセ:VOICEVOX
+sp01-7	ok	ok				0.4	癖=クセ/クセ:VOICEVOX
+sp01-8	ok	ok				0.4	言っ=イッ/イッ:VOICEVOX
+sp01-9	ok	ng	今日	キョオ	コンニチウ	3.7	今日=キョオ/キョオ:コンニチウ; 噺=ハナシ/ハナシ:VOICEVOX; 口癖=クチグセ/クチグセ:VOICEVOX; 二人=フタリ/フタリ:VOICEVOX; 笑い=ワライ/ワライ:VOICEVOX; 三代目=サンダイメ/ミヨメ:VOICEVOX; 柳家=ヤナギヤ/ヤナギヤ:VOICEVOX; 小さん=コサン/コサン:VOICEVOX; 二人癖=フタリグセ/フタリクセ:VOICEVOX
+sp01-10	ok	ng	言う 言う	イウ イウ	トオ トオ	3.1	何=ナニ/ナン:VOICEVOX; 見=ミ/ミ:VOICEVOX; 飲める=ノメル/ノメル:VOICEVOX; 言う=イウ/イウ:トウ; 八五郎=ハチゴロオ/ハチゴロオ:VOICEVOX; 何=ナニ/ナン:VOICEVOX; 言う=イウ/イウ:トウ; 熊=クマ/クマ:VOICEVOX
+sp01-11	ok	ok				0.0	
+sp01-12	ok	ok				2.2	隠居=インキョ/インキョ:VOICEVOX; 八五郎=ハチゴロオ/ハチゴロオ:VOICEVOX; 知恵=チエ/チエ:VOICEVOX; 貸す=カス/カス:VOICEVOX; 役=ヤク/ヤク:VOICEVOX
+sp01-13	ok	ok				0.5	隠居=インキョ/インキョ:VOICEVOX
+sp01-14	ok	ok				0.5	知恵袋=チエブクロ/チエブクロ:VOICEVOX
+sp01-16	ok	ok				1.9	久しぶり=ヒサシブリ/ヒサシブリ:VOICEVOX; 頼母子講=タノモシコオ/タノモシコオ:VOICEVOX; 当たっ=アタッ/アタッ:VOICEVOX; 聞い=キイ/キイ:VOICEVOX
+sp01-17	ok	ok				0.4	当たっ=アタッ/アタッ:VOICEVOX
+sp01-18	ok	ok				0.0	
+sp01-19	ok	ok				0.4	言っ=イッ/イッ:VOICEVOX
+sp01-20	ok	ok				1.8	何=ナニ/ナン:VOICEVOX; 喜ば=ヨロコバ/ヨロコバ:VOICEVOX; 芝居=シバイ/シバイ:VOICEVOX; 行っ=イッ/イッ:VOICEVOX
+sp01-21	ok	ok				0.4	行っ=イッ/イッ:VOICEVOX
+sp01-22	ok	ok				0.8	言っ=イッ/イッ:VOICEVOX; 何=ナニ/ナン:VOICEVOX
+sp01-23	ok	ok				0.8	幕=マク/マク:VOICEVOX; 幕=マク/マク:VOICEVOX
+sp01-24	ok	ng	開く	アク	ヒラク	2.4	幕=マク/マク:VOICEVOX; 冷や=ヒヤ/ヒヤ:VOICEVOX; 酒=サケ/サケ:VOICEVOX; 飲める=ノメル/ノメル:VOICEVOX; 幕=マク/マク:VOICEVOX; 開く=アク/ヒラク:ヒラク
+sp01-25	ok	ng	開い	アイ	アケ	1.6	幕=マク/マク:VOICEVOX; 開い=アイ/ヒライ:アケ; 面白い=オモシロイ/オモシロイ:VOICEVOX; 幕=マク/マク:VOICEVOX
+sp01-26	ok	ng	一合	イチゴオ	イッゴオ	3.4	芝居=シバイ/シバイ:VOICEVOX; 見=ミ/ミ:VOICEVOX; 酒=サケ/サケ:VOICEVOX; 飲める=ノメル/ノメル:VOICEVOX; 一合=イチゴオ/イチゴオ:イッゴウ; 酒=サケ/サケ:VOICEVOX; 二合分=ニゴオブン/ニゴオブン:VOICEVOX; 飲める=ノメル/ノメル:VOICEVOX
+sp01-27	ok	ng	下戸	ゲコ	シモト	0.4	下戸=ゲコ/ゲコ:シモト
+sp01-28	ok	ok				1.8	呆れ=アキレ/アキレ:VOICEVOX; 頼母子講=タノモシコオ/タノモシコオ:VOICEVOX; 当たっ=アタッ/アタッ:VOICEVOX; 言う=イウ/イウ:VOICEVOX
+sp01-29	ok	ok				1.8	当たっ=アタッ/アタッ:VOICEVOX; この先=コノサキ/コノサキ:VOICEVOX; 掛け金=カケキン/カケキン:VOICEVOX; 払わ=ハラワ/ハラワ:VOICEVOX
+sp01-30	ok	ok				2.2	当たり前=アタリマエ/アタリマエ:VOICEVOX; 当たり=アタリ/アタリ:VOICEVOX; 逃げ=ニゲ/ニゲ:VOICEVOX; 掛け金=カケキン/カケキン:VOICEVOX; 払う=ハラウ/ハラウ:VOICEVOX
+sp01-31	ok	ok				1.6	当たっ=アタッ/アタッ:VOICEVOX; 人=ヒト/ヒト:VOICEVOX; 当たら=アタラ/アタラ:VOICEVOX; 人=ヒト/ヒト:VOICEVOX
+sp01-32	ok	ok				1.4	癖=クセ/クセ:VOICEVOX; 面白い=オモシロイ/オモシロイ:VOICEVOX; 行っ=イッ/イッ:VOICEVOX
+sp01-33	ok	ok				3.2	人=ヒト/ヒト:VOICEVOX; 言う=イウ/イウ:VOICEVOX; 人=ヒト/ヒト:VOICEVOX; 顔=カオ/カオ:VOICEVOX; 見れ=ミレ/ミレ:VOICEVOX; 飲める=ノメル/ノメル:VOICEVOX; 飲める=ノメル/ノメル:VOICEVOX; 言う=イウ/イウ:VOICEVOX
+sp01-34	ok	ok				0.1	
+sp01-35	ok	ok				3.4	何=ナニ/ナン:VOICEVOX; 見=ミ/ミ:VOICEVOX; 飲める=ノメル/ノメル:VOICEVOX; 八百屋=ヤオヤ/ヤオヤ:VOICEVOX; 来=キ/キ:VOICEVOX; 大根=ダイコン/ダイコン:VOICEVOX; 煮=ニ/ニ:VOICEVOX; 飲める=ノメル/ノメル:VOICEVOX
+sp01-36	ok	ok				2.5	魚=サカナ/サカナ:VOICEVOX; 見=ミ/ミ:VOICEVOX; 飲める=ノメル/ノメル:VOICEVOX; 大根=ダイコン/ダイコン:VOICEVOX; 見=ミ/ミ:VOICEVOX; 飲める=ノメル/ノメル:VOICEVOX
+sp01-37	ok	ng	人聞き	ヒトギキ	ヒトキキ	2.2	互い=タガイ/タガイ:VOICEVOX; 言う=イウ/イウ:VOICEVOX; 飲める=ノメル/ノメル:VOICEVOX; 景気=ケエキ/ケエキ:VOICEVOX; 人聞き=ヒトギキ/ヒトギキ:ヒトキキ
+sp01-38	ok	ng	身代 身代 行き倒れ	シンダイ シンダイ イキダオレ	ミカタ ミカタ ユキダレ	2.7	考え=カンガエ/カンガエ:VOICEVOX; 身代=シンダイ/ミノシロ:ミカタ; 身代=シンダイ/ミノシロ:ミカタ; 限り=カギリ/カギリ:VOICEVOX; 人=ヒト/ヒト:VOICEVOX; 行き倒れ=イキダオレ/イキダオレ:ユキダレ
+sp01-39	ok	ng	縁起	エンギ	エンキ	0.4	縁起=エンギ/エンギ:エンキ
+sp01-40	ok	ok				0.4	言う=イウ/イウ:VOICEVOX
+sp01-41	ok	ok				2.2	言っ=イッ/イッ:VOICEVOX; 互い=タガイ/タガイ:VOICEVOX; 癖=クセ/クセ:VOICEVOX; 飲める=ノメル/ノメル:VOICEVOX; 言わ=イワ/イワ:VOICEVOX
+sp01-42	ok	ok				0.0	
+sp01-43	ok	ok				1.3	言わ=イワ/イワ:VOICEVOX; 互い=タガイ/タガイ:VOICEVOX; 言う=イウ/イウ:VOICEVOX
+sp01-44	ok	ok				0.9	張り合い=ハリアイ/ハリアイ:VOICEVOX; 罰金=バッキン/バッキン:VOICEVOX
+sp01-45	ok	ok				2.1	飲める=ノメル/ノメル:VOICEVOX; 言っ=イッ/イッ:VOICEVOX; 払う=ハラウ/ハラウ:VOICEVOX; 言っ=イッ/イッ:VOICEVOX; 払う=ハラウ/ハラウ:VOICEVOX
+sp01-46	ok	ok				0.4	乗っ=ノッ/ノッ:VOICEVOX
+sp01-47	ok	ok				0.0	
+sp01-48	ok	ok				0.4	一銭=イッセン/イチセン:VOICEVOX
+sp01-49	ok	ok				0.0	
+sp01-50	ok	ok				0.6	二億万円=ニオクマンエン/ニオクマンエン:VOICEVOX
+sp01-51	ok	ok				1.7	払え=ハラエ/ハラエ:VOICEVOX; 約束=ヤクソク/ヤクソク:VOICEVOX; 懐=フトコロ/フトコロ:VOICEVOX; 入っ=ハイッ/ハイッ:VOICEVOX
+sp01-52	ok	ok				0.4	二銭=ニセン/ニセン:VOICEVOX
+sp01-53	ok	ng	五十銭	ゴジュッセン	ゴジェン	2.6	二銭=ニセン/ニセン:VOICEVOX; 払え=ハラエ/ハラエ:VOICEVOX; 済む=スム/スム:VOICEVOX; 思う=オモオ/オモオ:VOICEVOX; 言っ=イッ/イッ:VOICEVOX; 五十銭=ゴジュッセン/ゴジュウセン:ゴジェン
+sp01-54	ok	ok				1.9	言え=イエ/イエ:VOICEVOX; 五十銭=ゴジュッセン/ゴジュウセン:VOICEVOX; 一杯=イッパイ/イッパイ:VOICEVOX; 飲める=ノメル/ノメル:VOICEVOX
+sp01-55	ok	ok				2.1	手=テ/テ:VOICEVOX; 締め=シメ/シメ:VOICEVOX; 締め=シメ/シメ:VOICEVOX; 言っ=イッ/イッ:VOICEVOX; 罰金=バッキン/バッキン:VOICEVOX
+sp01-56	ok	ok				0.0	
+sp01-57	ok	ok				0.9	締め=シメ/シメ:VOICEVOX; 言え=イエ/イエ:VOICEVOX
+sp01-58	ok	ok				0.8	言わ=イワ/イワ:VOICEVOX; 言う=イウ/イウ:VOICEVOX
+sp01-59	ok	ok				0.4	言わ=イワ/イワ:VOICEVOX
+sp01-60	ok	ok				1.0	帰る=カエル/カエル:VOICEVOX; 約束=ヤクソク/ヤクソク:VOICEVOX
+sp01-61	ok	ok				3.1	十回=ジュッカイ/ジュウカイ:VOICEVOX; 言わ=イワ/イワ:VOICEVOX; 五円=ゴエン/ゴエン:VOICEVOX; 苦しい=クルシイ/クルシイ:VOICEVOX; 時期=ジキ/ジキ:VOICEVOX; 五円=ゴエン/ゴエン:VOICEVOX; ひと息=ヒトイキ/ヒトイキ:VOICEVOX
+sp01-62	ok	ok				1.2	何=ナニ/ナン:VOICEVOX; 言わ=イワ/イワ:VOICEVOX; 手=テ/テ:VOICEVOX
+sp01-63	ok	ok				0.0	
+sp01-64	ok	ok				0.4	先輩=センパイ/センパイ:VOICEVOX
+sp01-65	ok	ok				0.4	天気=テンキ/テンキ:VOICEVOX
+sp01-66	ok	ok				1.7	天気=テンキ/テンキ:VOICEVOX; 寒い=サムイ/サムイ:VOICEVOX; 茶=チャ/チャ:VOICEVOX; 飲ん=ノン/ノン:VOICEVOX
+sp01-67	ok	ok				1.7	実=ジツ/ジツ:VOICEVOX; 知恵=チエ/チエ:VOICEVOX; 借り=カリ/カリ:VOICEVOX; 来=キ/キ:VOICEVOX
+sp01-68	ok	ok				1.3	知恵=チエ/チエ:VOICEVOX; 余興=ヨキョオ/ヨキョオ:VOICEVOX; 考え=カンガエ/カンガエ:VOICEVOX
+sp01-69	ok	ok				0.5	友だち=トモダチ/トモダチ:VOICEVOX
+sp01-70	ok	ok				0.8	知っ=シッ/シッ:VOICEVOX; 先輩=センパイ/センパイ:VOICEVOX
+sp01-71	ok	ok				2.5	大変=タイヘン/タイヘン:VOICEVOX; 癖=クセ/クセ:VOICEVOX; 人=ヒト/ヒト:VOICEVOX; 顔=カオ/カオ:VOICEVOX; 見る=ミル/ミル:VOICEVOX; 言う=イウ/イウ:VOICEVOX
+sp01-72	ok	ok				0.4	言う=イウ/イウ:VOICEVOX
+sp01-73	ok	ng	言う	イウ	トオ	1.3	飲める=ノメル/ノメル:VOICEVOX; 言う=イウ/イウ:トウ; 癖=クセ/クセ:VOICEVOX
+sp01-74	ok	ok				1.3	知っ=シッ/シッ:VOICEVOX; 言おう=イオオ/イオオ:VOICEVOX; 思っ=オモッ/オモッ:VOICEVOX
+sp01-75	ok	ok				3.4	餅=モチ/モチ:VOICEVOX; 焼い=ヤイ/ヤイ:VOICEVOX; 来=キ/キ:VOICEVOX; 餅=モチ/モチ:VOICEVOX; 一杯=イッパイ/イッパイ:VOICEVOX; 飲める=ノメル/ノメル:VOICEVOX; 餅=モチ/モチ:VOICEVOX; 一杯=イッパイ/イチバイ:VOICEVOX
+sp01-76	ok	ok				0.9	互い=タガイ/タガイ:VOICEVOX; 癖=クセ/クセ:VOICEVOX
+sp01-77	ok	ok				4.4	張り合い=ハリアイ/ハリアイ:VOICEVOX; 言っ=イッ/イッ:VOICEVOX; 罰金=バッキン/バッキン:VOICEVOX; 五十銭=ゴジュッセン/ゴジュウセン:VOICEVOX; 一言=ヒトコト/ヒトコト:VOICEVOX; 言わ=イワ/イワ:VOICEVOX; 五十銭=ゴジュッセン/ゴジュウセン:VOICEVOX; 言わ=イワ/イワ:VOICEVOX; 手=テ/テ:VOICEVOX; 考え=カンガエ/カンガエ:VOICEVOX
+sp01-78	ok	ok				2.7	待ち=マチ/マチ:VOICEVOX; 約束=ヤクソク/ヤクソク:VOICEVOX; 口癖=クチグセ/クチグセ:VOICEVOX; 言わ=イワ/イワ:VOICEVOX; 理屈=リクツ/リクツ:VOICEVOX; 通ら=トオラ/トオラ:VOICEVOX
+sp01-79	ok	ng	面目 連れ	メンボク ズレ	メンモク ツレ	5.0	理屈=リクツ/リクツ:VOICEVOX; 来=コ/コ:VOICEVOX; 面目=メンボク/メンボク:メンモク; 欲=ヨク/ヨク:VOICEVOX; 二人=フタリ/フタリ:VOICEVOX; 連れ=ズレ/ヅレ:ツレ; 二十回=ニジュッカイ/ニジュウカイ:VOICEVOX; 言わ=イワ/イワ:VOICEVOX; 十円=ジュウエン/ジュウエン:VOICEVOX; 十回=ジュッカイ/ジュウカイ:VOICEVOX; 五円=ゴエン/ゴエン:VOICEVOX
+sp01-80	ok	ok				1.9	作戦=サクセン/サクセン:VOICEVOX; 五十銭=ゴジュッセン/ゴジュウセン:VOICEVOX; 取れ=トレ/トレ:VOICEVOX; 買っ=カッ/カッ:VOICEVOX
+sp01-81	ok	ok				3.4	一回=イッカイ/イチカイ:VOICEVOX; 言わ=イワ/イワ:VOICEVOX; 一割=イチワリ/ヒトワリ:VOICEVOX; 五銭=ゴセン/ゴセン:VOICEVOX; 買っ=カッ/カッ:VOICEVOX; 二回=ニカイ/ニカイ:VOICEVOX; 言わ=イワ/イワ:VOICEVOX; 一円=イチエン/イチエン:VOICEVOX
+sp01-82	ok	ok				1.7	言わ=イワ/イワ:VOICEVOX; 一回=イッカイ/イチカイ:VOICEVOX; 言わ=イワ/イワ:VOICEVOX; 手=テ/テ:VOICEVOX
+sp01-83	ok	ok				0.4	教え=オシエ/オシエ:VOICEVOX
+sp01-84	ok	ok				0.8	先輩=センパイ/センパイ:VOICEVOX; 癖=クセ/クセ:VOICEVOX
+sp01-85	ok	ok				0.0	
+sp01-86	ok	ok				2.6	格好=カッコオ/カッコオ:VOICEVOX; 掛け=カケ/カケ:VOICEVOX; 手=テ/テ:VOICEVOX; 先=サキ/サキ:VOICEVOX; 服=フク/フク:VOICEVOX; 付け=ツケ/ツケ:VOICEVOX
+sp01-87	ok	ok				2.2	大げさ=オオゲサ/オオゲサ:VOICEVOX; 殴り込み=ナグリコミ/ナグリコミ:VOICEVOX; 勘弁=カンベン/カンベン:VOICEVOX; 言っ=イッ/イッ:VOICEVOX; 行く=イク/イク:VOICEVOX
+sp01-88	ok	ok				0.4	言わ=イワ/イワ:VOICEVOX
+sp01-89	ok	ok				0.0	
+sp01-90	ok	ok				1.3	先輩=センパイ/センパイ:VOICEVOX; 行っ=イッ/イッ:VOICEVOX; 言う=イウ/イウ:VOICEVOX
+sp01-91	ok	ok				3.6	話す=ハナス/ハナス:VOICEVOX; 初めて=ハジメテ/ハジメテ:VOICEVOX; 練馬=ネリマ/ネリマ:VOICEVOX; 今年=コトシ/コトシ:VOICEVOX; 大根=ダイコン/ダイコン:VOICEVOX; 大きな=オオキナ/オオキナ:VOICEVOX; 大根=ダイコン/ダイコン:VOICEVOX; 百本=ヒャッポン/ヒャクポン:VOICEVOX
+sp01-92	ok	ok				4.6	漬ける=ツケル/ツケル:VOICEVOX; 四斗樽=シトダル/ヨントソン:VOICEVOX; 二階=ニカイ/ニカイ:VOICEVOX; 棚=タナ/タナ:VOICEVOX; 醤油樽=ショオユダル/ショオユソン:VOICEVOX; 下ろし=オロシ/オロシ:VOICEVOX; 百本=ヒャッポン/モモモト:VOICEVOX; 大根=ダイコン/ダイコン:VOICEVOX; 醤油樽=ショオユダル/ショオユソン:VOICEVOX; 詰まろう=ツマロオ/ツマロオ:VOICEVOX
+sp01-93	ok	ok				2.6	先輩=センパイ/センパイ:VOICEVOX; 百本=ヒャッポン/ヒャクポン:VOICEVOX; 大根=ダイコン/ダイコン:VOICEVOX; 醤油樽=ショオユダル/ショオユソン:VOICEVOX; 詰まら=ツマラ/ツマラ:VOICEVOX; 言う=イウ/イウ:VOICEVOX
+sp01-94	ok	ok				0.0	
+sp01-95	ok	ok				1.5	言っ=イッ/イッ:VOICEVOX; トントン拍子=トントンビョオシ/トントンビョオシ:VOICEVOX; 順序=ジュンジョ/ジュンジョ:VOICEVOX
+sp01-96	ok	ok				4.9	練馬=ネリマ/ネリマ:VOICEVOX; 大根=ダイコン/ダイコン:VOICEVOX; 百本=ヒャッポン/ヒャクポン:VOICEVOX; 四斗樽=シトダル/ヨントソン:VOICEVOX; 醤油樽=ショオユダル/ショオユソン:VOICEVOX; 下ろし=オロシ/オロシ:VOICEVOX; 百本=ヒャッポン/モモモト:VOICEVOX; 大根=ダイコン/ダイコン:VOICEVOX; 醤油樽=ショオユダル/ショオユソン:VOICEVOX; 詰まろう=ツマロオ/ツマロオ:VOICEVOX
+sp01-97	ok	ng	気取ら	ケドラ	キトラレル	1.4	トントン拍子=トントンビョオシ/トントンビョオシ:VOICEVOX; 運ば=ハコバ/ハコバ:VOICEVOX; 気取ら=ケドラ/キドラ:キトラレル
+sp01-98	ok	ok				0.0	
+sp01-99	ok	ng	妙	ミョオ	タエ	4.3	一生懸命=イッショオケンメエ/イッショオケンメエ:VOICEVOX; 帰っ=カエッ/カエッ:VOICEVOX; 米屋=コメヤ/コメヤ:VOICEVOX; 三升=サンジョオ/サンショオ:VOICEVOX; 買っ=カッ/カッ:VOICEVOX; 頭=アタマ/アタマ:VOICEVOX; 掛け=カケ/カケ:VOICEVOX; 飛び出し=トビダシ/トビダシ:VOICEVOX; 妙=ミョオ/ミョオ:タエ
+sp01-100	ok	ok				0.0	
+sp01-101	ok	ok				1.0	来=キ/キ:VOICEVOX; 格好=カッコオ/カッコオ:VOICEVOX
+sp01-102	ok	ok				0.0	
+sp01-103	ok	ok				0.0	
+sp01-104	ok	ok				0.4	何=ナニ/ナン:VOICEVOX
+sp01-105	ok	ok				0.0	
+sp01-106	ok	ok				0.9	話す=ハナス/ハナス:VOICEVOX; 初めて=ハジメテ/ハジメテ:VOICEVOX
+sp01-107	ok	ok				0.4	初めて=ハジメテ/ハジメテ:VOICEVOX
+sp01-108	ok	ok				1.3	黙っ=ダマッ/ダマッ:VOICEVOX; 練馬=ネリマ/ネリマ:VOICEVOX; 大根=ダイコン/ダイコン:VOICEVOX
+sp01-109	ok	ok				0.9	練馬=ネリマ/ネリマ:VOICEVOX; 大根=ダイコン/ダイコン:VOICEVOX
+sp01-110	ok	ok				0.5	百本=ヒャッポン/ヒャクポン:VOICEVOX
+sp01-111	ok	ok				0.0	
+sp01-112	ok	ok				0.4	練馬=ネリマ/ネリマ:VOICEVOX
+sp01-113	ok	ng	精	セエ	ショオ	0.8	餅=モチ/モチ:VOICEVOX; 精=セエ/セエ:ショウ
+sp01-114	ok	ok				0.4	黙っ=ダマッ/ダマッ:VOICEVOX
+sp01-115	ok	ok				2.9	大根=ダイコン/ダイコン:VOICEVOX; 百本=ヒャッポン/ヒャクポン:VOICEVOX; 醤油=ショオユ/ショオユ:VOICEVOX; 樽=タルシ/ソン:VOICEVOX; 四斗樽=シトダル/ヨントソン:VOICEVOX; 大きい=オオキイ/オオキイ:VOICEVOX
+sp01-116	ok	ok				1.4	四斗樽=シトダル/ヨントソン:VOICEVOX; 大きい=オオキイ/オオキイ:VOICEVOX; 決まっ=キマッ/キマッ:VOICEVOX
+sp01-117	ok	ok				2.7	四斗=シト/ヨント:VOICEVOX; 四斗樽=シトダル/ヨントソン:VOICEVOX; 二階=ニカイ/ニカイ:VOICEVOX; 隅=スミ/スミ:VOICEVOX; 醤油樽=ショオユダル/ショオユソン:VOICEVOX; 探し=サガシ/サガシ:VOICEVOX
+sp01-118	ok	ok				0.0	
+sp01-119	ok	ok				2.7	待つ=マツ/マツ:VOICEVOX; 四斗樽=シトダル/ヨントソン:VOICEVOX; 醤油樽=ショオユダル/ショオユソン:VOICEVOX; 棚=タナ/タナ:VOICEVOX; 隅=スミ/スミ:VOICEVOX; 探し=サガシ/サガシ:VOICEVOX
+sp01-120	ok	ok				0.0	
+sp01-121	ok	ok				1.8	百本=ヒャッポン/ヒャクポン:VOICEVOX; 大きな=オオキナ/オオキナ:VOICEVOX; 大根=ダイコン/ダイコン:VOICEVOX; 詰まろう=ツマロオ/ツマロオ:VOICEVOX
+sp01-122	ok	ok				1.9	考えれ=カンガエレ/カンガエレ:VOICEVOX; 百本=ヒャッポン/モモモト:VOICEVOX; 大根=ダイコン/ダイコン:VOICEVOX; 醤油樽=ショオユダル/ショオユソン:VOICEVOX
+sp01-123	ok	ok				1.3	百本=ヒャッポン/ヒャクポン:VOICEVOX; 大根=ダイコン/ダイコン:VOICEVOX; 詰まろう=ツマロオ/ツマロオ:VOICEVOX
+sp01-124	ok	ok				0.4	言う=イウ/イウ:VOICEVOX
+sp01-125	ok	ok				0.8	詰まろう=ツマロオ/ツマロオ:VOICEVOX; 言っ=イッ/イッ:VOICEVOX
+sp01-126	ok	ok				0.4	余る=アマル/アマル:VOICEVOX
+sp01-127	ok	ok				0.9	詰まろう=ツマロオ/ツマロオ:VOICEVOX; 言っ=イッ/イッ:VOICEVOX
+sp01-128	ok	ok				0.4	残る=ノコル/ノコル:VOICEVOX
+sp01-129	ok	ok				1.4	百本=ヒャッポン/モモモト:VOICEVOX; 大根=ダイコン/ダイコン:VOICEVOX; 詰まろう=ツマロオ/ツマロオ:VOICEVOX
+sp01-130	ok	ok				0.5	収まら=オサマラ/オサマラ:VOICEVOX
+sp01-131	ok	ok				0.5	押し込ん=オシコン/オシコン:VOICEVOX
+sp01-132	ok	ok				1.3	押し込ん=オシコン/オシコン:VOICEVOX; 底=ソコ/ソコ:VOICEVOX; 抜ける=ヌケル/ヌケル:VOICEVOX
+sp01-133	ok	ok				0.9	百本=ヒャッポン/ヒャクポン:VOICEVOX; 大根=ダイコン/ダイコン:VOICEVOX
+sp01-134	ok	ok				2.3	言っ=イッ/イッ:VOICEVOX; 来=キ/キ:VOICEVOX; 浅はか=アサハカ/アサハカ:VOICEVOX; 手=テ/テ:VOICEVOX; 引っかかる=ヒッカカル/ヒッカカル:VOICEVOX
+sp01-135	ok	ok				1.2	羽織=ハオリ/ハオリ:VOICEVOX; 着=キ/キ:VOICEVOX; 行く=イク/イク:VOICEVOX
+sp01-136	ok	ok				3.6	横町=ヨコチョオ/ヨコチョオ:VOICEVOX; 若い衆=ワカイシュ/ワカイシュ:VOICEVOX; 集まり=アツマリ/アツマリ:VOICEVOX; 気=キ/キ:VOICEVOX; 進ま=ススマ/ススマ:VOICEVOX; 付き合い=ツキアイ/ツキアイ:VOICEVOX; 一緒=イッショ/イッショ:VOICEVOX; 行き=イキ/イキ:VOICEVOX
+sp01-137	ok	ng	下戸	ゲコ	シモト	0.9	下戸=ゲコ/ゲコ:シモト; 飲める=ノメル/ノメル:VOICEVOX
+sp01-138	ok	ok				1.3	言っ=イッ/イッ:VOICEVOX; 五十銭=ゴジュッセン/ゴジュウセン:VOICEVOX; 出し=ダシ/ダシ:VOICEVOX
+sp01-139	ok	ok				0.0	
+sp01-140	ok	ok				0.4	言っ=イッ/イッ:VOICEVOX
+sp01-141	ok	ok				1.3	言っ=イッ/イッ:VOICEVOX; 百本=ヒャッポン/ヒャクポン:VOICEVOX; 大根=ダイコン/ダイコン:VOICEVOX
+sp01-142	ok	ok				0.0	
+sp01-143	ok	ok				0.4	詰まろう=ツマロオ/ツマロオ:VOICEVOX
+sp01-144	ok	ok				1.3	言っ=イッ/イッ:VOICEVOX; 出し=ダシ/ダシ:VOICEVOX; 約束=ヤクソク/ヤクソク:VOICEVOX
+sp01-145	ok	ok				0.4	約束=ヤクソク/ヤクソク:VOICEVOX
+sp01-146	ok	ok				0.4	出し=ダシ/ダシ:VOICEVOX
+sp01-147	ok	ok				2.1	驚い=オドロイ/オドロイ:VOICEVOX; 聞き=キキ/キキ:VOICEVOX; 今=イマ/イマ:VOICEVOX; 大根=ダイコン/ダイコン:VOICEVOX; 詰まる=ツマル/ツマル:VOICEVOX
+sp01-148	ok	ok				0.4	言っ=イッ/イッ:VOICEVOX
+sp01-149	ok	ok				1.0	半分=ハンブン/ハンブン:VOICEVOX; 負け=マケ/マケ:VOICEVOX
+sp01-150	ok	ok				1.3	言わ=イワ/イワ:VOICEVOX; 約束=ヤクソク/ヤクソク:VOICEVOX; 置い=オイ/オイ:VOICEVOX
+sp01-151	ok	ok				0.4	置い=オイ/オイ:VOICEVOX
+sp01-152	ok	ok				0.8	戸=ト/ト:VOICEVOX; 閉め=シメ/シメ:VOICEVOX
+sp01-153	ok	ok				1.7	町=マチ/マチ:VOICEVOX; 一緒=イッショ/イッショ:VOICEVOX; 行く=イク/イク:VOICEVOX; 言っ=イッ/イッ:VOICEVOX
+sp01-154	ok	ok				0.0	
+sp01-155	ok	ok				1.8	泥棒=ドロボオ/ドロボオ:VOICEVOX; 驚い=オドロイ/オドロイ:VOICEVOX; 夢見=ユメミ/ユメミ:VOICEVOX; 悪かっ=ワルカッ/ワルカッ:VOICEVOX
+sp01-156	ok	ok				0.4	行っ=イッ/イッ:VOICEVOX
+sp01-157	ok	ok				2.6	行き=イキ/イキ:VOICEVOX; 違い=チガイ/チガイ:VOICEVOX; 来る=クル/クル:VOICEVOX; 思っ=オモッ/オモッ:VOICEVOX; 茶=チャ/チャ:VOICEVOX; 待っ=マッ/マッ:VOICEVOX
+sp01-158	ok	ok				0.4	冗談=ジョオダン/ジョオダン:VOICEVOX
+sp01-159	ok	ok				0.0	
+sp01-160	ok	ok				0.0	
+sp01-161	ok	ok				0.6	上がっ=アガッ/アガッ:VOICEVOX
+sp01-162	ok	ok				3.0	行っ=イッ/イッ:VOICEVOX; 練馬=ネリマ/ネリマ:VOICEVOX; 大根=ダイコン/ダイコン:VOICEVOX; 言っ=イッ/イッ:VOICEVOX; 練馬=ネリマ/ネリマ:VOICEVOX; 大根=ダイコン/ダイコン:VOICEVOX; 言わ=イワ/イワ:VOICEVOX
+sp01-163	ok	ok				1.8	練馬=ネリマ/ネリマ:VOICEVOX; 百本=ヒャッポン/ヒャクポン:VOICEVOX; 言っ=イッ/イッ:VOICEVOX; 大笑い=オオワライ/オオワライ:VOICEVOX
+sp01-164	ok	ok				0.5	百本=ヒャッポン/ヒャクポン:VOICEVOX
+sp01-165	ok	ng	詰まる	ツマル	ツマロオ	4.0	最後=サイゴ/サイゴ:VOICEVOX; 行っ=イッ/イッ:VOICEVOX; 詰まろう=ツマロオ/ツマロオ:VOICEVOX; 聞い=キイ/キイ:VOICEVOX; 百本=ヒャッポン/ヒャクポン:VOICEVOX; 大根=ダイコン/ダイコン:VOICEVOX; 詰まる=ツマル/ツマル:ツマロウ; 笑っ=ワラッ/ワラッ:VOICEVOX; 言わ=イワ/イワ:VOICEVOX
+sp01-166	ok	ok				4.2	余る=アマル/アマル:VOICEVOX; 残る=ノコル/ノコル:VOICEVOX; 収まら=オサマラ/オサマラ:VOICEVOX; 押し込ん=オシコン/オシコン:VOICEVOX; 言っ=イッ/イッ:VOICEVOX; 底=ソコ/ソコ:VOICEVOX; 抜ける=ヌケル/ヌケル:VOICEVOX; 来=キ/キ:VOICEVOX; 赤坂=アカサカ/アカサカ:VOICEVOX
+sp01-167	ok	ok				0.9	赤坂=アカサカ/アカサカ:VOICEVOX; 浅はか=アサハカ/アサハカ:VOICEVOX
+sp01-168	ok	ng	若い衆 集まり	ワカイシュ アツマリ	ワカモノシュ ツドリ	4.0	浅はか=アサハカ/アサハカ:VOICEVOX; 羽織=ハオリ/ハオリ:VOICEVOX; 着=キ/キ:VOICEVOX; 出かけ=デカケ/デカケ:VOICEVOX; 行く=イク/イク:VOICEVOX; 聞い=キイ/キイ:VOICEVOX; 町内=チョオナイ/チョオナイ:VOICEVOX; 若い衆=ワカイシュ/ワカイシュ:ワカモノシュ; 集まり=アツマリ/アツマリ:ツドリ
+sp01-169	ok	ng	下戸 逆	ゲコ ギャク	シモト ギャクニ	2.7	下戸=ゲコ/ゲコ:シモト; 飲める=ノメル/ノメル:VOICEVOX; 言っ=イッ/イッ:VOICEVOX; 逆=ギャク/ギャク:ギャクニ; 五十銭=ゴジュッセン/ゴジュウセン:VOICEVOX; 取ら=トラ/トラ:VOICEVOX
+sp01-170	ok	ok				2.2	五十銭=ゴジュッセン/ゴジュウセン:VOICEVOX; 取り=トリ/トリ:VOICEVOX; 行っ=イッ/イッ:VOICEVOX; 取ら=トラ/トラ:VOICEVOX; 帰っ=カエッ/カエッ:VOICEVOX
+sp01-171	ok	ok				1.3	悪い=ワルイ/ワルイ:VOICEVOX; 半分=ハンブン/ハンブン:VOICEVOX; 出す=ダス/ダス:VOICEVOX
+sp01-172	ok	ok				0.0	
+sp01-173	ok	ok				0.5	教え=オシエ/オシエ:VOICEVOX
+sp01-174	ok	ok				1.3	先輩=センパイ/センパイ:VOICEVOX; 役者=ヤクシャ/ヤクシャ:VOICEVOX; 一枚上=イチマイウエ/イチマイウエ:VOICEVOX
+sp01-175	ok	ok				0.9	役者=ヤクシャ/ヤクシャ:VOICEVOX; 学生=ガクセエ/ガクセエ:VOICEVOX
+sp01-176	ok	ok				1.7	意味=イミ/イミ:VOICEVOX; 先輩=センパイ/センパイ:VOICEVOX; 先輩=センパイ/センパイ:VOICEVOX; 賢い=カシコイ/カシコイ:VOICEVOX
+sp01-177	ok	ok				2.8	五十銭=ゴジュッセン/ゴジュウセン:VOICEVOX; 取ら=トラ/トラ:VOICEVOX; 扱い=アツカイ/アツカイ:VOICEVOX; 面の皮=ツラノカワ/ツラノカワ:VOICEVOX; 手=テ/テ:VOICEVOX; 当事者=トオジシャ/トオジシャ:VOICEVOX
+sp01-178	ok	ok				0.6	取ら=トラ/トラ:VOICEVOX
+sp01-179	ok	ng	奪わ	ウバワ	サワ	2.6	引っかから=ヒッカカラ/ヒッカカラ:VOICEVOX; 好き=スキ/スキ:VOICEVOX; 心=ココロ/ココロ:VOICEVOX; 奪わ=ウバワ/ウバワ:サワ; 先輩=センパイ/センパイ:VOICEVOX; 好き=スキ/スキ:VOICEVOX
+sp01-180	ok	ng	草鞋	ワラジ	ワラゲ	2.6	火事=カジ/カジ:VOICEVOX; 大好き=ダイスキ/ダイスキ:VOICEVOX; 枕元=マクラモト/マクラモト:VOICEVOX; 草鞋=ワラジ/ワラジ:ワラゲ; 置い=オイ/オイ:VOICEVOX; 寝る=ネル/ネル:VOICEVOX
+sp01-181	ok	ok				0.8	火事=カジ/カジ:VOICEVOX; 好き=スキ/スキ:VOICEVOX
+sp01-182	ok	ok				0.4	火=ヒ/ヒ:VOICEVOX
+sp01-183	ok	ok				0.9	五十銭=ゴジュッセン/ゴジュウセン:VOICEVOX; 放火=ホオカ/ホオカ:VOICEVOX
+sp01-184	ok	ok				0.4	次=ツギ/ツギ:VOICEVOX
+sp01-185	ok	ok				0.0	
+sp01-186	ok	ok				0.9	次=ツギ/ツギ:VOICEVOX; 勝負事=ショオブゴト/ショオブゴト:VOICEVOX
+sp01-187	ok	ok				0.4	勝負事=ショオブゴト/ショオブゴト:VOICEVOX
+sp01-188	ok	ok				1.7	勝負事=ショオブゴト/ショオブゴト:VOICEVOX; 碁=ゴ/ゴ:VOICEVOX; 将棋=ショオギ/ショオギ:VOICEVOX; 好き=スキ/スキ:VOICEVOX
+sp01-189	ok	ok				2.0	碁=ゴ/ゴ:VOICEVOX; 将棋=ショオギ/ショオギ:VOICEVOX; 先輩=センパイ/センパイ:VOICEVOX; 碁=ゴ/ゴ:VOICEVOX; 将棋=ショオギ/ショオギ:VOICEVOX
+sp01-190	ok	ok				0.0	
+sp01-191	ok	ok				1.8	困っ=コマッ/コマッ:VOICEVOX; 駒=コマ/コマ:VOICEVOX; 名前=ナマエ/ナマエ:VOICEVOX; 知っ=シッ/シッ:VOICEVOX
+sp01-192	ok	ng	桂馬	ケエマ	ケエバ	0.9	桂馬=ケエマ/ケエマ:ケイバ; 知っ=シッ/シッ:VOICEVOX
+sp01-193	ok	ng	香車	キョオシャ	コオシャ	3.5	香車=キョオシャ/キョオシャ:コウシャ; 変=ヘン/ヘン:VOICEVOX; 呼び方=ヨビカタ/ヨビカタ:VOICEVOX; 知っ=シッ/シッ:VOICEVOX; 知っ=シッ/シッ:VOICEVOX; 先輩=センパイ/センパイ:VOICEVOX; 先輩=センパイ/センパイ:VOICEVOX; 来る=クル/クル:VOICEVOX
+sp01-194	ok	ok				2.3	少し=スコシ/スコシ:VOICEVOX; 風呂=フロ/フロ:VOICEVOX; 行か=イカ/イカ:VOICEVOX; 誘い=サソイ/サソイ:VOICEVOX; 来る=クル/クル:VOICEVOX
+sp01-195	ok	ok				0.5	将棋盤=ショオギバン/ショオギバン:VOICEVOX
+sp01-196	ok	ok				0.0	
+sp01-197	ok	ok				3.3	持っ=モッ/モッ:VOICEVOX; 将棋盤=ショオギバン/ショオギバン:VOICEVOX; 前=マエ/マエ:VOICEVOX; 置い=オイ/オイ:VOICEVOX; 王様=オオサマ/オオサマ:VOICEVOX; 適当=テキトオ/テキトオ:VOICEVOX; 置い=オイ/オイ:VOICEVOX
+sp01-198	ok	ok				0.0	
+sp01-199	ok	ng	香車	キョオシャ	コオシャ	4.6	前=マエ/マエ:VOICEVOX; 歩=フ/フ:VOICEVOX; 三枚=サンマイ/サンマイ:VOICEVOX; 桂馬=ケエマ/ケエマ:VOICEVOX; 香車=キョオシャ/キョオシャ:コウシャ; 何=ナニ/ナン:VOICEVOX; 握っ=ニギッ/ニギッ:VOICEVOX; 考え=カンガエ/カンガエ:VOICEVOX; 様子=ヨオス/ヨオス:VOICEVOX; 見せる=ミセル/ミセル:VOICEVOX
+sp01-200	ok	ok				4.6	風呂=フロ/フロ:VOICEVOX; 行か=イカ/イカ:VOICEVOX; 誘い=サソイ/サソイ:VOICEVOX; 来る=クル/クル:VOICEVOX; 来=キ/キ:VOICEVOX; 先=サキ/サキ:VOICEVOX; 行っ=イッ/イッ:VOICEVOX; 言っ=イッ/イッ:VOICEVOX; 将棋=ショオギ/ショオギ:VOICEVOX; 考え=カンガエ/カンガエ:VOICEVOX
+sp01-201	ok	ok				1.4	落ち着い=オチツイ/オチツイ:VOICEVOX; 自分=ジブン/ジブン:VOICEVOX; 思いつい=オモイツイ/オモイツイ:VOICEVOX
+sp01-202	ok	ok				0.0	
+sp01-203	ok	ok				2.6	何=ナニ/ナン:VOICEVOX; 見れ=ミレ/ミレ:VOICEVOX; 好き=スキ/スキ:VOICEVOX; 将棋=ショオギ/ショオギ:VOICEVOX; 絶対=ゼッタイ/ゼッタイ:VOICEVOX; 上がっ=アガッ/アガッ:VOICEVOX
+sp01-204	ok	ok				4.5	絶対=ゼッタイ/ゼッタイ:VOICEVOX; 上がる=アガル/アガル:VOICEVOX; 髪=カミ/カミ:VOICEVOX; 結い=ユイ/ユイ:VOICEVOX; 行っ=イッ/イッ:VOICEVOX; 帰っ=カエッ/カエッ:VOICEVOX; 将棋=ショオギ/ショオギ:VOICEVOX; 遅く=オソク/オソク:VOICEVOX; 頭=アタマ/アタマ:VOICEVOX; 帰っ=カエッ/カエッ:VOICEVOX
+sp01-205	ok	ok				3.5	上がっ=アガッ/アガッ:VOICEVOX; 詰将棋=ツメショオギ/ツメショオギ:VOICEVOX; 聞く=キク/キク:VOICEVOX; 聞か=キカ/キカ:VOICEVOX; 言う=イウ/イウ:VOICEVOX; 駒=コマ/コマ:VOICEVOX; 見せ=ミセ/ミセ:VOICEVOX; 言う=イウ/イウ:VOICEVOX
+sp01-206	ok	ok				2.7	詰将棋=ツメショオギ/ツメショオギ:VOICEVOX; 絶対=ゼッタイ/ゼッタイ:VOICEVOX; 詰ま=ツマ/ツマ:VOICEVOX; 先輩=センパイ/センパイ:VOICEVOX; 首=クビ/クビ:VOICEVOX; 考え込む=カンガエコム/カンガエコム:VOICEVOX
+sp01-207	ok	ok				1.4	夢中=ムチュウ/ムチュウ:VOICEVOX; 詰まろう=ツマロオ/ツマロオ:VOICEVOX; 聞く=キク/キク:VOICEVOX
+sp01-208	ok	ok				4.2	本当=ホントオ/ホントオ:VOICEVOX; 詰む=ツム/ツム:VOICEVOX; 詰ま=ツマ/ツマ:VOICEVOX; 言う=イウ/イウ:VOICEVOX; 詰まろう=ツマロオ/ツマロオ:VOICEVOX; 聞け=キケ/キケ:VOICEVOX; 詰まら=ツマラ/ツマラ:VOICEVOX; 言う=イウ/イウ:VOICEVOX; 決まっ=キマッ/キマッ:VOICEVOX
+sp01-209	ok	ok				1.4	将棋=ショオギ/ショオギ:VOICEVOX; 夢中=ムチュウ/ムチュウ:VOICEVOX; 一番=イチバン/イチバン:VOICEVOX
+sp01-210	ok	ok				2.7	詰む=ツム/ツム:VOICEVOX; 聞い=キイ/キイ:VOICEVOX; 詰ま=ツマ/ツマ:VOICEVOX; 言っ=イッ/イッ:VOICEVOX; 詰まろう=ツマロオ/ツマロオ:VOICEVOX; 聞く=キク/キク:VOICEVOX
+sp01-211	ok	ok				0.9	将棋盤=ショオギバン/ショオギバン:VOICEVOX; 借りる=カリル/カリル:VOICEVOX
+sp01-212	ok	ok				3.9	待っ=マッ/マッ:VOICEVOX; 先輩=センパイ/センパイ:VOICEVOX; 凝る=コル/コル:VOICEVOX; 人=ヒト/ヒト:VOICEVOX; 誰=ダレ/ダレ:VOICEVOX; 考え=カンガエ/カンガエ:VOICEVOX; 詰将棋=ツメショオギ/ツメショオギ:VOICEVOX; 絶対=ゼッタイ/ゼッタイ:VOICEVOX; 聞く=キク/キク:VOICEVOX
+sp01-213	ok	ng	所沢 藤吉 所沢	トコロザワ トオキチ トコロザワ	トコルザワ フジヨシ トコルザワ	4.3	聞か=キカ/キカ:VOICEVOX; 所沢=トコロザワ/トコロザワ:トコルザワ; 藤吉=トオキチ/フジヨシ:フジヨシ; 三日三晩寝=ミッカミバンネ/ミッカサンバンネ:VOICEVOX; 考え=カンガエ/カンガエ:VOICEVOX; 詰将棋=ツメショオギ/ツメショオギ:VOICEVOX; 言う=イウ/イウ:VOICEVOX; 所沢=トコロザワ/トコロザワ:トコルザワ; 埼玉=サイタマ/サイタマ:VOICEVOX
+sp01-214	ok	ok				0.0	
+sp01-215	ok	ok				0.4	忘れ=ワスレ/ワスレ:VOICEVOX
+sp01-216	ok	ok				1.2	今度=コンド/コンド:VOICEVOX; 茶=チャ/チャ:VOICEVOX; 待っ=マッ/マッ:VOICEVOX
+sp01-217	ok	ng	担い 香車	カツイ キョオシャ	カツ コオシャ	6.0	将棋盤=ショオギバン/ショオギバン:VOICEVOX; 担い=カツイ/カツイ:カツ; 一生懸命=イッショオケンメエ/イッショオケンメエ:VOICEVOX; 帰っ=カエッ/カエッ:VOICEVOX; 見える=ミエル/ミエル:VOICEVOX; 盤=バン/バン:VOICEVOX; 据え=スエ/スエ:VOICEVOX; 桂馬=ケエマ/ケエマ:VOICEVOX; 香車=キョオシャ/キョオシャ:コウシャ; 歩=フ/フ:VOICEVOX; 三枚=サンマイ/サンマイ:VOICEVOX; 握っ=ニギッ/ニギッ:VOICEVOX; 考え=カンガエ/カンガエ:VOICEVOX
+sp01-218	ok	ok				2.5	来=キ/キ:VOICEVOX; 取ら=トラ/トラ:VOICEVOX; 顔=カオ/カオ:VOICEVOX; 来=キ/キ:VOICEVOX; 行く=イク/イク:VOICEVOX; 打つ=ウツ/ウツ:VOICEVOX
+sp01-219	ok	ok				0.8	風呂=フロ/フロ:VOICEVOX; 行か=イカ/イカ:VOICEVOX
+sp01-220	ok	ok				1.7	人=ヒト/ヒト:VOICEVOX; 考え事=カンガエゴト/カンガエゴト:VOICEVOX; 先=サキ/サキ:VOICEVOX; 行っ=イッ/イッ:VOICEVOX
+sp01-221	ok	ok				2.1	将棋=ショオギ/ショオギ:VOICEVOX; 指し=サシ/サシ:VOICEVOX; 相手=アイテ/アイテ:VOICEVOX; 将棋=ショオギ/ショオギ:VOICEVOX; 嫌い=キライ/キライ:VOICEVOX
+sp01-222	ok	ok				0.8	急=キュウ/キュウ:VOICEVOX; 好き=スキ/スキ:VOICEVOX
+sp01-223	ok	ok				3.6	相手=アイテ/アイテ:VOICEVOX; 見る=ミル/ミル:VOICEVOX; 詰将棋=ツメショオギ/ツメショオギ:VOICEVOX; 見せ=ミセ/ミセ:VOICEVOX; 詰将棋=ツメショオギ/ツメショオギ:VOICEVOX; 考え=カンガエ/カンガエ:VOICEVOX; 王様=オオサマ/オオサマ:VOICEVOX; 裸=ハダカ/ハダカ:VOICEVOX
+sp01-224	ok	ok				0.5	春先=ハルサキ/ハルサキ:VOICEVOX
+sp01-225	ok	ok				0.8	駒=コマ/コマ:VOICEVOX; 見せ=ミセ/ミセ:VOICEVOX
+sp01-226	ok	ok				0.0	
+sp01-227	ok	ng	香車	キョオシャ	コオシャ	3.9	歩=フ/フ:VOICEVOX; 三枚=サンマイ/サンマイ:VOICEVOX; 桂馬=ケエマ/ケエマ:VOICEVOX; 香車=キョオシャ/キョオシャ:コウシャ; 離れ=ハナレ/ハナレ:VOICEVOX; 駒=コマ/コマ:VOICEVOX; 二枚=ニマイ/ニマイ:VOICEVOX; 待っ=マッ/マッ:VOICEVOX; 逃げ=ニゲ/ニゲ:VOICEVOX
+sp01-228	ok	ok				2.5	逃げ=ニゲ/ニゲ:VOICEVOX; 逃げ=ニゲ/ニゲ:VOICEVOX; 最初=サイショ/サイショ:VOICEVOX; 頭=アタマ/アタマ:VOICEVOX; 打っ=ウッ/ウッ:VOICEVOX; 逃げ=ニゲ/ニゲ:VOICEVOX
+sp01-229	ok	ok				1.7	王様=オオサマ/オオサマ:VOICEVOX; 飛べる=トベル/トベル:VOICEVOX; 一=ヒト/ヒト:VOICEVOX; 動け=ウゴケ/ウゴケ:VOICEVOX
+sp01-230	ok	ok				0.4	不自由=フジユウ/フジユウ:VOICEVOX
+sp01-231	ok	ok				0.8	何=ナニ/ナン:VOICEVOX; 言っ=イッ/イッ:VOICEVOX
+sp01-232	ok	ok				0.0	
+sp01-233	ok	ok				3.7	待っ=マッ/マッ:VOICEVOX; 急=キュウ/キュウ:VOICEVOX; 行か=イカ/イカ:VOICEVOX; 考え=カンガエ/カンガエ:VOICEVOX; 楽しい=タノシイ/タノシイ:VOICEVOX; 誰=ダレ/ダレ:VOICEVOX; 考え=カンガエ/カンガエ:VOICEVOX; 詰将棋=ツメショオギ/ツメショオギ:VOICEVOX
+sp01-234	ok	ok				1.0	八王子=ハチオオジ/ハチオオジ:VOICEVOX; 八王子=ハチオオジ/ハチオオジ:VOICEVOX
+sp01-235	ok	ok				0.0	
+sp01-236	ok	ng	所沢 所沢	トコロザワ トコロザワ	トコルザワ トコルザワ	1.4	所沢=トコロザワ/トコロザワ:トコルザワ; 所沢=トコロザワ/トコロザワ:トコルザワ; 十吉=ジュウキチ/ジュウキチ:VOICEVOX
+sp01-237	ok	ng	藤吉	トオキチ	フジヨシ	0.9	所沢=トコロザワ/トコロザワ:VOICEVOX; 藤吉=トオキチ/フジヨシ:フジヨシ
+sp01-238	ok	ok				0.5	同じ=オナジ/オナジ:VOICEVOX
+sp01-239	ok	ok				0.4	難しい=ムズカシイ/ムズカシイ:VOICEVOX
+sp01-240	ok	ok				1.9	難しい=ムズカシイ/ムズカシイ:VOICEVOX; 三日三晩=ミッカミバン/ミッカサンバン:VOICEVOX; 寝=ネ/ネ:VOICEVOX; 考え=カンガエ/カンガエ:VOICEVOX
+sp01-241	ok	ok				1.3	大変=タイヘン/タイヘン:VOICEVOX; 待っ=マッ/マッ:VOICEVOX; 逃げる=ニゲル/ニゲル:VOICEVOX
+sp01-242	ok	ok				0.4	詰まろう=ツマロオ/ツマロオ:VOICEVOX
+sp01-243	ok	ok				0.8	待っ=マッ/マッ:VOICEVOX; 待っ=マッ/マッ:VOICEVOX
+sp01-244	ok	ok				0.4	詰まろう=ツマロオ/ツマロオ:VOICEVOX
+sp01-245	ok	ok				0.4	詰まら=ツマラ/ツマラ:VOICEVOX
+sp01-246	ok	ok				2.2	言っ=イッ/イッ:VOICEVOX; 言っ=イッ/イッ:VOICEVOX; 逃がさ=ニガサ/ニガサ:VOICEVOX; 長屋=ナガヤ/ナガヤ:VOICEVOX; 出=デ/デ:VOICEVOX
+sp01-247	ok	ok				0.0	
+sp01-248	ok	ok				0.9	五十銭=ゴジュッセン/ゴジュウセン:VOICEVOX; 出す=ダス/ダス:VOICEVOX
+sp01-249	ok	ng	胸ぐら	ムナグラ	ムネグラ	0.9	胸ぐら=ムナグラ/ムナグラ:ムネグラ; 放し=ハナシ/ハナシ:VOICEVOX
+sp01-250	ok	ok				0.5	放さ=ハナサ/ハナサ:VOICEVOX
+sp01-251	ok	ok				0.0	
+sp01-252	ok	ok				0.4	言う=イウ/イウ:VOICEVOX
+sp01-253	ok	ok				3.3	静か=シズカ/シズカ:VOICEVOX; 取っ=トッ/トッ:VOICEVOX; 五十銭=ゴジュッセン/ゴジュウセン:VOICEVOX; 返す=カエス/カエス:VOICEVOX; 五十銭=ゴジュッセン/ゴジュウセン:VOICEVOX; 夜逃げ=ヨニゲ/ヨニゲ:VOICEVOX; 受け取り=ウケトリ/ウケトリ:VOICEVOX
+sp01-254	ok	ok				0.8	一杯=イッパイ/イッパイ:VOICEVOX; 飲める=ノメル/ノメル:VOICEVOX
+sp01-255	ok	ok				0.9	言っ=イッ/イッ:VOICEVOX; 差し引い=サシヒイ/サシヒイ:VOICEVOX
+sp01-256	ok	ok				0.4	終わり=オワリ/オワリ:VOICEVOX
+sp01-257	ok	ok				0.4	終わり=オワリ/オワリ:VOICEVOX
+sp01-258	ok	ok				0.9	五十銭=ゴジュッセン/ゴジュウセン:VOICEVOX; 取ら=トラ/トラ:VOICEVOX
+sp01-259	ok	ok				0.9	先輩=センパイ/センパイ:VOICEVOX; 取ら=トラ/トラ:VOICEVOX
+sp01-260	ok	ng	書い 直さ	カイ ナオサ	カク ナオス	5.0	明治=メエジ/メエジ:VOICEVOX; 速記=ソッキ/ソッキ:VOICEVOX; 旧字=キュウジ/キュウジ:VOICEVOX; 旧仮名=キュウカナ/キュウカナ:VOICEVOX; 書い=カイ/カイ:カク; 最初=サイショ/サイショ:VOICEVOX; 手元=テモト/テモト:VOICEVOX; LLM=エルエルエム/エルエルエム:VOICEVOX; 今=イマ/イマ:VOICEVOX; 言葉=コトバ/コトバ:VOICEVOX; 直さ=ナオサ/ナオサ:ナオス
+sp01-261	ok	ok				0.9	LLM=エルエルエム/エルエルエム:VOICEVOX; 出番=デバン/デバン:VOICEVOX
+sp01-262	ok	ok				2.2	大根=ダイコン/ダイコン:VOICEVOX; 場面=バメン/バメン:VOICEVOX; 詰まろう=ツマロオ/ツマロオ:VOICEVOX; 全部=ゼンブ/ゼンブ:VOICEVOX; 詰まる=ツマル/ツマル:VOICEVOX
+sp01-263	ok	ok				1.7	詰まる=ツマル/ツマル:VOICEVOX; 聞い=キイ/キイ:VOICEVOX; 詰ま=ツマ/ツマ:VOICEVOX; 言わ=イワ/イワ:VOICEVOX
+sp01-264	ok	ok				2.3	噺=ハナシ/ハナシ:VOICEVOX; 仕掛け=シカケ/シカケ:VOICEVOX; 台本=ダイホン/ダイホン:VOICEVOX; 原本=ゲンポン/ゲンポン:VOICEVOX; 書き直し=カキナオシ/カキナオシ:VOICEVOX
+sp01-265	ok	ok				0.9	LLM=エルエルエム/エルエルエム:VOICEVOX; 休み=ヤスミ/ヤスミ:VOICEVOX
+sp01-266	ok	ok				0.9	動画=ドオガ/ドオガ:VOICEVOX; 次回=ジカイ/ジカイ:VOICEVOX
+sp01-267	ok	ok				0.8	次回=ジカイ/ジカイ:VOICEVOX; 見=ミ/ミ:VOICEVOX

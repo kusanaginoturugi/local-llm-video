@@ -139,6 +139,7 @@ VOICEVOX 本体のユーザー辞書は変更しません。英字の語は単�
 耳が VOICEVOX の読み方に慣れると、聞き間違えやすい読みに気づきにくくなります。公開の前に `voice/check.py` で 2 通りに確かめます（手順は `AGENTS.md` の「合成したあと、公開する前に」）。
 
 - `python3 voice/check.py --kana`：合成した読み（カナ）を全行出します。「5分の1」を「ゴフンノイチ」と読むような、同じ字の読み違いはここでしか見つかりません。辞書や読みを直したのにまだ合成し直していない行には「※合成し直し」と付きます。
+- 手元の LLM に読みを確かめさせる実験（`voice/kana_bench.py`、記録は `voice/kana_bench/notes.md`）。別の辞書の読みと突き合わせる `voice/reading_diff.py` は Sudachi を使います：`python3 -m venv .venv-sudachi && .venv-sudachi/bin/pip install sudachipy sudachidict_core`
 - `python3 voice/check.py`：合成した声を文字起こしのサーバー（OpenAI 互換の `/v1/audio/transcriptions`。既定は `http://127.0.0.1:8082` の Haas、`ASR_URL` で変えられる）に送り、台本とずれている行を、ずれの大きい順に出します（第1弾では「Qwen 3」が「クエン酸」と書き取られて見つかりました）。英語をカタカナで書き取るだけのずれも出るので、上から耳で確かめてください。
 
 確認用に、`video/render.py --preview 30`（先頭 30 秒）、`--start 1000 --preview 40`（1000 秒から 40 秒）、`--still 64`（64 行目の 1 コマ）、`--description`（概要欄だけ）が使えます。
