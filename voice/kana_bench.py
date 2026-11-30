@@ -1,0 +1,198 @@
+#!/usr/bin/env python3
+"""手元の LLM に VOICEVOX の読み（カナ）を確かめさせて、どれくらい当たるかを測る。
+
+  python3 voice/kana_bench.py build                  # 問題を作る → voice/kana_bench/cases.tsv
+  python3 voice/kana_bench.py run gemma-4-12b-it-qat-imatrix   # LLM に解かせる → voice/kana_bench/<モデル>.tsv
+  python3 voice/kana_bench.py score                  # モデルごとの成績
+  PROMPT=2 python3 voice/kana_bench.py run <モデル>   # VOICEVOX のカナの書き方を説明した問い方で → <モデル>.p2.tsv
+
+問題は 2 種類。
+- 読み違い：これまでの回で辞書（dict.tsv・dict_common.tsv）や行ごとの読み（yomi 列）で直した語。
+  その語の直しだけを外して VOICEVOX に読ませ、直したときと読みが違えば（アクセントと区切りは無視）、読み違いの問題にする。
+- 正しい読み：番外編の 266 行（Claude Code が全行読んで、読み違いがないと確かめた。sp01/notes.md）。
+
+LLM は llama-server（既定 http://127.0.0.1:8080、LLM_URL で変える）の /v1/chat/completions に送る。
+"""
+import csv
+import json
+import os
+import re
+import sys
+import time
+import urllib.request
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(HERE)
+sys.path.insert(0, ROOT)
+import synth  # noqa: E402
+
+OUT = os.path.join(HERE, "kana_bench")
+CASES = os.path.join(OUT, "cases.tsv")
+LLM = os.environ.get("LLM_URL", "http://127.0.0.1:8080")
+SPEAKER = 2  # 読みは話者でほとんど変わらないので、めたん（ノーマル）で作る
+
+PROMPT = """VOICEVOX という読み上げソフトが、台本の 1 行をどう読むかをカナで出しています。
+カナの ' はアクセント、/ と 、 は区切り、_ は無声化の印です。アクセントと区切りは気にしなくてかまいません。
+台本の漢字・数字・英字が、日本語として間違った読み方になっていないかだけを確かめてください。
+間違いがあれば、台本での表記、VOICEVOX の読み、正しい読みを答えてください。
+
+台本: {text}
+読み: {kana}
+
+JSON だけで答えてください。
+間違いがないとき: {{"ok": true}}
+間違いがあるとき: {{"ok": false, "word": "台本での表記", "read": "VOICEVOX の読み", "correct": "正しい読み"}}"""
+
+# 1 の問い方だと、カナの書き方（「は」を「ワ」と書くなど）を読み違いと言うことが多かったので、書き方を説明する
+PROMPT2 = PROMPT.replace("アクセントと区切りは気にしなくてかまいません。\n", """アクセントと区切りは気にしなくてかまいません。
+カナは発音どおりに書かれています。次のものは読み違いではありません。
+- 助詞の「は」「へ」「を」は「ワ」「エ」「オ」と書く（ずんだもんは → ズンダモンワ）
+- 伸ばす音は母音を重ねて書く（ちょうど → チョオド、先生 → センセエ、スーパー → スウパア）
+- 英字の語や略語は、ふつうに口で言う読み方なら正しい（LLM → エルエルエム）
+- ひらがな・カタカナで書いてある語は、そのまま読めていれば正しい
+正しい読みが VOICEVOX の読みと同じになるなら、それは間違いではありません。
+""")
+PROMPTS = {"1": PROMPT, "2": PROMPT2}
+PROMPT_NO = os.environ.get("PROMPT", "1")
+
+
+def kana_of(text):
+    return json.loads(synth.post("/audio_query", {"speaker": SPEAKER, "text": text}))["kana"]
+
+
+def plain(kana):
+    """アクセント・区切り・無声化の印と句読点を外して、読みだけを比べる。"""
+    return re.sub(r"['/_、。？！?!]", "", kana)
+
+
+def episode_dirs():
+    return sorted(d for d in os.listdir(os.path.join(ROOT, "episodes"))
+                  if os.path.exists(os.path.join(ROOT, "episodes", d, "script.tsv")))
+
+
+def build():
+    common = [(w["surface"], w["reading"]) for w in synth.load_tsv(os.path.join(HERE, "dict_common.tsv"))]
+    rows, seen = [], set()
+    for ep in episode_dirs():
+        d = os.path.join(ROOT, "episodes", ep)
+        lines = synth.load_tsv(os.path.join(d, "script.tsv"))
+        words = [(w["surface"], w["reading"]) for w in synth.load_tsv(os.path.join(d, "dict.tsv"))] \
+            if os.path.exists(os.path.join(d, "dict.tsv")) else []
+        direction = {r["no"]: r for r in synth.load_tsv(os.path.join(d, "direction.tsv"))} \
+            if os.path.exists(os.path.join(d, "direction.tsv")) else {}
+        # 直した語ごとに、それを含む最初の行で問題を作る。(語, 読み, どこの直しか, 行番号に限るか)
+        fixes = [(s, r, "episode", None) for s, r in words] + [(s, r, "common", None) for s, r in common]
+        for no, dr in direction.items():
+            fixes += [(s, r, "yomi", no) for s, r in synth.line_words(dr.get("yomi"))]
+        for surface, reading, kind, only_no in fixes:
+            if (surface, reading) in seen:
+                continue
+            for ln in lines:
+                if only_no and ln["no"] != only_no:
+                    continue
+                if surface not in ln["text"] or direction.get(ln["no"], {}).get("sound"):
+                    continue
+                yomi = direction.get(ln["no"], {}).get("yomi") or ""
+                drop = lambda ws: [w for w in ws if w != (surface, reading)]  # noqa: E731
+                ys = ";".join(f"{a}={b}" for a, b in drop(synth.line_words(yomi)))
+                wrong = kana_of(synth.apply_dict(ln["text"], ys, drop(words), drop(common)))
+                right = kana_of(synth.apply_dict(ln["text"], yomi, words, common))
+                if plain(wrong) != plain(right):
+                    seen.add((surface, reading))
+                    rows.append({"id": f"{ep}-{ln['no']}-{len(rows)}", "label": "ng", "word": surface,
+                                 "correct": reading, "fix": kind, "text": ln["text"], "kana": wrong})
+                break
+        print(f"\r{ep}: 読み違い {len(rows)} 問", end="", file=sys.stderr)
+    print(file=sys.stderr)
+
+    sp = os.path.join(ROOT, "episodes", "sp01")
+    sp_words = [(w["surface"], w["reading"]) for w in synth.load_tsv(os.path.join(sp, "dict.tsv"))]
+    sp_dir = {r["no"]: r for r in synth.load_tsv(os.path.join(sp, "direction.tsv"))}
+    n = 0
+    for ln in synth.load_tsv(os.path.join(sp, "script.tsv")):
+        dr = sp_dir.get(ln["no"], {})
+        if dr.get("sound"):
+            continue
+        kana = kana_of(synth.apply_dict(ln["text"], dr.get("yomi"), sp_words, common))
+        rows.append({"id": f"sp01-{ln['no']}", "label": "ok", "word": "", "correct": "", "fix": "",
+                     "text": ln["text"], "kana": kana})
+        n += 1
+    print(f"正しい読み {n} 問", file=sys.stderr)
+
+    os.makedirs(OUT, exist_ok=True)
+    with open(CASES, "w", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=list(rows[0]), delimiter="\t")
+        w.writeheader()
+        w.writerows(rows)
+    print(CASES)
+
+
+def ask(model, text, kana):
+    body = {"model": model, "temperature": 0, "max_tokens": 4096,  # 考えてから答えるモデルもあるので多めに
+            "messages": [{"role": "user", "content": PROMPTS[PROMPT_NO].format(text=text, kana=kana)}],
+            "response_format": {"type": "json_object"},
+            "chat_template_kwargs": {"enable_thinking": False}}
+    req = urllib.request.Request(f"{LLM}/v1/chat/completions", data=json.dumps(body).encode(), method="POST",
+                                 headers={"Content-Type": "application/json"})
+    with urllib.request.urlopen(req, timeout=600) as res:
+        return json.load(res)["choices"][0]["message"]["content"]
+
+
+def run(model):
+    cases = synth.load_tsv(CASES)
+    suffix = "" if PROMPT_NO == "1" else f".p{PROMPT_NO}"
+    path = os.path.join(OUT, re.sub(r"[^A-Za-z0-9._-]", "_", model) + suffix + ".tsv")
+    done = {r["id"]: r for r in synth.load_tsv(path)} if os.path.exists(path) else {}
+    fields = ["id", "label", "verdict", "word", "read", "correct", "seconds", "raw"]
+    with open(path, "w", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=fields, delimiter="\t")
+        w.writeheader()
+        for i, c in enumerate(cases, 1):
+            if c["id"] in done:
+                w.writerow(done[c["id"]])
+                continue
+            t = time.time()
+            raw = ask(model, c["text"], c["kana"])
+            try:
+                ans = json.loads(raw)
+                verdict = "ok" if ans.get("ok") else "ng"
+            except (json.JSONDecodeError, AttributeError):
+                ans, verdict = {}, "error"
+            w.writerow({"id": c["id"], "label": c["label"], "verdict": verdict,
+                        "word": ans.get("word", ""), "read": ans.get("read", ""), "correct": ans.get("correct", ""),
+                        "seconds": f"{time.time() - t:.1f}", "raw": raw.replace("\n", " ").replace("\t", " ")})
+            f.flush()
+            print(f"\r{i}/{len(cases)}", end="", file=sys.stderr)
+    print(file=sys.stderr)
+    print(path)
+
+
+def same(r):
+    kata = lambda t: "".join(chr(ord(c) + 0x60) if "ぁ" <= c <= "ゖ" else c for c in plain(t)).replace("ー", "")  # noqa: E731
+    return r["verdict"] == "ng" and r["read"] and kata(r["read"]) == kata(r["correct"])
+
+
+def score():
+    cases = {c["id"]: c for c in synth.load_tsv(CASES)}
+    print("モデル\t読み違いを見つけた\t語まで当てた\t正しい行を間違いと言った\t1 問の秒数")
+    for name in sorted(os.listdir(OUT)):
+        if name == "cases.tsv" or not name.endswith(".tsv"):
+            continue
+        res = synth.load_tsv(os.path.join(OUT, name))
+        ng = [r for r in res if r["label"] == "ng"]
+        ok = [r for r in res if r["label"] == "ok"]
+        hit = [r for r in ng if r["verdict"] == "ng"]
+        exact = [r for r in hit if cases[r["id"]]["word"] in r["word"] or (r["word"] and r["word"] in cases[r["id"]]["word"])]
+        false = [r for r in ok if r["verdict"] != "ok"]
+        sec = sum(float(r["seconds"]) for r in res) / max(len(res), 1)
+        print(f"{name[:-4]}\t{len(hit)}/{len(ng)}\t{len(exact)}/{len(ng)}\t{len(false)}/{len(ok)}\t{sec:.1f}")
+        # 「VOICEVOX の読み」と「正しい読み」が同じ答えは、間違いを指していないので外す
+        hit2 = [r for r in hit if not same(r)]
+        exact2 = [r for r in exact if not same(r)]
+        false2 = [r for r in false if not same(r)]
+        print(f"  （読みが同じ答えを外す）\t{len(hit2)}/{len(ng)}\t{len(exact2)}/{len(ng)}\t{len(false2)}/{len(ok)}\t")
+
+
+if __name__ == "__main__":
+    cmd = sys.argv[1] if len(sys.argv) > 1 else "score"
+    {"build": build, "run": lambda: run(sys.argv[2]), "score": score}[cmd]()

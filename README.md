@@ -82,7 +82,7 @@ YouTube の解説動画シリーズ「ローカル LLM で遊ぼう」を作る�
 | `voice/dict_common.tsv` | シリーズ共通の読み（毎回出てくる技術用語） |
 | `voice/synth.py` | VOICEVOX で一括合成し、その回の `out/voice/` に wav とタイムラインを出す |
 | `voice/score.py` | 音名と長さを並べたテキストから、VOICEVOX の歌の楽譜（JSON）を作る。direction.tsv の sing 列に .txt を書けば synth.py が直接読む |
-| `voice/check.py` | 合成した声を whisper-server で文字起こしし、台本とずれている行を一覧にする |
+| `voice/check.py` | 合成した読み（カナ）を全行出す（`--kana`）。合成した声を文字起こしし、台本とずれている行を一覧にする |
 | `video/slidekit.py` | `slides.py` で使う画面の部品（title・table・term・flow など） |
 | `video/make_mouths.py` | 公式の SD 絵から口パク用の差分（閉じ・半開き・開き）を作る |
 | `video/termshot.py` | コマンドを仮想の端末で動かし、画面を PNG にする（pyte が必要） |
@@ -136,7 +136,10 @@ live2d-py は Live2D Cubism SDK を使います。個人の制作では出版許
 VOICEVOX 本体のユーザー辞書は変更しません。英字の語は単語の区切りでだけ置き換えます（`ini` は `Gemini` には当たりません）。
 1 か所だけの読み間違いは辞書に入れず、行ごとの読みで直してください。`annotate` 列が `yes` の語は、字幕で最初に出たときだけ「VRAM（ブイラム）」のように読みを添えます。
 
-耳が VOICEVOX の読み方に慣れると、聞き間違えやすい読みに気づきにくくなります。`python3 voice/check.py` で合成した声を whisper-server に文字起こしさせ、台本とずれている行を、ずれの大きい順に出せます（第1弾では「Qwen 3」が「クエン酸」と書き取られて見つかりました）。英語をカタカナで書き取るだけのずれも出るので、上から耳で確かめてください。
+耳が VOICEVOX の読み方に慣れると、聞き間違えやすい読みに気づきにくくなります。公開の前に `voice/check.py` で 2 通りに確かめます（手順は `AGENTS.md` の「合成したあと、公開する前に」）。
+
+- `python3 voice/check.py --kana`：合成した読み（カナ）を全行出します。「5分の1」を「ゴフンノイチ」と読むような、同じ字の読み違いはここでしか見つかりません。辞書や読みを直したのにまだ合成し直していない行には「※合成し直し」と付きます。
+- `python3 voice/check.py`：合成した声を文字起こしのサーバー（OpenAI 互換の `/v1/audio/transcriptions`。既定は `http://127.0.0.1:8082` の Haas、`ASR_URL` で変えられる）に送り、台本とずれている行を、ずれの大きい順に出します（第1弾では「Qwen 3」が「クエン酸」と書き取られて見つかりました）。英語をカタカナで書き取るだけのずれも出るので、上から耳で確かめてください。
 
 確認用に、`video/render.py --preview 30`（先頭 30 秒）、`--start 1000 --preview 40`（1000 秒から 40 秒）、`--still 64`（64 行目の 1 コマ）、`--description`（概要欄だけ）が使えます。
 

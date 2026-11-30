@@ -1,19 +1,27 @@
 #!/usr/bin/env python3
-"""合成した声を whisper-server で文字起こしし、台本とずれている行を一覧にする。
+"""合成した声が台本どおりに読めているかを確かめる。見方は 2 つある。
 
-耳が VOICEVOX の読み方に慣れてしまうと、「Qwen 3」が「クエン酸」に聞こえるような
-読み間違いに気づきにくい。初めて聞く人の代わりに Whisper に聞かせて、台本と比べる。
+  python3 voice/check.py --kana     # 合成した読み（カナ）を全行出す。読み違いは、まずここで字で探す
+  python3 voice/check.py            # 文字起こしして、台本との似ている度合いが低い行から 20 行を表示
+  python3 voice/check.py --all      # 文字起こしの全行を表示
+  python3 voice/check.py --only 33  # 指定した行だけ（--kana と一緒にも使える）
 
-  python3 voice/check.py            # 似ている度合いが低い行から 20 行を表示
-  python3 voice/check.py --all      # 全行を表示
-  python3 voice/check.py --only 33  # 指定した行だけ
+文字起こしには、同じ字の読み違いが見えない。「5分の1」を「ゴフンノイチ」と読んでも、書き取りは「5分の1」に戻って、
+台本とぴったり合ってしまう。だから先に --kana で読みを全行見る。文字起こしは、聞き間違えやすい言い回し
+（「Qwen 3」が「クエン酸」に聞こえる、など）を探すのに使う。
 
-whisper-server（既定 http://127.0.0.1:8082/inference、WHISPER_URL で変える）と ffmpeg が必要。
+--kana が出すのは、合成したときに保存したクエリ（out/voice/NNN_*.json）の読み。いまの辞書と読みの指定でクエリを
+作り直して比べ、違う行には「※合成し直し」と付ける（辞書を直したあと synth.py --only で合成し直すのを忘れないように）。
+比べるのに VOICEVOX ENGINE が要る。
+
+文字起こしは、OpenAI 互換の /v1/audio/transcriptions に送る。既定は音声入力で常駐している Haas
+（http://127.0.0.1:8082/v1/audio/transcriptions）で、ASR_URL で変えられる。ffmpeg が要る。
 英単語をカタカナで書き取るなど、読み間違いでなくてもずれは出るので、上から耳で確かめる。
+お囃子と歌の行は、どちらの見方でも飛ばす。
 """
 import argparse
-import csv
 import difflib
+import json
 import os
 import re
 import subprocess
@@ -26,18 +34,21 @@ import uuid
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.dirname(HERE))
 import episode  # noqa: E402
+import synth  # noqa: E402
 
-WHISPER = os.environ.get("WHISPER_URL", "http://127.0.0.1:8082/inference")
+ASR = os.environ.get("ASR_URL", "http://127.0.0.1:8082/v1/audio/transcriptions")
 
 
 def normalize(text):
-    """空白・句読点・記号を除き、全角英数を半角にそろえて比べやすくする。"""
+    """空白・句読点・記号を除き、全角英数を半角に、カタカナをひらがなにそろえて比べやすくする
+    （「けち」を「ケチ」と書き取っただけで、ずれの大きい行に並ばないように）。"""
     text = unicodedata.normalize("NFKC", text).lower()
+    text = "".join(chr(ord(c) - 0x60) if "ァ" <= c <= "ヶ" else c for c in text)
     return re.sub(r"[\s、。，．,.!?！？「」『』（）()…・:：;；\"'“”‘’〜~\-_/]", "", text)
 
 
 def transcribe(wav):
-    """16kHz モノラルに変換して whisper-server に送る。"""
+    """16kHz モノラルに変換して、文字起こしのサーバーに送る。"""
     with tempfile.TemporaryDirectory() as tmp:
         mono = os.path.join(tmp, "in.wav")
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", wav, "-ar", "16000", "-ac", "1", mono], check=True)
@@ -45,45 +56,82 @@ def transcribe(wav):
         with open(mono, "rb") as f:
             audio = f.read()
         parts = []
-        for name, value in (("language", "ja"), ("response_format", "text"), ("temperature", "0")):
+        for name, value in (("language", "ja"), ("response_format", "text")):
             parts.append(f"--{boundary}\r\nContent-Disposition: form-data; name=\"{name}\"\r\n\r\n{value}\r\n".encode())
         parts.append(f"--{boundary}\r\nContent-Disposition: form-data; name=\"file\"; filename=\"in.wav\"\r\n"
                      "Content-Type: audio/wav\r\n\r\n".encode() + audio + b"\r\n")
         body = b"".join(parts) + f"--{boundary}--\r\n".encode()
-        req = urllib.request.Request(WHISPER, data=body, method="POST",
+        req = urllib.request.Request(ASR, data=body, method="POST",
                                      headers={"Content-Type": f"multipart/form-data; boundary={boundary}"})
         with urllib.request.urlopen(req, timeout=120) as res:
             return res.read().decode().strip()
 
 
-def main():
-    ap = argparse.ArgumentParser()
-    ap.add_argument("--all", action="store_true", help="全行を表示する")
-    ap.add_argument("--top", type=int, default=20, help="表示する行数（既定 20）")
-    ap.add_argument("--only", help="調べる行番号（カンマ区切り）")
-    args = ap.parse_args()
-    only = {int(n) for n in args.only.split(",")} if args.only else None
-
-    with open(os.path.join(episode.VOICE_OUT, "timeline.tsv"), newline="") as f:
-        rows = list(csv.DictReader(f, delimiter="\t"))
-    slug = {"めたん": "metan", "ずんだもん": "zundamon", "パソコンのめたん": "pc_metan",
-            "パソコンのずんだもん": "pc_zundamon", "ひまり": "himari", "つむぎ": "tsumugi",
-            "ミオ": "mio", "ユカ": "yuka"}
-    results = []
-    for r in rows:
+def spoken_lines(only):
+    """声を合成した行の (行, 保存したクエリ, wav の場所)。お囃子と歌の行は、クエリの accent_phrases が空なので飛ばす。"""
+    out = []
+    for r in synth.load_tsv(episode.path("script.tsv")):
         no = int(r["no"])
         if only is not None and no not in only:
             continue
-        heard = transcribe(os.path.join(episode.VOICE_OUT, f"{no:03d}_{slug[r['speaker']]}.wav"))
+        base = os.path.join(episode.VOICE_OUT, f"{no:03d}_{synth.SPEAKERS[r['speaker']]['slug']}")
+        if not os.path.exists(base + ".json"):
+            raise SystemExit(f"まだ合成していない行があります: {no}（先に voice/synth.py）")
+        with open(base + ".json") as f:
+            q = json.load(f)
+        if q["accent_phrases"]:
+            out.append((r, q, base + ".wav"))
+    return out
+
+
+def show_kana(lines):
+    words = [(w["surface"], w["reading"]) for w in synth.load_tsv(episode.path("dict.tsv"))]
+    common = [(w["surface"], w["reading"]) for w in synth.load_tsv(os.path.join(HERE, "dict_common.tsv"))]
+    direction = {d["no"]: d for d in synth.load_tsv(episode.path("direction.tsv"))}
+    styles = synth.style_ids()
+    stale = []
+    for r, q, _ in lines:
+        d = direction.get(r["no"], {})
+        now = synth.make_query(synth.apply_dict(r["text"], d.get("yomi"), words, common),
+                               synth.voice_for(r, direction, styles), d.get("kana"))["kana"]
+        mark = ""
+        if now != q["kana"]:
+            mark = "  ※合成し直し"
+            stale.append(r["no"])
+        print(f"{r['no']:>3} {r['speaker']}：{r['text']}\n    {q['kana']}{mark}")
+    if stale:
+        print(f"\n辞書や読みが合成したときと違う行: {','.join(stale)}（voice/synth.py --only {','.join(stale)}）")
+
+
+def show_heard(lines, args):
+    results = []
+    for r, _, wav in lines:
+        heard = transcribe(wav)
         ratio = difflib.SequenceMatcher(None, normalize(r["text"]), normalize(heard)).ratio()
-        results.append((ratio, no, r["text"], heard))
+        results.append((ratio, int(r["no"]), r["text"], heard))
         print(f"\r{len(results)} 行", end="", file=sys.stderr)
     print(file=sys.stderr)
 
     results.sort()
-    shown = results if (args.all or only) else results[:args.top]
+    shown = results if (args.all or args.only) else results[:args.top]
     for ratio, no, text, heard in shown:
         print(f"{no:>3}  {ratio:.2f}\n     台本: {text}\n     聞こえ: {heard}")
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--kana", action="store_true", help="合成した読み（カナ）を全行表示する")
+    ap.add_argument("--all", action="store_true", help="文字起こしの全行を表示する")
+    ap.add_argument("--top", type=int, default=20, help="文字起こしで表示する行数（既定 20）")
+    ap.add_argument("--only", help="調べる行番号（カンマ区切り）")
+    args = ap.parse_args()
+    only = {int(n) for n in args.only.split(",")} if args.only else None
+
+    lines = spoken_lines(only)
+    if args.kana:
+        show_kana(lines)
+    else:
+        show_heard(lines, args)
 
 
 if __name__ == "__main__":
