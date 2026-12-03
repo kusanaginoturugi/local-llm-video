@@ -418,25 +418,48 @@ def mouth_track(query, start):
     return track
 
 
+def parse_react(speaker, react):
+    """react 列を話者自身の指定と他キャラの指定（例: ずんだもん:exp_sleep）に分ける。"""
+    own, extras = "", []
+    for part in (react or "").split(";"):
+        part = part.strip()
+        if not part:
+            continue
+        if ":" in part:
+            target, expr = part.split(":", 1)
+            extras.append((target.strip(), expr.strip()))
+        else:
+            own = part
+    return own, extras
+
+
 def is_sd_react(react):
     """react が SD 絵の名前か。Live2D の回でも、オチの場面だけ SD 絵に切り替えられる（漫画で急に絵が崩れるように）。"""
-    return bool(react) and "+" not in react and os.path.exists(os.path.join(SD_DIR, react + ".png"))
+    return bool(react) and "+" not in react and ":" not in react and ";" not in react and os.path.exists(os.path.join(SD_DIR, react + ".png"))
 
 
 def check_live2d_react(no, speaker, react):
     """Live2D の回の react が、SD 絵か、モデルにある表情・モーションの名前か確かめる。"""
-    if is_sd_react(react):
+    own, extras = parse_react(speaker, react)
+    targets = []
+    if own and not is_sd_react(own):
+        targets.append((speaker, own))
+    targets.extend(extras)
+    if not targets:
         return
     import live2d_frames
-    exps, motions = live2d_frames.model_vocab(L2D_SLUG[speaker])
-    names = react.split("+")
-    bad = [n for n in names if n not in exps | motions]
-    if not bad and (sum(n in exps for n in names) > 1 or sum(n in motions for n in names) > 1):
-        raise SystemExit(f"{no} 行（{speaker}）の react {react}：表情とモーションは 1 つずつまでです")
-    if bad:
-        raise SystemExit(f"{no} 行（{speaker}）の react {'+'.join(bad)} は Live2D モデルにありません。\n"
-                         f"表情: {' '.join(sorted(exps))}\nモーション: {' '.join(sorted(motions))}\n"
-                         f"SD 絵（{SD_DIR}）の名前なら、その行だけ SD 絵になります")
+    for target, expr in targets:
+        if target not in L2D_SLUG:
+            raise SystemExit(f"{no} 行の react 指定キャラ {target} は Live2D 対象ではありません")
+        exps, motions = live2d_frames.model_vocab(L2D_SLUG[target])
+        names = expr.split("+")
+        bad = [n for n in names if n not in exps | motions]
+        if not bad and (sum(n in exps for n in names) > 1 or sum(n in motions for n in names) > 1):
+            raise SystemExit(f"{no} 行（{target}）の react {expr}：表情とモーションは 1 つずつまでです")
+        if bad:
+            raise SystemExit(f"{no} 行（{target}）の react {'+'.join(bad)} は Live2D モデルにありません。\n"
+                             f"表情: {' '.join(sorted(exps))}\nモーション: {' '.join(sorted(motions))}\n"
+                             f"SD 絵（{SD_DIR}）の名前なら、その行だけ SD 絵になります")
 
 
 class Live2DStream:
@@ -445,11 +468,25 @@ class Live2DStream:
     def __init__(self, lines, start, count):
         if not os.path.exists(LIVE2D_PY):
             raise SystemExit("第7弾からは Live2D を使います。README の「Live2D」の手順で .venv-live2d を作ってください")
-        plan = {"fps": FPS, "start": start, "count": count, "lines": [
-            {"slug": L2D_SLUG[l["speaker"]], "start": l["start"], "end": l["end"],
-             "wav": os.path.join(VOICE, f"{l['no']:03d}_{L2D_SLUG[l['speaker']]}.wav"),
-             "react": l["react"].split("+") if l["react"] and not is_sd_react(l["react"]) else []}
-            for l in lines if l["speaker"] in L2D_SLUG]}
+        plan_lines = []
+        extra_events = []
+        for idx, l in enumerate(lines):
+            own, extras = parse_react(l["speaker"], l["react"])
+            if l["speaker"] in L2D_SLUG:
+                plan_lines.append({
+                    "slug": L2D_SLUG[l["speaker"]], "start": l["start"], "end": l["end"],
+                    "wav": os.path.join(VOICE, f"{l['no']:03d}_{L2D_SLUG[l['speaker']]}.wav"),
+                    "react": own.split("+") if own and not is_sd_react(own) else [],
+                })
+            # 他キャラへの継続表情は、行間の gap で一瞬戻らないよう次の行の start まで維持する
+            next_start = lines[idx + 1]["start"] if idx + 1 < len(lines) else l["end"] + 0.3
+            for target, expr in extras:
+                if target in L2D_SLUG and expr:
+                    extra_events.append({
+                        "slug": L2D_SLUG[target], "start": l["start"], "end": max(l["end"], next_start),
+                        "react": expr.split("+"),
+                    })
+        plan = {"fps": FPS, "start": start, "count": count, "lines": plan_lines, "extra_events": extra_events}
         self.plan = tempfile.NamedTemporaryFile("w", suffix=".json", delete=False)
         json.dump(plan, self.plan)
         self.plan.close()

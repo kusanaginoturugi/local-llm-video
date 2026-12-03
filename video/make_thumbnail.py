@@ -15,8 +15,11 @@
 
 作りは「一色の背景に、大きな黒い文字と、黒い札が 1 つ」。小さい文字は一覧の大きさ（320x180）では読めないので入れない。
 """
+import json
 import os
+import subprocess
 import sys
+import tempfile
 
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
@@ -54,6 +57,30 @@ def sd(name, height):
     return im.resize((round(im.width * height / im.height), height), Image.LANCZOS)
 
 
+def live2d_portraits(specs):
+    """Live2D モデルから静止画を切り出して {slug: Image} で返す。"""
+    py = os.path.join(ROOT, ".venv-live2d", "bin", "python")
+    script = os.path.join(ROOT, "video", "live2d_frames.py")
+    with tempfile.TemporaryDirectory() as td:
+        plan = []
+        for s in specs:
+            out = os.path.join(td, f"{s['slug']}.png")
+            plan.append({**s, "out": out})
+        spec_path = os.path.join(td, "spec.json")
+        with open(spec_path, "w") as f:
+            json.dump(plan, f)
+        subprocess.run([py, script, "--snapshot", spec_path], check=True)
+        imgs = {}
+        for item in plan:
+            im = Image.open(item["out"]).convert("RGBA")
+            bbox = im.getbbox()
+            if bbox:
+                im = im.crop(bbox)
+            h = item["height"]
+            imgs[item["slug"]] = im.resize((round(im.width * h / im.height), h), Image.LANCZOS)
+        return imgs
+
+
 def badges(d):
     """左上にシリーズ名と回数、右上にキャッチフレーズ。どちらも黒い角丸の札に白い文字。"""
     # 回数の札は「#8」のような数字なら今までどおりの幅。番外編（"番外"）のように長いときは、シリーズ名とのあいだを空けて札を広げる
@@ -88,14 +115,33 @@ def main():
     d = ImageDraw.Draw(img)
     badges(d)
     # 見出し（2 行）。左右のキャラにかからない幅に収める
-    d.text((W // 2, 185), THUMB["title"], font=fit(THUMB["title"], 116, 1000), fill=INK, anchor="mm")
-    d.text((W // 2, 345), THUMB["title2"], font=fit(THUMB["title2"], 200, 1060), fill=INK, anchor="mm")
+    if THUMB.get("live2d"):
+        d.text((W // 2, 165), THUMB["title"], font=fit(THUMB["title"], 112, 1020), fill=INK, anchor="mm")
+        d.text((W // 2, 315), THUMB["title2"], font=fit(THUMB["title2"], 188, 1020), fill=INK, anchor="mm")
+    else:
+        d.text((W // 2, 185), THUMB["title"], font=fit(THUMB["title"], 116, 1000), fill=INK, anchor="mm")
+        d.text((W // 2, 345), THUMB["title2"], font=fit(THUMB["title2"], 200, 1060), fill=INK, anchor="mm")
     pill(img, *THUMB["pill"])
-    # キャラクター: 左下にめたん、右下にずんだもん
-    metan = sd(THUMB["metan"], 300)
-    zun = sd(THUMB["zundamon"], 290)
-    img.alpha_composite(metan, (10, H - metan.height + 80))
-    img.alpha_composite(zun, (W - zun.width - 20, H - zun.height + 20))
+    # キャラクター: 左下にめたん、右下にずんだもん（live2d 指定時は坂本アヒル式 Live2D）
+    if THUMB.get("live2d"):
+        specs = [
+            {"slug": "metan", "exp": THUMB.get("metan", "exp_wink"), "mouth": 0.4, "height": 330},
+            {"slug": "zundamon", "exp": THUMB.get("zundamon", "exp_surprise"), "mouth": 0.6, "height": 330},
+        ]
+        if THUMB.get("tsumugi"):
+            specs.append({"slug": "tsumugi", "exp": THUMB["tsumugi"], "mouth": 0.35, "height": 185})
+        chars = live2d_portraits(specs)
+        metan, zun = chars["metan"], chars["zundamon"]
+        img.alpha_composite(metan, (-15, H - metan.height + 20))
+        img.alpha_composite(zun, (W - zun.width + 20, H - zun.height + 20))
+        if "tsumugi" in chars:
+            tsumugi = chars["tsumugi"]
+            img.alpha_composite(tsumugi, (W - zun.width - tsumugi.width + 150, H - tsumugi.height + 15))
+    else:
+        metan = sd(THUMB["metan"], 300)
+        zun = sd(THUMB["zundamon"], 290)
+        img.alpha_composite(metan, (10, H - metan.height + 80))
+        img.alpha_composite(zun, (W - zun.width - 20, H - zun.height + 20))
 
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
     img.convert("RGB").save(OUT)

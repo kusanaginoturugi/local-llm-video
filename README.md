@@ -59,6 +59,12 @@ YouTube の解説動画シリーズ「ローカル LLM で遊ぼう」を作る�
   - 比較スライドは `demo/make_demo_images.py` で CC0 背景写真 `assets/bg/rgb_desk.jpg` を `256×256` に縮小し、`Kandinsky-ImageSR-2.0-GGUF` で実際に `×4` 超解像（`1024×1024`）した実測出力から生成している
   - 実測値、OOM 回避（自動 CPU offload）、制作メモは `episodes/ep08/notes.md` を参照
 
+- 第9弾：自炊本を ePub 3 に ＆ 目視レビュー 5 モデル徹底比較（`episodes/ep09/`）
+  - パイプライン（bookscan-epub）: https://github.com/kusanaginoturugi/bookscan-epub
+  - 台本は `episodes/ep09/build_script.py`、演出と章は `episodes/ep09/build_direction.py`、5 モデル比較グラフは `demo/make_charts.py` から生成する
+  - この回からサムネイル（`video/make_thumbnail.py`）も Live2D モデル（坂本アヒル式）に対応し、`video/render.py` / `video/live2d_frames.py` で話者以外のキャラへの継続表情指定（`ずんだもん:exp_sleep` 等）にも対応した
+  - 読みの確認と制作メモは `episodes/ep09/notes.md` を参照
+
 第1〜3弾の制作には Claude Code、画面の撮影には Claude in Chrome を使用しました。第4弾の台本・記事・検証・動画の組み立てには Codex GPT-6-Sol、第5・6弾には Claude Code（Claude Opus 5.5）、第8弾の環境構築・Web デモ・台本・演出・動画の組み立てには Gemini（Antigravity）を使用しました。
 
 ## 構成

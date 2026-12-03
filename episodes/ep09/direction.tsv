@@ -1,0 +1,66 @@
+no	speaker	style	intonation	speed	gap	motion	react	sound	yomi	kana	memo
+1	めたん						pose_microphone				
+2	つむぎ						exp_1+mtnBody_think				
+3	めたん						exp_laugh+mtnBody_point				
+4	ずんだもん					jump	exp_laugh2+mtnBody_laugh				
+5	めたん				0.6		exp_sad+mtnFace_sad				
+6	つむぎ				0.15		exp_angry				
+7	めたん						exp_1+mtnBody_point				
+8	ずんだもん						pose_cross				
+9	めたん						exp_1		前処理=まえしょり;行画像=ぎょうがぞう		
+10	つむぎ						exp_surprise		2個=にこ		
+11	めたん						exp_1+mtnBody_point				
+12	ずんだもん						exp_laugh+mtnBody_laugh				
+13	めたん						exp_1		二回=にかい		
+14	ずんだもん				0.4		exp_sad3				
+15	めたん						exp_laugh+mtnBody_point;ずんだもん:exp_sleep				
+16	つむぎ						exp_1+mtnBody_think;ずんだもん:exp_sleep				
+17	めたん						exp_1;ずんだもん:exp_sleep;つむぎ:exp_sad2		検算=けんざん;章番号=しょうばんごう		
+18	つむぎ				0.4		exp_sad2;ずんだもん:exp_sleep				
+19	めたん				0.25	shake	exp_angry2+mtnBody_angry;ずんだもん:exp_sleep				
+20	ずんだもん				0.15	jump	exp_surprise+mtnFace_surprise				
+21	つむぎ						exp_sad				
+22	めたん				0.3		exp_laugh2+mtnBody_laugh		縦中横=たてちゅうよこ		
+23	ずんだもん						exp_laugh+mtnBody_laugh				
+24	めたん						exp_sad				
+25	つむぎ						exp_1+mtnBody_think				
+26	めたん						exp_sad2		検算=けんざん		
+27	ずんだもん						exp_surprise				
+28	めたん						exp_sad3+mtnFace_sad		積ん読=つんどく		
+29	ずんだもん						exp_laugh+mtnBody_point				
+30	めたん						exp_wink		61か所=ろくじゅういっかしょ		
+31	つむぎ						pose_peacesign				
+32	めたん						exp_1+mtnBody_point				
+33	ずんだもん						exp_laugh+mtnBody_laugh				
+34	めたん						exp_wink		1位=いちい		
+35	ずんだもん						pose_Upper+mtnBody_laugh		1位=いちい		
+36	つむぎ						exp_1+mtnBody_think				
+37	めたん				0.5		exp_laugh2				
+38	めたん				0.4		exp_laugh2+mtnBody_point		61問中=ろくじゅういちもんちゅう		
+39	ずんだもん				0.2	jump	exp_surprise2+mtnBody_tremble				
+40	めたん						exp_1+mtnBody_point		61問中=ろくじゅういちもんちゅう		
+41	つむぎ				0.25		exp_surprise2+mtnFace_surprise		最下位=さいかい		
+42	めたん						exp_wink				
+43	めたん						exp_1+mtnBody_point		1 文字=ひともじ		
+44	ずんだもん					shake	exp_surprise+mtnFace_surprise				
+45	めたん						exp_sad				
+46	つむぎ						exp_1+mtnBody_think				
+47	めたん						exp_sad2				
+48	ずんだもん						exp_laugh+mtnBody_laugh				
+49	めたん						exp_1				
+50	つむぎ						exp_angry				
+51	めたん						exp_laugh+mtnBody_yes		1 問=いちもん;50 分の 1=ごじゅうぶんのいち		
+52	ずんだもん						exp_laugh2+mtnBody_laugh		一択=いったく		
+53	めたん				0.2	shake	exp_angry+mtnBody_no				
+54	つむぎ						pose_pointing				
+55	めたん						exp_laugh+mtnBody_yes		50語=ごじゅうご		
+56	ずんだもん						pose_Jaw+mtnBody_think				
+57	めたん						exp_laugh2+mtnBody_point		言った数か所=いった、すうかしょ		
+58	ずんだもん						exp_laugh+mtnBody_laugh				
+59	つむぎ						pose_peacesign				
+60	めたん						exp_1+mtnBody_point				
+61	めたん						exp_laugh+mtnBody_yes		61問=ろくじゅういちもん		
+62	つむぎ						exp_laugh				
+63	ずんだもん				0.5	jump	exp_laugh2+mtnBody_laugh				
+64	めたん				0.6		exp_shy				
+65	ずんだもん						exp_smile+mtnBody_wave				

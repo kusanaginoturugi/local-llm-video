@@ -35,7 +35,7 @@ CHARS = {
     # 幅は枠（210px）より広く取って、ポニーテールまで入れる（ずんだもんの列には、ずんだもんの髪がかからない分だけはみ出す）。
     # 規約で加工できないので、左右は反転しない
     "tsumugi": {"model": "assets/live2d/tsumugi/kasukabe_tsumugi.model3.json",
-                "cx": 540, "top": 560, "bottom": 1250, "size": (270, 250)},
+                "cx": 540, "top": 560, "bottom": 1250, "size": (360, 250)},
 }
 # 使ってよい表情とモーション。衣装替え（pose_costume_*）は台本で指定しても使わない
 DENY = ("pose_costume",)
@@ -108,6 +108,9 @@ def main():
         s = ln["slug"]
         mouth[s].update(mouth_curve(ln["wav"], ln["start"], end_frame))
         events[s].append((round(ln["start"] * FPS), round((ln["end"] + 0.3) * FPS), ln.get("react") or []))
+    for ev in plan.get("extra_events", []):
+        s = ev["slug"]
+        events[s].append((round(ev["start"] * FPS), round(ev["end"] * FPS), ev.get("react") or []))
 
     live2d.enableLog(False)
     glfw.init()
@@ -238,5 +241,84 @@ def main():
     glfw.terminate()
 
 
+def snapshot(spec_path):
+    """サムネイル等向けに、指定キャラ・表情の 1 コマを RGBA PNG に保存する。"""
+    import glfw
+    import live2d
+    import numpy as np
+    from OpenGL import GL
+    from PIL import Image
+
+    with open(spec_path) as f:
+        specs = json.load(f)
+
+    live2d.enableLog(False)
+    glfw.init()
+    glfw.window_hint(glfw.VISIBLE, glfw.FALSE)
+    glfw.make_context_current(glfw.create_window(64, 64, "live2d", None, None))
+    live2d.init()
+    live2d.glInit()
+
+    for item in specs:
+        s = item["slug"]
+        c = CHARS[s]
+        m = live2d.Model()
+        m.LoadModelJson(os.path.join(ROOT, c["model"]))
+        cw, ch = m.GetCanvasSizePixel()
+        ow, oh = c["size"]
+        scale = oh * SS / (c["bottom"] - c["top"])
+        fw, fh = round(cw * scale), round(ch * scale)
+        fbo = GL.glGenFramebuffers(1)
+        GL.glBindFramebuffer(GL.GL_FRAMEBUFFER, fbo)
+        tex = GL.glGenTextures(1)
+        GL.glBindTexture(GL.GL_TEXTURE_2D, tex)
+        GL.glTexImage2D(GL.GL_TEXTURE_2D, 0, GL.GL_RGBA8, fw, fh, 0, GL.GL_RGBA, GL.GL_UNSIGNED_BYTE, None)
+        GL.glFramebufferTexture2D(GL.GL_FRAMEBUFFER, GL.GL_COLOR_ATTACHMENT0, GL.GL_TEXTURE_2D, tex, 0)
+        m.Resize(fw, fh)
+        m.SetAutoBlink(False)
+        rw, rh = ow * SS, oh * SS
+        x0 = round(c["cx"] * scale - rw / 2)
+        y0 = fh - round(c["bottom"] * scale)
+        small = GL.glGenFramebuffers(1)
+        GL.glBindFramebuffer(GL.GL_FRAMEBUFFER, small)
+        stex = GL.glGenTextures(1)
+        GL.glBindTexture(GL.GL_TEXTURE_2D, stex)
+        GL.glTexImage2D(GL.GL_TEXTURE_2D, 0, GL.GL_RGBA8, ow, oh, 0, GL.GL_RGBA, GL.GL_UNSIGNED_BYTE, None)
+        GL.glFramebufferTexture2D(GL.GL_FRAMEBUFFER, GL.GL_COLOR_ATTACHMENT0, GL.GL_TEXTURE_2D, stex, 0)
+
+        exp = item.get("exp")
+        if exp:
+            if exp.startswith(DENY):
+                raise ValueError(f"denied expression: {exp}")
+            m.SetExpression(exp)
+        for _ in range(15):
+            m.Update(1 / FPS)
+        mouth_open = float(item.get("mouth", 0.0))
+        if mouth_open > 0:
+            m.SetParamById("ParamMouthOpenY", mouth_open)
+
+        GL.glBindFramebuffer(GL.GL_FRAMEBUFFER, fbo)
+        GL.glViewport(0, 0, fw, fh)
+        live2d.clearBuffer(0, 0, 0, 0)
+        m.Draw()
+        GL.glBindFramebuffer(GL.GL_READ_FRAMEBUFFER, fbo)
+        GL.glBindFramebuffer(GL.GL_DRAW_FRAMEBUFFER, small)
+        GL.glBlitFramebuffer(x0, y0, x0 + rw, y0 + rh, 0, 0, ow, oh, GL.GL_COLOR_BUFFER_BIT, GL.GL_LINEAR)
+        GL.glBindFramebuffer(GL.GL_READ_FRAMEBUFFER, small)
+        px = GL.glReadPixels(0, 0, ow, oh, GL.GL_RGBA, GL.GL_UNSIGNED_BYTE)
+        a = np.frombuffer(px, dtype=np.uint8).reshape(oh, ow, 4)[::-1].astype(np.uint16)
+        if c.get("flip"):
+            a = a[:, ::-1]
+        alpha = a[..., 3:4]
+        a[..., :3] = np.minimum(a[..., :3] * 255 // np.maximum(alpha, 1), 255)
+        Image.fromarray(a.astype(np.uint8), "RGBA").save(item["out"])
+
+    live2d.dispose()
+    glfw.terminate()
+
+
 if __name__ == "__main__":
-    main()
+    if len(sys.argv) >= 3 and sys.argv[1] == "--snapshot":
+        snapshot(sys.argv[2])
+    else:
+        main()
