@@ -35,7 +35,7 @@
   - 100 万トークンあたり入力／出力：Hydrogen $1.50／$7.50、Neon $3／$15、Carbon $4／$20（2026-11-30 までは $2／$10）
   - Intelligence Index の時間とコスト（The Batch）：Hydrogen（xhigh）14.9 分・$3.16、Neon（xhigh）25.8 分・$6.44、Carbon（high）32 分・$5.48
   - 「Claude で近いもの」は役割で並べた目安（Haiku 5.5 $0.10／$0.50、Sonnet 5.5 $2／$10、Opus 5.5 $4／$20。Anthropic の API 料金、2026-11 時点）
-  - 「Gemini は問題が起きたときの掘り下げ方が深すぎ（プログラムのエラーでコアダンプまで見に行くほど）、Carbon は特に強い」は制作者の使った印象。めたんに「わたくしの印象だけど」と言わせている。記事には Carbon が特別にトークンを使うという数字はない（The Batch の計測では、出力トークンは Hydrogen（xhigh）のほうが Carbon より多かった）
+  - 「Gemini は昔から（Gemini Flash のころから）、ふつうなら『できません』で終わる問題でもコアダンプまで調べて『できました』にしてしまう。Carbon はそれが特に強い」は制作者の使った印象（台本では一般論にとどめた）。めたんに「わたくしの印象だけど」と言わせている。記事には Carbon が特別にトークンを使うという数字はない（The Batch の計測では、出力トークンは Hydrogen（xhigh）のほうが Carbon より多かった）
 - Claude と Gemini のトークンの使い方（12〜15 行目）：制作者が Claude から聞いた「Claude は文脈の圧縮が効いていてトークンを抑えられている。Google はまだそこまで最適化されていない」を裏取りした（2026-12-05）。
   - 「Claude のほうがトークンを食わない」は裏が取れず、逆の計測もある。同じ Opus 5.5 で Antigravity のほうが入力トークンが 68〜88% 少なかった（1 人・1 課題の計測、https://dev.to/jaehyun_cho_0dff271e0d2e5/same-model-68-to-88-fewer-tokens-antigravity-cli-vs-claude-code-vs-codex-measured-36k1 ）。圧縮が効いているという資料は見つからなかった。だから台本では Claude の優劣は言わず、「Claude も昔はけっこう食ってた」にとどめた
   - 裏が取れたのは Google 側の問題：2026-11-21 に Antigravity の責任者が「Neon はキャッシュが効きにくく、呼び出しの間が空くと消えやすい」と認め、キャッシュの置き場を広げて同じ使用量で 2 割以上多く作業できるようにするとした（BigGo の記事 2026-11-24 https://finance.biggo.com/news/e1515a49-e5cb-4768-8d35-7c3ab3685d28 。本人の発言の直接の引用ではない）。キャッシュが消えると何十万トークンの履歴を読み直して使用量がかさむ
