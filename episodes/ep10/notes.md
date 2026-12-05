@@ -56,8 +56,8 @@
   - 51 行目「お題は何問なのだ？」→「漕井は難問なのだ?」
   - 2 行目「Gemini はどうしたの？」→「ジュニにはどうしたの?」
   - 28 行目「いいじゃん」→「いいざん」
-- `voice/check.py` の既定の送り先（`http://127.0.0.1:8082/v1/audio/transcriptions`）は、自宅の PC では whisper-server を止めたので使えない。
-  `ASR_URL=http://127.0.0.1:7860/inference`（Haas の whisper 互換の口）で実施した
+- `voice/check.py` の既定の送り先は 8082 番（whisper-server）だったが、自宅も職場も Haas だけになったので、
+  既定を Haas の whisper 互換の口 `http://127.0.0.1:7860/inference` に変えた（2026-12-05）
 
 ## 残り
 

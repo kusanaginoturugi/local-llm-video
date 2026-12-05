@@ -14,8 +14,8 @@
 作り直して比べ、違う行には「※合成し直し」と付ける（辞書を直したあと synth.py --only で合成し直すのを忘れないように）。
 比べるのに VOICEVOX ENGINE が要る。
 
-文字起こしは、OpenAI 互換の /v1/audio/transcriptions に送る。既定は音声入力で常駐している Haas
-（http://127.0.0.1:8082/v1/audio/transcriptions）で、ASR_URL で変えられる。ffmpeg が要る。
+文字起こしは、音声入力で常駐している Haas の whisper-server 互換の口（http://127.0.0.1:7860/inference）に送る。
+ASR_URL で変えられる（OpenAI 互換の /v1/audio/transcriptions でもよい）。ffmpeg が要る。
 英単語をカタカナで書き取るなど、読み間違いでなくてもずれは出るので、上から耳で確かめる。
 お囃子と歌の行は、どちらの見方でも飛ばす。
 """
@@ -36,7 +36,7 @@ sys.path.insert(0, os.path.dirname(HERE))
 import episode  # noqa: E402
 import synth  # noqa: E402
 
-ASR = os.environ.get("ASR_URL", "http://127.0.0.1:8082/v1/audio/transcriptions")
+ASR = os.environ.get("ASR_URL", "http://127.0.0.1:7860/inference")
 
 
 def normalize(text):
