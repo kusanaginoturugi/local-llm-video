@@ -2,81 +2,88 @@ no	speaker	style	intonation	speed	gap	motion	react	sound	yomi	kana	memo
 1	めたん						pose_microphone				
 2	つむぎ						exp_1+mtnBody_think				
 3	めたん						exp_sad2+mtnFace_sad				
-4	ずんだもん						exp_surprise				
-5	めたん						exp_sad3				
-6	つむぎ						exp_angry				
-7	めたん				0.3		exp_shy				
-8	めたん						exp_sad+mtnBody_point				
-9	ずんだもん						exp_surprise+mtnFace_surprise		竿=サオ		
-10	つむぎ						exp_1				
-11	めたん						exp_laugh+mtnBody_point				
-12	めたん						exp_1+mtnBody_point				
-13	つむぎ						exp_laugh2				
-14	めたん						exp_laugh+mtnBody_point				
-15	ずんだもん						pose_Jaw+mtnBody_think				
-16	めたん						exp_1		1 ミリ=いちミリ		
-17	ずんだもん						exp_surprise		縁=ふち		
+4	ずんだもん						pose_Jaw+mtnBody_think				
+5	めたん						exp_1+mtnBody_point				
+6	つむぎ						exp_laugh2				
+7	めたん						exp_1+mtnBody_point				
+8	ずんだもん						exp_smile				
+9	めたん						exp_sad2+mtnBody_think				
+10	つむぎ						exp_laugh3				
+11	めたん						exp_sad3+mtnFace_sad				
+12	めたん						exp_sad				
+13	つむぎ						exp_angry				
+14	めたん				0.3		exp_shy				
+15	めたん						exp_sad+mtnBody_point				
+16	ずんだもん						exp_surprise+mtnFace_surprise				
+17	つむぎ						exp_1				
 18	めたん						exp_laugh+mtnBody_point				
-19	つむぎ						exp_1				
-20	めたん				0.6		exp_sad3+mtnFace_sad				
-21	ずんだもん						exp_sad3				
-22	めたん						exp_1+mtnBody_point		3 個=さんこ		
-23	つむぎ						exp_laugh				
-24	めたん						exp_laugh2+mtnBody_laugh				
-25	めたん						exp_sad2				
-26	ずんだもん						pose_cross				
-27	めたん						exp_laugh+mtnBody_point				
-28	つむぎ						pose_peacesign				
-29	めたん				0.6		exp_sad4+mtnFace_sad				
-30	つむぎ						exp_laugh2				
-31	めたん						exp_1+mtnBody_point				
-32	ずんだもん						exp_sad2				
-33	めたん						exp_laugh+mtnBody_yes				
-34	めたん				0.3		exp_laugh2+mtnBody_laugh				
-35	ずんだもん					jump	exp_laugh+mtnBody_laugh		ID32.8=アイディーサンジュウニテンハチ;W2.0=ダブリューニーテンゼロ		
-36	つむぎ						exp_surprise2				
-37	めたん						exp_wink				
-38	ずんだもん						pose_Jaw+mtnBody_think				
-39	めたん						exp_laugh				
-40	ずんだもん						exp_laugh2+mtnBody_laugh				
-41	つむぎ				0.6		exp_1+mtnBody_think				
-42	めたん						exp_laugh				
-43	つむぎ						pose_pointing				
-44	めたん				0.8		exp_surprise+mtnBody_tremble				
-45	ずんだもん						exp_01				
-46	つむぎ					shake	exp_angry+mtnFace_angry				
-47	めたん				0.3	shake	exp_shy2+mtnBody_no				
-48	つむぎ						exp_wink				
-49	めたん						exp_1+mtnBody_point				
-50	めたん						exp_1				
-51	ずんだもん						exp_smile				
-52	めたん						exp_1+mtnBody_point		1 問目=いちもんめ;2 問目=にもんめ		
-53	めたん						exp_1		3 問目=さんもんめ;4 問目=よんもんめ		
-54	めたん						exp_1+mtnBody_point		5 問目=ごもんめ		
-55	つむぎ						exp_2				
-56	めたん						exp_laugh+mtnBody_yes		1 問 2 点=いちもんにてん;10 点満点=じってんまんてん		
-57	ずんだもん						pose_Upper				
-58	めたん						exp_1+mtnBody_point				
-59	めたん						exp_laugh				
-60	めたん				0.5		exp_1		10 点中 4 点=じってんちゅうよんてん		
-61	ずんだもん				0.15	jump	exp_surprise2+mtnBody_tremble		4 点=よんてん		
-62	めたん						exp_sad		1 問目=いちもんめ;3 問目=さんもんめ;4 問目=よんもんめ		
-63	つむぎ					shake	exp_surprise				
-64	めたん						exp_sad2				
-65	ずんだもん						exp_angry+mtnBody_angry				
-66	めたん						exp_angry+mtnBody_no		3 問目=さんもんめ		
-67	つむぎ						exp_laugh3				
-68	めたん						exp_1+mtnBody_point		2 点から 4 点=にてんからよんてん		
-69	ずんだもん						pose_cross				
-70	めたん						exp_sad2				
-71	つむぎ						exp_laugh2				
-72	めたん						exp_laugh+mtnBody_yes		5 問目=ごもんめ		
-73	めたん						exp_1+mtnBody_point		4 回=よんかい		
-74	めたん						exp_1				
-75	つむぎ						exp_wink				
-76	ずんだもん				0.5		exp_sad				
-77	めたん				0.8		exp_sad4+mtnFace_sad				
-78	ずんだもん					jump	exp_laugh2+mtnBody_laugh				
-79	つむぎ						pose_peacesign				
-80	めたん				0.4		exp_shy+mtnBody_no				
-81	ずんだもん						exp_smile+mtnBody_wave				
+19	めたん						exp_1+mtnBody_point				
+20	つむぎ						exp_laugh2				
+21	めたん						exp_laugh+mtnBody_point				
+22	ずんだもん						pose_Jaw+mtnBody_think				
+23	めたん						exp_1		1 ミリ=いちミリ		
+24	ずんだもん						exp_surprise		縁=ふち		
+25	めたん						exp_laugh+mtnBody_point				
+26	つむぎ						exp_1				
+27	めたん				0.6		exp_sad3+mtnFace_sad				
+28	ずんだもん						exp_sad3				
+29	めたん						exp_1+mtnBody_point		3 個=さんこ		
+30	つむぎ						exp_laugh				
+31	めたん						exp_laugh2+mtnBody_laugh				
+32	めたん						exp_sad2				
+33	ずんだもん						pose_cross				
+34	めたん						exp_laugh+mtnBody_point				
+35	つむぎ						pose_peacesign				
+36	めたん				0.6		exp_sad4+mtnFace_sad				
+37	つむぎ						exp_laugh2				
+38	めたん						exp_1+mtnBody_point				
+39	ずんだもん						exp_sad2				
+40	めたん						exp_laugh+mtnBody_yes				
+41	めたん				0.3		exp_laugh2+mtnBody_laugh				
+42	ずんだもん					jump	exp_laugh+mtnBody_laugh		ID32.8=アイディーサンジュウニテンハチ;W2.0=ダブリューニーテンゼロ		
+43	つむぎ						exp_surprise2				
+44	めたん						exp_wink				
+45	ずんだもん						pose_Jaw+mtnBody_think				
+46	めたん						exp_laugh				
+47	ずんだもん						exp_laugh2+mtnBody_laugh				
+48	つむぎ				0.6		exp_1+mtnBody_think				
+49	めたん						exp_laugh				
+50	つむぎ						pose_pointing				
+51	めたん				0.8		exp_surprise+mtnBody_tremble				
+52	ずんだもん						exp_01				
+53	つむぎ					shake	exp_angry+mtnFace_angry				
+54	めたん				0.3	shake	exp_shy2+mtnBody_no				
+55	つむぎ						exp_wink				
+56	めたん						exp_1+mtnBody_point				
+57	めたん						exp_1				
+58	ずんだもん						exp_smile				
+59	めたん						exp_1+mtnBody_point		1 問目=いちもんめ;2 問目=にもんめ		
+60	めたん						exp_1		3 問目=さんもんめ;4 問目=よんもんめ		
+61	めたん						exp_1+mtnBody_point		5 問目=ごもんめ		
+62	つむぎ						exp_2				
+63	めたん						exp_laugh+mtnBody_yes		1 問 2 点=いちもんにてん;10 点満点=じってんまんてん		
+64	ずんだもん						pose_Upper				
+65	めたん						exp_1+mtnBody_point				
+66	めたん						exp_laugh				
+67	めたん				0.5		exp_1		10 点中 4 点=じってんちゅうよんてん		
+68	ずんだもん				0.15	jump	exp_surprise2+mtnBody_tremble		4 点=よんてん		
+69	めたん						exp_sad		1 問目=いちもんめ;3 問目=さんもんめ;4 問目=よんもんめ		
+70	つむぎ					shake	exp_surprise				
+71	めたん						exp_sad2				
+72	ずんだもん						exp_angry+mtnBody_angry				
+73	めたん						exp_angry+mtnBody_no		3 問目=さんもんめ		
+74	つむぎ						exp_laugh3				
+75	めたん						exp_1+mtnBody_point		2 点から 4 点=にてんからよんてん		
+76	ずんだもん						pose_cross				
+77	めたん						exp_sad2				
+78	つむぎ						exp_laugh2				
+79	めたん						exp_laugh+mtnBody_yes		5 問目=ごもんめ		
+80	めたん						exp_1+mtnBody_point		4 回=よんかい		
+81	めたん						exp_1				
+82	つむぎ						exp_wink				
+83	ずんだもん				0.5		exp_sad				
+84	めたん				0.8		exp_sad4+mtnFace_sad				
+85	ずんだもん					jump	exp_laugh2+mtnBody_laugh				
+86	つむぎ						pose_peacesign				
+87	めたん				0.4		exp_shy+mtnBody_no				
+88	ずんだもん						exp_smile+mtnBody_wave				
