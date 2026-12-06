@@ -95,7 +95,7 @@ YouTube の解説動画シリーズ「ローカル LLM で遊ぼう」を作る�
 | `video/termrec.py` | コマンドを仮想の端末で動かして出力と時刻を記録し、あとで動画にする（pyte が必要） |
 | `video/live2d_frames.py` | 第7弾から：Live2D のめたんとずんだもんを台本の時間どおりに動かし、`render.py` に 1 コマずつ渡す |
 | `video/render.py` | 動画 `video.mp4`、概要欄 `description.txt`、字幕 `subtitles.srt` を作る（字幕だけなら `--srt`） |
-| `video/look_check.py` | 全行の 1 コマを書き出し、キャラに隠れて読めないスライドの文字を手元の gemma-4-12B に探させる |
+| `video/look_check.py` | 全行の 1 コマを書き出し、キャラに隠れて読めないスライドの文字を手元の gemma-4-12B に探させる（必須ではない） |
 | `video/publish_check.py` | 公開前に、動画・音量・字幕・概要欄・サムネイル・読みの確認・合成し直しを、まとめて確かめる |
 | `video/make_thumbnail.py` | サムネイル `thumbnail.png`（1280x720）を作る |
 | `assets/fetch_official.sh` | 公式の SD 絵（ふだんの絵とリアクション用の表情違い）を zunko.jp から取ってくる |
@@ -120,7 +120,6 @@ python3 video/make_mouths.py     # 口パク用の差分を作る
 python3 voice/synth.py           # 音声を合成（--kana all で読みの確認）
 python3 video/render.py          # 動画と概要欄と字幕を作る
 python3 video/make_thumbnail.py  # サムネイルを作る
-python3 video/look_check.py      # キャラに隠れた文字がないかを手元の LLM に探させる
 python3 video/publish_check.py   # 公開前に、そろっているかを確かめる
 EPISODE=ep01 python3 video/render.py   # 前の回を作り直す
 ```

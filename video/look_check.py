@@ -12,8 +12,8 @@
 4. 怪しいコマを一覧にし、out/video/look.tsv に書く
 
 ep10 で測ったとき、隠れは 19 コマ全部を見つけ、隠れていないのに隠れと言ったのは 73 コマ中 14 コマだった。
-だから、ここで出た怪しいコマは、エージェントが画像を見て本当に隠れているかを確かめ、
-その回の notes.md に「## 見た目の確認」の見出しで書く（publish_check.py はこの見出しを見る）。
+だから、ここで出た怪しいコマは、エージェントが画像を見て本当に隠れているかを確かめる。
+公開の条件ではない（多少隠れても声で説明しているので問題ない、2026-12-06）。グラフや表が多い回に使う。
 """
 import argparse
 import json
@@ -95,7 +95,7 @@ def main():
         print(f"キャラに隠れているかもしれないコマ（{len(suspects)} か所）:")
         for no, where, text in suspects:
             print(f"  {no} {where}: {text}  （{os.path.relpath(os.path.join(STILLS, no + '.png'), episode.ROOT)}）")
-        print("\n取り違えも混ざるので、画像を見て確かめ、notes.md の「## 見た目の確認」に結果を書いてください。")
+        print("\n取り違えも混ざるので、画像を見て確かめてください（グラフの項目名など、隠れると意味が分からなくなるものだけ直せばよい）。")
     print(RESULT, file=sys.stderr)
 
 

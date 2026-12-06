@@ -5,7 +5,7 @@
   EPISODE=ep11 python3 video/publish_check.py
 
 見るもの: 動画（作り直しが要らないか）・音量・字幕ファイル・概要欄（「これまでの回」の URL）・サムネイル・
-読みの確認と見た目の確認の記録・辞書を直したあとの合成し直し。1 つでもだめなら終了コード 1 で終わる。
+読みの確認の記録・辞書を直したあとの合成し直し。1 つでもだめなら終了コード 1 で終わる。
 合成し直しを見るのに VOICEVOX ENGINE が要る。
 """
 import os
@@ -103,13 +103,6 @@ def check_reading():
     return False, "notes.md に「## 読みの確認」がありません（AGENTS.md の「合成したあと、公開する前に」）"
 
 
-def check_look():
-    notes = episode.path("notes.md")
-    if os.path.exists(notes) and "## 見た目の確認" in open(notes).read():
-        return True, "notes.md に「## 見た目の確認」あり"
-    return False, "notes.md に「## 見た目の確認」がありません（video/look_check.py で怪しいコマを出して確かめる）"
-
-
 def check_resynth():
     import check  # voice/check.py
     try:
@@ -122,8 +115,7 @@ def check_resynth():
 
 
 CHECKS = [("動画", check_video), ("音量", check_loudness), ("字幕", check_srt), ("概要欄", check_description),
-          ("サムネイル", check_thumbnail), ("読みの確認", check_reading), ("見た目の確認", check_look),
-          ("合成し直し", check_resynth)]
+          ("サムネイル", check_thumbnail), ("読みの確認", check_reading), ("合成し直し", check_resynth)]
 
 
 def main():
