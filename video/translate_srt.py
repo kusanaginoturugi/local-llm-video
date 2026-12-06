@@ -12,7 +12,7 @@
 
 ep10 で PLaMo 3 Translate 0.8B と比べ、意味の間違いが 15 行から 9 行に減ったので Hy-MT3-7B にした
 （video/translate_bench/notes.md）。TRANSLATE_MODEL=plamo-3-translate-0.8b で PLaMo にも戻せる。
-訳したあとは、エージェントが全行を日本語と見比べて subtitles_en.tsv を直す（AGENTS.md の「英語字幕」）。
+訳したあとは video/review_en.py で怪しい行を挙げさせ、エージェントがその行だけ確かめて subtitles_en.tsv を直す。
 用語集はシリーズ共通の video/glossary_en.tsv と、その回の glossary_en.tsv（あれば）。
 
 LLM は llama-server（既定 http://127.0.0.1:8080、LLM_URL で変える）の /v1/chat/completions に送る。

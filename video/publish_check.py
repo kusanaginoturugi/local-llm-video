@@ -76,7 +76,7 @@ def check_srt_en():
     srt = os.path.join(render.OUT, "subtitles.en.srt")
     stale = newer(srt, [tsv, TIMELINE])
     if not os.path.exists(tsv) or stale is None:
-        return False, "英語字幕がありません（video/translate_srt.py で訳して、全行を見直す）"
+        return False, "英語字幕がありません（video/translate_srt.py で訳して、video/review_en.py で見直す）"
     if stale:
         return False, f"{', '.join(stale)} のほうが新しい（video/translate_srt.py で作り直す）"
     with open(TIMELINE) as f:
