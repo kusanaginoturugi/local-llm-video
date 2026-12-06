@@ -9,7 +9,8 @@ PROMPT = """これは解説動画の1コマです。画面の下の左右に女�
 JSON だけで答えてください：{"hidden": true または false, "where": "隠れている文字（見えている部分）と、どのキャラか"}"""
 for p in sorted(glob.glob(os.path.join(D, "*.png"))):
     img = base64.b64encode(open(p, "rb").read()).decode()
-    body = {"model": MODEL, "temperature": 0, "max_tokens": 800,
+    # 考える部分は切る。gemma-4-12B は考えが堂々めぐりして、4096 トークンでも答えを書かずに終わった（2026-12-06）
+    body = {"model": MODEL, "temperature": 0, "max_tokens": 800, "chat_template_kwargs": {"enable_thinking": False},
             "messages": [{"role": "user", "content": [
                 {"type": "image_url", "image_url": {"url": "data:image/png;base64," + img}},
                 {"type": "text", "text": PROMPT}]}]}
