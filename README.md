@@ -47,23 +47,36 @@ YouTube の解説動画シリーズ「ローカル LLM で遊ぼう」を作る�
   - 計測の数字、撮影でつまずいたこと、判断の経緯は `episodes/ep06/notes.md`
   - 第6弾は RTX 3060 の PC で作った（第5弾までは RTX 4070）。この PC にはつむぎの SD 絵がないので、確認用の動画はダミーの絵で組み立てた
 
-- 番外編：めたんとずんだもんの落語『二人癖』（制作中、`episodes/sp01/`）
+- 番外編：めたんとずんだもんの落語『二人癖』（`episodes/sp01/`）
+  - 動画: https://youtu.be/UoK0OB19OG0
   - 原作は柳家小さん（3代目）口演の速記（国立国会図書館デジタルコレクション、保護期間満了）。翻刻は `source/futari-guse.txt`
   - 台本は `build_script.py`、演出と章は `build_direction.py` から生成する。出囃子と追い出し太鼓は `demo/debayashi.py`（ホルスト「木星」より）と `demo/gaya.py`（客席のがや）で作り、
     動画で使う音は `sound/` に FLAC で入れてある（ほかの PC で作り直さずに組み立てられるように）
   - 候補の噺、権利、LLM で現代語訳を試した結果、決めたことは `episodes/sp01/notes.md`
 
+- 第7弾：人間を演じる AI で、架空の読者会（`episodes/ep07/`）
+  - 動画: https://youtu.be/eia4rQo36k0
+
+- 第7弾外伝：13.5 万トークン丸ごと、ミオとサシ飲み（`episodes/sp02/`）
+  - 動画: https://youtu.be/G53cLLA6EI8
+
 - 第8弾：GGUF なのに動かない！？ Kandinsky ImageSR 2.0 で爆速超解像（`episodes/ep08/`）
+  - 動画: https://youtu.be/odDQq-Zn41s
   - 作った CLI と Web デモ（kandinsky-imagesr）: https://github.com/kusanaginoturugi/kandinsky-imagesr
   - 台本は `episodes/ep08/build_script.py`、演出と章は `episodes/ep08/build_direction.py` から生成する
   - 比較スライドは `demo/make_demo_images.py` で CC0 背景写真 `assets/bg/rgb_desk.jpg` を `256×256` に縮小し、`Kandinsky-ImageSR-2.0-GGUF` で実際に `×4` 超解像（`1024×1024`）した実測出力から生成している
   - 実測値、OOM 回避（自動 CPU offload）、制作メモは `episodes/ep08/notes.md` を参照
 
 - 第9弾：自炊本を ePub 3 に ＆ 目視レビュー 5 モデル徹底比較（`episodes/ep09/`）
+  - 動画: https://youtu.be/LbviBbvNAhw
   - パイプライン（bookscan-epub）: https://github.com/kusanaginoturugi/bookscan-epub
   - 台本は `episodes/ep09/build_script.py`、演出と章は `episodes/ep09/build_direction.py`、5 モデル比較グラフは `demo/make_charts.py` から生成する
   - この回からサムネイル（`video/make_thumbnail.py`）も Live2D モデル（坂本アヒル式）に対応し、`video/render.py` / `video/live2d_frames.py` で話者以外のキャラへの継続表情指定（`ずんだもん:exp_sleep` 等）にも対応した
   - 読みの確認と制作メモは `episodes/ep09/notes.md` を参照
+
+- 第10弾：物干し台のキャップを 3D プリンタで作り直す（`episodes/ep10/`）
+  - 動画: https://youtu.be/uqMQFZlZnRQ
+  - 英語字幕 `out/video/subtitles.en.srt` は、公開後に作った（訳は `subtitles_en.tsv`）
 
 第1〜3弾の制作には Claude Code、画面の撮影には Claude in Chrome を使用しました。第4弾の台本・記事・検証・動画の組み立てには Codex GPT-6-Sol、第5・6弾には Claude Code（Claude Opus 5.5）、第8弾の環境構築・Web デモ・台本・演出・動画の組み立てには Gemini（Antigravity）を使用しました。
 
