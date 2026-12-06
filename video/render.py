@@ -57,14 +57,15 @@ HL = (255, 214, 102)
 COLOR = {"めたん": (234, 96, 160), "ずんだもん": (110, 190, 70),
          "パソコンのめたん": (234, 96, 160), "パソコンのずんだもん": (110, 190, 70),
          "ひまり": (150, 140, 230), "つむぎ": (235, 173, 80), "お囃子": (190, 160, 110),
-         "ミオ": (100, 170, 230), "ユカ": (230, 120, 120)}
+         "ミオ": (100, 170, 230), "ユカ": (230, 120, 120),
+         "ケンジ": (120, 200, 140), "オレ": (180, 190, 215)}
 SLUG = {"めたん": "metan", "ずんだもん": "zundamon"}
 # Live2D で動かすキャラ（第7弾と番外編から）。つむぎも坂本アヒル式の Live2D にした
 L2D_SLUG = {**SLUG, "つむぎ": "tsumugi"}
 # 音声ファイルの名前。「パソコンの〜」は第3弾のデモで返事をする voice-chat のキャラ（立ち絵は動かさない）
 VOICE_SLUG = {**SLUG, "パソコンのめたん": "pc_metan", "パソコンのずんだもん": "pc_zundamon",
               "ひまり": "himari", "つむぎ": "tsumugi", "お囃子": "ohayashi",
-              "ミオ": "mio", "ユカ": "yuka"}
+              "ミオ": "mio", "ユカ": "yuka", "ケンジ": "kenji", "オレ": "ore"}
 FADE = 0.4  # 章の変わり目で、見出しの前後をフェードでつなぐ秒数
 ANNOTATE_ONCE = True  # False にすると、用語が出るたびに毎回読みを添える
 BGM = os.path.join(ROOT, "assets", "bgm", "maou_loop_bgm_acoustic51.mp3")  # 魔王魂「アコースティック51」ループ版
@@ -282,7 +283,7 @@ def draw_slide(img, spec, section, elapsed=0):
                 keep = max(1, int((y - (y0 + 80) - 70) // 52))
                 lines = lines[:keep - 1] + [lines[keep - 1].rstrip() + "…"]
                 h = 40 + len(lines) * 52 + 30
-            me = who.startswith("あなた")
+            me = who.startswith("あなた") or (episode.NAME == "sp02" and who == "ミオ")
             bx0 = x1 - 40 - bw if me else x0 + 40
             fill = (40, 70, 110) if me else ((70, 62, 30) if i in hl else (40, 44, 56))
             d.rounded_rectangle((bx0, y - h, bx0 + bw, y - 10), 22, fill=fill,

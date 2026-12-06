@@ -1,0 +1,85 @@
+no	style	intonation	speed	gap	motion	react	yomi	kana	sound
+1						pose_microphone			
+2					jump	exp_laugh+mtnBody_laugh			
+3						exp_1+mtnBody_point			
+4						exp_laugh			
+5						exp_sad2+mtnBody_no			
+6						pose_Jaw+mtnBody_think			
+7						exp_laugh+mtnBody_point			
+8						exp_surprise+mtnFace_surprise			
+9				0.6		exp_sad			
+10						exp_1			
+11				0.25	jump	exp_surprise2+mtnBody_tremble			
+12						exp_1+mtnBody_think			
+13						exp_wink			
+14						exp_1+mtnBody_point			
+15						pose_Jaw+mtnBody_think			
+16						exp_laugh			
+17				0.15	jump	exp_surprise2+mtnFace_surprise			
+18						exp_1			
+19						pose_Jaw+mtnBody_think			
+20						exp_sad2			
+21						exp_laugh+mtnBody_yes			
+22						exp_laugh			
+23						exp_1+mtnBody_point			
+24				0.25		exp_surprise			
+25				0.5	shake	exp_sad3+mtnFace_sad			
+26				0.15	jump	exp_surprise2			
+27						exp_sad2			
+28					jump	exp_angry+mtnBody_angry			
+29						exp_1			
+30				0.6		exp_surprise			
+31				0.15	jump	exp_surprise2+mtnFace_surprise			
+32						exp_sad3			
+33				0.4	shake	exp_sad3			
+34						exp_laugh+mtnBody_point			
+35						exp_1			
+36						exp_laugh+mtnBody_yes			
+37						exp_laugh2+mtnBody_laugh			
+38					jump	exp_laugh+mtnBody_laugh			
+39				0.6	shake	exp_sad3+mtnFace_sad			
+40						exp_sad2			
+41						exp_wink			
+42					jump	exp_laugh+mtnBody_laugh			
+43				0.7		exp_1+mtnBody_point			
+44				0.5		exp_sad			
+45						pose_pointing			
+46						exp_laugh			
+47				0.4		exp_laugh+mtnBody_laugh			
+48				0.8					
+49									
+50				0.5					
+51									
+52									
+53									
+54									
+55									
+56				0.5					
+57									
+58									
+59									
+60				0.5					
+61									
+62									
+63				0.5					
+64									
+65									
+66				0.5					
+67									
+68				0.5					
+69									
+70									
+71									
+72				0.6			良い=いい		
+73									
+74				0.9	jump	exp_surprise+mtnFace_surprise			
+75						exp_laugh2+mtnBody_laugh			
+76						exp_laugh+mtnBody_yes			
+77				0.4		pose_cross			
+78						exp_wink			
+79						exp_1+mtnBody_point			
+80						exp_laugh			
+81						exp_smile+mtnBody_laugh			
+82						pose_pointing			
+83				0.6		exp_shy+mtnFace_shy			
+84						exp_smile+mtnBody_wave			

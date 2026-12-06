@@ -1,0 +1,34 @@
+surface	reading	annotate
+HumanLM	ヒューマンエルエム	yes
+Google Colab	グーグルコラボ	yes
+Colab Pro	コラボプロ	
+Colab	コラボ	
+Google AI Pro	グーグルエーアイプロ	yes
+Gemini	ジェミニ	
+A100	エーヒャク	yes
+T4	ティーフォー	yes
+L4	エルフォー	yes
+YaRN	ヤーン	yes
+FP8	エフピーハチ	yes
+vLLM	ブイエルエルエム	yes
+Prefix Caching	プレフィックスキャッシング	yes
+cutlass	カットラス	yes
+Python	パイソン	
+humanlm-opinion	ヒューマンエルエムオピニオン	
+章ごと	しょうごと	
+離途	リト	
+剣崎雌雄	ケンザキメスオ	
+13.5万	ジュウサンテンゴマン	
+2507	ニーゴーゼロナナ	
+32K	サンジュウニケー	
+128K	ヒャクニジュウハチケー	
+256K	ニヒャクゴジュウロクケー	
+4.2GB	ヨンテンニギガバイト	
+12GB	ジュウニギガバイト	
+15GB	ジュウゴギガバイト	
+24GB	ニジュウヨンギガバイト	
+8B	ハチビー	
+4B	ヨンビー	
+30B	サンジュウビー	
+AI	エーアイ	
+GPU	ジーピーユー	
