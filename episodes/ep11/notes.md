@@ -25,3 +25,17 @@
 ## 記事
 
 - https://claude.ai/artifact/DMwSXUqiPkvLArfe32sdyu（ソースは article.html）
+
+## YouTube の自動翻訳との比べ（台本の材料）
+
+- YouTube の自動翻訳 12 行、Hy-MT3 9 行、PLaMo 15 行（video/translate_bench/notes.md）。手で入れた字幕は自動翻訳と並んで選べる。
+- 7 行目（料金）を正しく訳せたのは TranslateGemma だけ。YouTube も「$1.50」が 2 回出る。
+- 31「……ゆるゆる」→ YouTube「...very relaxed.」は笑いに使える（めたんがくつろいでいることになる）。
+
+## ずんだもんの英語（VOICEVOX にそのまま英語を読ませる）
+
+2026-12-06 に試した。制作者：「最高のジャパニーズイングリッシュだ」。
+- "Hello everyone. I am Zundamon." → ハロオ / エヴェリョオネ / アイ / アム / ズンダモン
+- "This video's English subtitles were translated by a local LLM!" → ディス / ビデオ / エス / … / ワア / トランスレイテッド / …
+- "Please watch the next one too!" → … / ネクスト / オン / イイ / トゥウ
+このあと YouTube のオートダビングの英語（同じ行）を流して比べる案（制作者）。ダビングの音声の取り出し方は未定。

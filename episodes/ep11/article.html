@@ -260,7 +260,14 @@ python3 video/publish_check.py   # 英語字幕もそろっているか</pre>
 <div>
 <h3 style="margin-top:0">それでも自分で訳す理由</h3>
 <p>YouTube の自動翻訳は、日本語の字幕から訳すだけで、キャラの英語名や前後の流れ、話し手を渡せません。手で入れた字幕は、自動翻訳の字幕と並んで選べるようになります。</p>
-<p class="small">どちらが上手く訳したかは、まだ比べていません。</p>
+<p>そこで、YouTube の自動翻訳の 92 行も、同じ基準で数えました。</p>
+<div class="bars" aria-label="意味が変わった訳の数（YouTube を含む）">
+<div class="bar"><span>PLaMo 0.8B</span><span class="t"><i style="width:100%"></i></span><span class="v">15 行</span></div>
+<div class="bar"><span>YouTube の自動翻訳</span><span class="t"><i style="width:80%"></i></span><span class="v">12 行</span></div>
+<div class="bar win"><span>Hy-MT3-7B</span><span class="t"><i style="width:60%"></i></span><span class="v">9 行</span></div>
+</div>
+<p>YouTube は字幕に「Metan:」と話し手の名前が付いていても、「I」「they」「she」「you」を取り違えます。「ゆるゆる」（キャップがゆるい）は「very relaxed」になりました。7 行目の料金も「$1.50 per 1 million tokens, with inputs of $1.50 for Hydrogen」と 1.5 ドルが 2 回出てきます。この行を正しく訳せたのは、結局 TranslateGemma だけでした。</p>
+<p class="small">Hy-MT3 の 9 行は、Hydrogen の見直しで見つかった 67・82 行目を足して数え直したもの。そこから見直しで 6〜8 行が直ります。</p>
 </div>
 </div>
 </section>
