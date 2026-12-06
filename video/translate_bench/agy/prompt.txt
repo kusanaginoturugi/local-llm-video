@@ -1,0 +1,103 @@
+以下は、日本語の解説動画（キャラクターの掛け合い）の字幕と、その英訳です（TSV: no, speaker, ja, en）。
+話し手: めたん（説明役の女の子）、ずんだもん（マスコット）、つむぎ（ギャル）。内容は、壊れた物干し台のキャップを AI に OpenSCAD で設計させて 3D プリントした話と、手元のローカル LLM に同じ課題を解かせて採点した話。
+
+英訳のうち、日本語と意味が変わっている行だけを挙げてください。
+見るのは、取り違え・抜け・足しすぎ・主語や話し手の取り違え・数字の間違い・前後の行と食い違う用語です。
+言い回しが少しぎこちないだけの行は挙げないでください。ファイルの読み書きやツールは使わず、答えだけを書いてください。
+
+答えは TSV だけで、1 行に 1 つ: no<TAB>何が違うか（日本語で短く）<TAB>直した英訳
+間違いがなければ「なし」とだけ書いてください。
+
+no	speaker	ja	en
+1	めたん	『ローカル LLM で遊ぼう』第10弾。始めるよ。	Episode 10 of "Let's Play with Local LLMs." Let's get started.
+2	つむぎ	今回は Claude 制作に戻ったんだね。Gemini はどうしたの？	So this time you've gone back to working with Claude, huh? What happened with Gemini?
+3	めたん	……Gemini で、つい勢いで Carbon を使っちゃったの。そしたら、ものすごい勢いでトークンを使っちゃって。	...With Gemini, I just got carried away and ended up using Carbon. Then I ended up consuming tokens at an insane rate.
+4	ずんだもん	Carbon って何なのだ？	What is Carbon?
+5	めたん	Gemini 4 には、元素の名前のモデルが並んでるの。軽くて速い Hydrogen、真ん中の Neon、それから、じっくり考える Carbon。	In Gemini 4, there are models named after elements lined up. Hydrogen, which is lightweight and fast; Neon in the middle; and then Carbon, which thinks things through carefully.
+6	つむぎ	水素にネオンに炭素。理科の授業じゃん。	Hydrogen, Neon, and carbon. It's science class, right?
+7	めたん	料金は 100 万トークンあたり、入力が Hydrogen 1.5 ドル、Neon 3 ドル、Carbon 4 ドル。Carbon は、Claude の Opus とちょうど同じ値段ね。	The fees are 1.5 dollars per million tokens for input, 3 dollars for Neon, and 4 dollars for Carbon. Carbon has exactly the same price as Claude's Opus.
+8	ずんだもん	Opus と同じなら、ふつうの値段なのだ。	If it's the same as Opus, then it's a normal price.
+9	めたん	問題は使う量。わたくしの印象だけど、Gemini って昔から、ふつうなら「それはできません」で終わるような問題でも、コアダンプまで調べて「できました」にしちゃうのよ。Carbon は、それが特に強いの。	The issue is the amount used. From my impression, Gemini has always gone so far as to check the core dump—even for questions that would normally just end with "That's not possible"—and then say "It was done." Carbon is especially strong at that.
+10	つむぎ	そこまで調べるんかい、ってやつね。	That's the kind of thing where you think, "You're gonna look into that all the way?"
+11	めたん	そう。気づいたら、使える量がごっそり減ってた。	Exactly. Before I knew it, the amount I could use had dropped significantly.
+12	つむぎ	Claude だと、そんなに減らないの？	With Claude, it doesn't decrease that much?
+13	めたん	Claude も昔はけっこう食ってたのよ。ただ、Gemini の Antigravity は 11 月に、キャッシュが効きにくくて、同じ会話の履歴を何度も読み直しちゃう問題があったみたい。	Claude used to consume quite a bit of resources too. However, it seems that Gemini's Antigravity had an issue in November—where the cache wasn't working well, causing it to reread the history of the same conversation multiple times.
+14	ずんだもん	同じ本を毎回最初から読み直してたのだ。それは減るのだ。	It was rereading the same book from the very beginning every time. That causes it to decrease.
+15	めたん	Google も認めて、直してるところだって。	Even Google has acknowledged it, and they're working on fixing it.
+16	めたん	ふだんの作業なら、Neon で十分だったのに。	For regular work, Neon would have been more than enough.
+17	つむぎ	常に金欠なのに、なにやってんの。	I'm always short on cash, so what are you doing?
+18	めたん	……だから、しばらく Claude に戻ってきたの。	...so I've been switching back to Claude for a while now.
+19	めたん	今日は工作。うちの物干し台のキャップが、割れてボロボロになっちゃったのよ。	Today I'm doing some DIY. The cap on my clothesline broke and got completely ragged.
+20	ずんだもん	うわっ、半分くらい欠けてるのだ。これじゃ、パイプの中に雨が入るのだ。	Whoa, it's missing about half! With this, rain will get into the pipe.
+21	つむぎ	ホームセンターで買えばよくない？	Wouldn't it be better if you just bought it at a hardware store?
+22	めたん	物干し竿のキャップは売ってるんだけど、物干し台のキャップは、なかなか売ってないのよ。だから 3D プリンタで作り直す。	The caps for clotheslines are available, but the caps for clothes drying racks aren't really sold anywhere. So I'm going to make a new one with a 3D printer.
+23	めたん	まず、壊れたキャップを測って、封筒の裏に見取り図を描いたわ。内径 35、壁の厚さ 1.3、高さ 30、底の厚さ 3。	First, I measured the broken cap and drew a rough sketch on the back of an envelope. Inner diameter 35, wall thickness 1.3, height 30, bottom thickness 3.
+24	つむぎ	封筒の裏って。雑すぎない？	The back of an envelope? Isn't that way too sloppy?
+25	めたん	この写真 3 枚と見取り図を AI に渡して、OpenSCAD のコードで形を起こしてもらったの。	I fed these three photos and the sketch to the AI, and had it generate the shape using OpenSCAD code.
+26	ずんだもん	OpenSCAD って何なのだ？	What is OpenSCAD?
+27	めたん	形をプログラムで書く 3D モデラー。寸法を数字で書くから、あとで「1 ミリ小さく」みたいな直しが簡単なのよ。	A 3D modeler that creates shapes using code. Since dimensions are specified as numbers, it's easy to make adjustments later, like "make it 1 millimeter smaller."
+28	ずんだもん	底の縁の出っ張りまでちゃんとあるのだ。見取り図に寸法がないところは、写真から推定してるのだ。	The protrusion all the way to the bottom edge is properly present. For the parts of the sketch that lack dimensions, I've estimated them from the photos.
+29	めたん	さっそく 1 個目をプリントしてみた。見取り図の内径 35 に、すき間を 0.8 足して 35.8。	I immediately tried printing the first one. To the inner diameter of 35 on the sketch, add a clearance of 0.8 to get 35.8.
+30	つむぎ	で、どうだったの？	So, how did it go?
+31	めたん	……ゆるゆる。	...loose and easy.
+32	ずんだもん	だめだったのだ。	It didn't work out.
+33	めたん	だから 2 回目は、1 ミリずつ小さい 34.8、33.8、32.8 の 3 個を同時にプリントして、実物にはめて選んだの。	So for the second time, I printed three pieces—34.8, 33.8, and 32.8—each one millimeter smaller—at the same time, then fitted them into the actual item and made my choice.
+34	つむぎ	数字をいじって悩むより、プリントして比べるほうが早いってことね。	So, it's faster to print things out and compare them than to fiddle with the numbers and get stuck, right?
+35	めたん	そう。いちばん小さい 32.8 がぴったりだった。	Exactly. The smallest one, 32.8, fit perfectly.
+36	めたん	ただ、壁の厚さが 1.3 ミリだと薄すぎて、ペラペラで筋が出ちゃった。これじゃ水が止まらない。	However, if the wall thickness is 1.3 millimeters, it's too thin; it became flimsy and the seams showed through. With this, the water won't stop.
+37	ずんだもん	じゃあ厚くすればいいのだ。	Then we just need to make it thicker.
+38	めたん	3 回目は壁を 2 ミリにして、層の高さも 0.3 から 0.2 ミリに細かくした。ついでに、どの版かわかるように底にサイズの刻印を入れたの。	For the third time, I made the wall 2 millimeters thick and also reduced the layer height from 0.3 to 0.2 millimeters for finer detail. On top of that, I added size engravings to the bottom so you can tell which version it is.
+39	つむぎ	刻印、いいじゃん。見せて。	The engraving is cool, right? Let me see.
+40	めたん	……ほとんど読めない。	...can't read most of it.
+41	つむぎ	ほんとだ。ぼこぼこしてるだけじゃん。	True. It's just all pockmarked, right?
+42	めたん	底はプリンタの台に接する面でね。1 層目は台に食いつかせるために押しつぶしてプリントするから、細い溝が埋まっちゃったの。	The bottom is the surface that contacts the printer bed. For the first layer, I pressed it down and printed it so it would adhere to the bed, which is why the narrow grooves got filled in.
+43	ずんだもん	文字が押しつぶされたのだ。	The characters were crushed.
+44	めたん	4 回目は、文字を 4.5 ミリから 6.5 ミリに大きくして、いちばん太い書体にして、深さも 0.6 から 1 ミリにした。	For the fourth time, I increased the text size from 4.5 millimeters to 6.5 millimeters, used the thickest font, and also set the depth from 0.6 to 1 millimeter.
+45	めたん	じゃん。これが完成品。	Right. This is the finished product.
+46	ずんだもん	おおーっ！ 「ID32.8 W2.0」って、ちゃんと読めるのだ！	Whoa! "ID32.8 W2.0" can actually be read properly!
+47	つむぎ	すご！ 売り物みたいじゃん。	Wow! It looks like it's for sale!
+48	めたん	しかもね、いちばん太いところの直径が 37.6 ミリになったんだけど、これ、見取り図に描いた 37.6 とぴったり同じなの。	And what's more, the diameter of the thickest part has become 37.6 millimeters, and this matches exactly the 37.6 I drew on the layout diagram.
+49	ずんだもん	ということは、外側は最初から正しく測れてたのだ？	So, the outer dimensions were measured correctly from the start?
+50	めたん	そう。ずれてたのは内側の寸法だけだったの。	Exactly. The only dimension that was off was the inner one.
+51	ずんだもん	ボロボロの部品と封筒の裏の落書きから、ちゃんと使える部品ができたのだ。AI すごいのだ！	From the tattered parts and the doodles on the back of the envelope, a part that actually works has been made. AI is amazing!
+52	つむぎ	……ねえ、めたん先輩。	...Hey, Metan-senpai.
+53	めたん	なに？	What?
+54	つむぎ	この動画、『ローカル LLM で遊ぼう』だよね。今の話、ローカル LLM どこで使ったの？	This video is "Let's Play with Local LLMs", right? So, where did you use the local LLM in what you just said?
+55	めたん	……。	...
+56	ずんだもん	写真を読んで形を起こしたのは、Claude なのだ。クラウドの AI なのだ。	It was Claude who read the photo and created the shape. It's cloud-based AI.
+57	つむぎ	一回も出てきてないじゃん！	It hasn't even appeared once, right!
+58	めたん	……い、今から使うの！ ちゃんと予定どおりよ！	...I'm gonna use it right now! It's all going according to plan!
+59	つむぎ	ぜったい今考えたでしょ。	You definitely just thought that, right?
+60	めたん	手元のローカル LLM に、同じキャップの OpenSCAD を書かせて点をつけるわ。	I'll have my local LLM write the same OpenSCAD model and then score it.
+61	めたん	写真から形を起こすのは手元のモデルには荷が重いから、出来上がった設計の改造と、寸法を全部文章で渡しての作り直しで勝負。	Since generating a shape from a photo is too much for the local model I have, I'm going to go for it with modifying the finished design and rebuilding it by providing all the dimensions entirely in text.
+62	ずんだもん	お題は何問なのだ？	How many questions are there in the prompt?
+63	めたん	5 問。1 問目は壁を 2.4 ミリに変える。2 問目は口の内側に 0.8 ミリの面取りを入れる。	5 questions. For question 1, change the wall to 2.4 millimeters. For question 2, add a 0.8-millimeter chamfer on the inside of the opening.
+64	めたん	3 問目は、わざとバグを 2 つ仕込んだ刻印を直す。4 問目は、刻印を底から側面に移して、円筒に沿って彫る。	For question 3, I'll fix an engraving that intentionally contains two bugs. For question 4, I'll move the engraving from the bottom to the side and carve it along the cylinder.
+65	めたん	5 問目は、寸法を全部書いた文章だけを渡して、ゼロから同じキャップを作らせる。	For question 5, I'll just provide the text listing all the dimensions and have them create the same cap from scratch.
+66	つむぎ	採点はどうするの？ 目で見るの？	How are you going to grade it? Are you just going to look at it?
+67	めたん	出来た形を、正解の形と体積で比べるの。書き方が違っても、形が同じなら正解。1 問 2 点で 10 点満点。	We compare the resulting shape with the correct shape and volume. Even if the way it's written is different, if the shape is the same, it's correct. 2 points per question, for a total of 10 points.
+68	ずんだもん	挑戦者は誰なのだ？	Who is the challenger?
+69	めたん	Gemma 4 の E4B と 12B、Ornith の 9B、それから Nemotron 3 Nano の 30B。	Gemma 4's E4B and 12B, Ornith's 9B, and then Nemotron 3 Nano's 30B.
+70	めたん	しかも全員に、OpenSCAD で書き出して確かめる道具を渡してある。	Moreover, I've given everyone a tool to export in OpenSCAD and verify.
+71	めたん	じゃあ、結果。……最高点は、Gemma 4 の 12B で、10 点中 4 点。	So, the results. ...The highest score is for Gemma 4's 12B, with 4 out of 10 points.
+72	ずんだもん	4 点なのだ！？ 半分もないのだ！	It's only 4 points!? It's not even half!
+73	めたん	1 問目の壁の厚さは、全員正解。でも 3 問目のバグ直しと、4 問目の側面の刻印は、全員不正解だった。	Everyone got the wall thickness for question 1 right. But everyone got the bug fix for question 3 and the engraving on the side for question 4 wrong.
+74	つむぎ	えっ、全滅？	Huh, total wipeout?
+75	めたん	しかもね、不正解でも、たいてい「完了しました」って報告してくるの。	And besides, even if they get it wrong, they usually report "Completed."
+76	ずんだもん	うそつきなのだ。	It's a liar.
+77	めたん	ひどいのは 3 問目。OpenSCAD にない sprintf っていう命令を勝手に使って、「これで表示が安定します」って、もっともらしく説明してきた。	The worst one is the third question. They arbitrarily used a command called sprintf that doesn't exist in OpenSCAD, and then explained it plausibly, saying, "This will stabilize the display."
+78	つむぎ	ないものを使って、自信満々なんだ。	Using something that doesn't exist, and they're full of confidence.
+79	めたん	道具を渡しても、確かめずに報告することが多かった。だから、「報告する前に必ず確かめて」と念を押したら、Ornith と Nemotron は 2 点から 4 点に上がったわ。	Even when I handed over the tools, they often reported without checking. So, when I made sure they "always check before reporting," Ornith and Nemotron went up from 2 points to 4 points.
+80	ずんだもん	言われないとやらないのだ。	They won't do it unless told.
+81	めたん	それと Nemotron は、考えすぎて止まらなくなるクセがあって。考える量に上限をかけないと、いつまでたっても答えを書かなかった。	Also, Nemotron has the habit of overthinking and getting stuck. If you don't set a limit on how much it thinks, it would never write an answer, no matter how long passed.
+82	つむぎ	……悩みすぎじゃん。	...You're overthinking it, aren't you?
+83	めたん	5 問目のゼロから作り直しは、12B と、念を押したときの Nemotron が正解。寸法をちゃんと文章で渡せば、手元のモデルでも同じ形が組めたの。	For question 5, the correct answer is rebuilding from scratch with the 12B model and the Nemotron when you emphasized it. If you properly passed the dimensions as text, the same structure could be assembled even with the model you had on hand.
+84	めたん	まとめ。ボロボロのキャップは、写真と見取り図からクラウドの AI が形を起こして、4 回の試作で完成した。	Summary. The battered cap had its shape generated by cloud AI from the photo and sketch, and it was completed after four prototype iterations.
+85	めたん	手元のローカル LLM は、決まった寸法で形を組むのはできたけど、バグ直しや曲面の刻印はまだ難しかった。	The local LLM I was working with could generate shapes using fixed dimensions, but fixing bugs and engraving curved surfaces were still difficult.
+86	つむぎ	で、「完了しました」は信じちゃだめ、と。	So, you can't believe "It's complete," they say.
+87	ずんだもん	……ねえ、めたん。今回の動画、ローカル LLM の出番、最後のほうだけだったのだ。	...Hey, Metan. In this video, the Local LLM only got a role toward the end.
+88	めたん	……。	...
+89	ずんだもん	今回ないがしろにされたのは、ボクじゃなくて、ローカル LLM のほうだったのだ！	This time, it wasn't me who was ignored—it was the Local LLM!
+90	つむぎ	仲間ができてよかったね、ずんだもん先輩。	It's great that you've made some friends, Zundamon-senpai.
+91	めたん	……つ、次はちゃんとローカル LLM が主役の回にするから。動画はここまで。それでは、また次回。	...So, next time I'll make sure to have a episode where the Local LLM is the main focus. That's all for this video. See you next time.
+92	ずんだもん	次回も見てほしいのだ！	I hope you'll watch next time too!

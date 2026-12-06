@@ -1,0 +1,8 @@
+7	Hydrogen の名前が抜けている	The fees per million tokens for input are 1.5 dollars for Hydrogen, 3 dollars for Neon, and 4 dollars for Carbon. Carbon has exactly the same price as Claude's Opus.
+17	主語の取り違え（私ではなくめたん）	You're always short on cash, so what are you doing?
+19	22行目と用語が食い違う（物干し台は clothes drying rack）	Today I'm doing some DIY. The cap on my clothes drying rack broke and got completely ragged.
+28	主語の取り違え（推定したのは自分ではなく AI）	The protrusion all the way to the bottom edge is properly present. For the parts of the sketch that lack dimensions, it estimated them from the photos.
+48	前後の行と用語が食い違う（見取り図は sketch）	And what's more, the diameter of the thickest part has become 37.6 millimeters, and this matches exactly the 37.6 I drew on the sketch.
+64	主語の取り違え（自分で直すのではなく LLM に直させるお題）	Question 3 is fixing an engraving that intentionally contains two bugs. Question 4 is moving the engraving from the bottom to the side and carving it along the cylinder.
+82	主語の取り違え（あなたではなく Nemotron）	...It's overthinking it way too much.
+83	意味の取り違え（12B と Nemotron が正解した、の意味が崩れている）	For question 5, rebuilding from scratch, both 12B and Nemotron (when reminded) got it right. If you properly passed the dimensions as text, even the local models could assemble the same shape.
