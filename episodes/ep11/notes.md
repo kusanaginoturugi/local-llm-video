@@ -39,3 +39,8 @@
 - "This video's English subtitles were translated by a local LLM!" → ディス / ビデオ / エス / … / ワア / トランスレイテッド / …
 - "Please watch the next one too!" → … / ネクスト / オン / イイ / トゥウ
 このあと YouTube のオートダビングの英語（同じ行）を流して比べる案（制作者）。ダビングの音声の取り出し方は未定。
+- ep10 の英語の吹き替え（YouTube のオートダビング）を yt-dlp で取った（2026-12-06、制作者の了承済み。`yt-dlp -f 251-0`、en-US dubbed-auto）。
+  `out/dub/ep10_dub_en.wav`（504 秒）と、ずんだもんの行を台本の時刻で切り出した `dub_4.wav` `dub_46.wav` `dub_89.wav` `dub_92.wav`、
+  VOICEVOX のずんだもんの英語 `zen_0〜2.wav`。out/ なのでリポジトリには入れない。作り直すときは同じコマンドで取る。
+- 日本語の文字起こし（Haas）に吹き替えを聞かせると「プリースワッチだtio」「トトロコアワーン」になる（小ネタ候補）。
+- YouTube の吹き替えを動画に入れてよいかは、公開前に YouTube のヘルプで確かめる。
