@@ -1,16 +1,17 @@
 #!/usr/bin/env python3
-"""字幕を手元の PLaMo 3 Translate 0.8B で英語に訳し、YouTube 用の英語字幕（SRT）を作る。
+"""字幕を手元の Hy-MT3-7B で英語に訳し、YouTube 用の英語字幕（SRT）を作る。
 
   python3 video/translate_srt.py           # いちばん新しい回
   EPISODE=ep11 python3 video/translate_srt.py
   python3 video/translate_srt.py --srt     # 訳し直さずに、subtitles_en.tsv から SRT だけ作り直す
 
-1. 台本の各行（out/voice/timeline.tsv）を、用語集・話し手の説明・前の 3 行のやりとりを付けて PLaMo に訳させ、
+1. 台本の各行（out/voice/timeline.tsv）を、用語集・話し手の説明・前の 3 行を付けて訳させ、
    その回のフォルダの subtitles_en.tsv（no / speaker / ja / en）に書く。
    日本語が変わっていない行は訳し直さないので、手で直した訳は残る。
 2. subtitles_en.tsv から out/video/subtitles.en.srt を作る（時刻は日本語の字幕と同じ）。
 
-0.8B は数字の多い文を取り違える（「100 万トークンあたり 1.5 ドル」→「$100,000 per token」、2026-12-06）。
+ep10 で PLaMo 3 Translate 0.8B と比べ、意味の間違いが 15 行から 9 行に減ったので Hy-MT3-7B にした
+（video/translate_bench/notes.md）。TRANSLATE_MODEL=plamo-3-translate-0.8b で PLaMo にも戻せる。
 訳したあとは、エージェントが全行を日本語と見比べて subtitles_en.tsv を直す（AGENTS.md の「英語字幕」）。
 用語集はシリーズ共通の video/glossary_en.tsv と、その回の glossary_en.tsv（あれば）。
 
@@ -28,17 +29,24 @@ sys.path.insert(0, os.path.dirname(HERE))
 import episode  # noqa: E402
 
 LLM = os.environ.get("LLM_URL", "http://127.0.0.1:8080")
-MODEL = os.environ.get("TRANSLATE_MODEL", "plamo-3-translate-0.8b")
+MODEL = os.environ.get("TRANSLATE_MODEL", "Hy-MT3-7B")
 TIMELINE = os.path.join(episode.VOICE_OUT, "timeline.tsv")
 TSV = episode.path("subtitles_en.tsv")
 SRT = os.path.join(episode.VIDEO_OUT, "subtitles.en.srt")
-HISTORY = 3  # 前の何行のやりとりを一緒に渡すか（言い回しと用語をそろえる）
+HISTORY = 3  # 前の何行を一緒に渡すか（話し手と用語をそろえる）
 
 # 話し手の説明（PLaMo の context に入れる。口調が乱暴になりすぎないように。characters.md から）
 SPEAKER = {
     "めたん": "四国めたん（17 歳の高校生。タメ口だが一人称は「わたくし」。説明役）",
     "ずんだもん": "ずんだもん（ずんだ餅の精のマスコット。語尾は「のだ」。子どもっぽいが乱暴ではない）",
     "つむぎ": "春日部つむぎ（18 歳のギャル。一人称は「あーし」。くだけた話し方）",
+}
+
+# Hy-MT3 用（英語の頼み方に入れる）。「のだ」と書くと「no da」を訳に混ぜたので、語尾は書かない（2026-12-06）
+SPEAKER_EN = {
+    "めたん": "Shikoku Metan, a 17-year-old high school girl who explains things; casual but a little refined",
+    "ずんだもん": "Zundamon, a small mascot fairy of zunda mochi; childlike but polite, not rude",
+    "つむぎ": "Kasukabe Tsumugi, an 18-year-old gyaru; very casual",
 }
 
 
@@ -59,17 +67,41 @@ def names(glossary):
 
 
 def translate(text, speaker, history, glossary):
+    if MODEL.startswith("plamo"):
+        return translate_plamo(text, speaker, history, glossary)
+    return translate_hy(text, speaker, history, glossary)
+
+
+def post_chat(body):
+    req = urllib.request.Request(f"{LLM}/v1/chat/completions", data=json.dumps(body).encode(),
+                                 headers={"Content-Type": "application/json"})
+    with urllib.request.urlopen(req, timeout=600) as res:
+        return json.load(res)["choices"][0]["message"]["content"].strip()
+
+
+def translate_hy(text, speaker, history, glossary):
+    """モデルカードの「用語（Terminology）」と「背景情報（Structured Data 2）」の形を合わせた頼み方。system はなし。"""
+    terms = "\n".join(f"{t['source']} translates to {t['target']}" for t in glossary)
+    background = (f"A conversation from the explainer video series \"Let's Play with Local LLMs\". "
+                  f"The speaker of this line is {SPEAKER_EN.get(speaker, speaker)}. Previous lines: "
+                  + " / ".join(ja for ja, _ in history[-HISTORY:]))
+    prompt = (f"Reference the following translations:\n{terms}\n\n[Background Information]\n{background}\n\n"
+              "Please translate the following text into English, taking the provided background information into "
+              "consideration. Note that you must ONLY output the translated result without any additional explanation.\n\n"
+              f"[Source Text]\n{text}")
+    return post_chat({"model": MODEL, "temperature": 0, "max_tokens": 600,
+                      "messages": [{"role": "user", "content": prompt}]})
+
+
+def translate_plamo(text, speaker, history, glossary):
     messages = []
     for ja, en in history[-HISTORY:]:
         messages += [{"role": "user", "content": ja}, {"role": "assistant", "content": en}]
     messages.append({"role": "user", "content": text})
     context = f"解説動画『ローカル LLM で遊ぼう』の会話。この行の話し手は{SPEAKER.get(speaker, speaker)}。"
-    body = {"model": MODEL, "temperature": 0, "max_tokens": 600, "messages": messages,
-            "chat_template_kwargs": {"target_lang": "en", "source_lang": "ja", "context": context, "glossary": glossary}}
-    req = urllib.request.Request(f"{LLM}/v1/chat/completions", data=json.dumps(body).encode(),
-                                 headers={"Content-Type": "application/json"})
-    with urllib.request.urlopen(req, timeout=300) as res:
-        return json.load(res)["choices"][0]["message"]["content"].strip()
+    return post_chat({"model": MODEL, "temperature": 0, "max_tokens": 600, "messages": messages,
+                      "chat_template_kwargs": {"target_lang": "en", "source_lang": "ja", "context": context,
+                                               "glossary": glossary}})
 
 
 def load_tsv():
