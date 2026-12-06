@@ -1,0 +1,93 @@
+no	en
+1	Episode 10 of "Let's Play with Local LLMs." Let's get started.
+2	So this time you've gone back to working with Claude, huh? What happened with Gemini?
+3	...With Gemini, I just got carried away and ended up using Carbon. Then, I ended up consuming tokens at an insane rate.
+4	What is Carbon?
+5	In Gemini 4, there are models for the names of elements lined up. Hydrogen, which is lightweight and fast; Neon in the middle; and then Carbon, which thinks things through carefully.
+6	Hydrogen, Neon, and carbon. It's science class, right?
+7	The fees are 1.5 dollars per million tokens for input, 3 dollars for Neon, and 4 dollars for Carbon. Carbon has exactly the same price as Claude's Opus.
+8	If it's the same as Opus, then it's a normal price.
+9	The issue is the amount used. From my impression, Gemini has always, even for questions that would normally end with "I can't do that," checked all the way to the core dump and turned it into "I did it." Carbon is especially strong at that.
+10	That's the kind of thing where you think, "You're gonna look into that all the way?"
+11	Exactly. Before I knew it, the amount I could use had dropped significantly.
+12	With Claude, it doesn't decrease that much?
+13	Claude used to consume quite a bit of resources too. However, it seems that Gemini's Antigravity had an issue in November—where the cache wasn't working well, causing it to reread the history of the same conversation multiple times.
+14	It was rereading the same book from the very beginning every time. That's what causes it to decrease.
+15	Even Google has acknowledged it, and they're working on fixing it.
+16	For regular work, Neon would have been more than enough.
+17	You're always short on cash, so what are you doing?
+18	...so I've been switching back to Claude for a while now.
+19	Today I'm doing some DIY. The cap on my clothesline broke and became completely tattered.
+20	Whoa, it's missing about half! With this, rain will get into the pipe.
+21	Wouldn't it be better if you just bought it at a hardware store?
+22	The caps for clotheslines are available, but the caps for clothes drying racks aren't really sold anywhere. So I'll make a new one with a 3D printer.
+23	First, I measured the broken cap and drew a rough sketch on the back of an envelope. Inner diameter 35, wall thickness 1.3, height 30, bottom thickness 3.
+24	The back of an envelope? Isn't that way too sloppy?
+25	I fed these three photos and the sketch to the AI, and had it generate the shape using OpenSCAD code.
+26	What is OpenSCAD?
+27	A 3D modeler that creates shapes using code. Since dimensions are specified as numbers, it's easy to make adjustments later, like "make it 1 millimeter smaller."
+28	The protrusion all the way to the bottom edge is properly present. For the parts of the sketch that lack dimensions, I'm estimating them from the photos.
+29	I immediately tried printing the first one. To the inner diameter of 35 on the sketch, add a clearance of 0.8 to get 35.8.
+30	So, how did it go?
+31	...loose and slack.
+32	It didn't work, no.
+33	So for the second time, I printed three pieces—34.8, 33.8, and 32.8—each one millimeter smaller at a time, and then I fitted them into the actual item to make my choice.
+34	So, it's faster to print things out and compare them than to fiddle with the numbers and get stuck, right?
+35	Exactly. The smallest one, 32.8, fit perfectly.
+36	However, if the wall thickness is 1.3 millimeters, it's too thin; it became flimsy and the seams showed through. With this, water won't stop.
+37	Then we just need to make it thicker.
+38	For the third time, I made the wall 2 millimeters thick and also reduced the layer height from 0.3 to 0.2 millimeters for finer detail. On top of that, I added size engravings to the bottom so you can tell which version it is.
+39	The engraving is cool, right? Let me see.
+40	...can't read most of it.
+41	True. It's just all pockmarked, right?
+42	The bottom is the surface that contacts the printer bed. For the first layer, I pressed it down and printed it so it would adhere to the bed, which is why the narrow grooves got filled in.
+43	The characters got squashed.
+44	For the fourth time, I increased the text size from 4.5 millimeters to 6.5 millimeters, used the thickest font, and also set the depth from 0.6 to 1 millimeter.
+45	Right. This is the finished product.
+46	Whoa! "ID32.8 W2.0" can actually be read, no doubt about it!
+47	Wow! It looks like a product!
+48	And what's more, the diameter of the thickest part has become 37.6 millimeters, and this matches exactly the 37.6 I drew on the layout diagram.
+49	So, the outer dimensions were measured correctly from the start, then?
+50	Exactly. The only dimension that was off was the inner one.
+51	From the tattered parts and the scribbles on the back of the envelope, a part that actually works has been made. AI is amazing!
+52	...Hey, Metan-senpai.
+53	What?
+54	This video is "Let's Play with Local LLMs", right? In what part of what you just said did you use a local LLM?
+55	...
+56	It was Claude who interpreted the image and created the form. It is cloud-based AI.
+57	It hasn't even appeared once, right!
+58	...I'm going to use it right now! It's all going according to plan!
+59	You definitely just thought that, right?
+60	I'll have the local LLM I'm working with write the same OpenSCAD and then score it.
+61	Since generating a shape from a photo is too much for the local model I have, I'm going to go for it by modifying the finished design and rebuilding it by providing all the dimensions entirely in text.
+62	How many questions are there for the challenge?
+63	5 questions. For question 1, change the wall to 2.4 millimeters. For question 2, add a 0.8-millimeter chamfer on the inside of the opening.
+64	For question 3, I'll fix an engraving that intentionally contains two bugs. For question 4, I'll move the engraving from the bottom to the side and carve it along the cylinder.
+65	For question 5, I'll just provide the text listing all the dimensions and have them create the same cap from scratch.
+66	How are we going to grade it? Are we just going to look at it?
+67	We compare the resulting shape with the correct shape and volume. Even if the way it's written is different, if the shape is the same, it's correct. 2 points per question, for a total of 10 points.
+68	Who is the challenger?
+69	Gemma 4's E4B and 12B, Ornith's 9B, and then Nemotron 3 Nano's 30B.
+70	Moreover, I've given everyone a tool to export with OpenSCAD and verify.
+71	So, the results. ...The highest score is for Gemma 4's 12B, with 4 out of 10 points.
+72	4 points!? Not even half!?
+73	Everyone got the wall thickness for question 1 right. However, everyone got the bug fix for question 3 and the engraving on the side for question 4 wrong.
+74	Huh, total wipeout?
+75	And what's more, even if they get it wrong, they usually report "Completed."
+76	You're a liar, no da.
+77	The worst part was the third question. They arbitrarily used a command called sprintf that doesn't exist in OpenSCAD, and then explained it plausibly, saying, "This will stabilize the display."
+78	They're using something that doesn't exist, and they're full of confidence.
+79	Even when I handed over the tools, they often reported without checking. So, when I made sure they "always check before reporting," Ornith and Nemotron went up from 2 points to 4 points.
+80	I won't do it unless I'm told to.
+81	Also, Nemotron has the habit of overthinking and getting stuck. If you don't set a limit on the amount it thinks, it would never write an answer, no matter how long passed.
+82	...You're overthinking it, aren't you?
+83	For the fifth question, the correct answer is rebuilding from scratch for the 12B model and for Nemotron when I made sure about it. If you properly pass the dimensions as text, the same structure could be assembled even with the model you have on hand.
+84	Summary. The battered cap had its shape generated by cloud AI from the photo and sketch, and it was completed after four prototype iterations.
+85	The local LLM I was working with could generate shapes using fixed dimensions, but fixing bugs and engraving curved surfaces were still difficult.
+86	So, you can't believe "It's complete," they said.
+87	...Hey, Metan. In this video, the Local LLM only got a role toward the end, no da.
+88	...
+89	This time, it wasn't me who was ignored—it was the local LLM itself!
+90	It's great that you've made some friends, Zundamon-senpai.
+91	...So, next time, I'll make sure to have an episode where the Local LLM is the main focus. That's all for this video. Well then, see you next time.
+92	I want you to watch next time too, no!

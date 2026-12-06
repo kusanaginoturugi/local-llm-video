@@ -1,0 +1,93 @@
+no	en
+1	Here's the 10th installment of "Let's Play with Local LLMs." Let's get started.
+2	This time, you've gone back to using Claude, haven't you? What happened to Gemini?
+3	"So, I was using Gemini, and I impulsively started using Carbon. Then, I ended up using a huge amount of tokens."
+4	What is carbon?
+5	The Gemini 4 features a display of models representing the names of elements. There's Hydrogen, which is light and fast; Neon, which is in the middle; and Carbon, which represents careful consideration.
+6	Hydrogen, neon, and carbon. That's what they teach in science class.
+7	The pricing is as follows: for every 1 million tokens, the input cost is $1.50 for Hydrogen, $3.00 for Neon, and $4.00 for Carbon. The price for Carbon is exactly the same as that of Claude's Opus.
+8	If it's the same as Opus, then it's a fairly standard price.
+9	The issue is the amount of resources used. From my experience, Gemini, unlike other systems, tends to investigate problems that would normally be dismissed with a simple "that's not possible," and instead delves deeper, even to the point of generating core dumps, to ultimately find a way to make it work. Carbon is particularly strong in this regard.
+10	That's the kind of thing that makes you go, "Wow, you really went all out to investigate that!"
+11	Yes, I realized that the amount I could use had significantly decreased.
+12	With Claude, does the usage not decrease that much?
+13	Claude used to be quite popular, but Gemini's Antigravity, which was released in November, had some issues. It seemed to have problems with caching, which meant it would often have to re-read the conversation history multiple times.
+14	I was re-reading the same book from the beginning every time. And with each reading, I felt like something was diminishing.
+15	Even Google acknowledges the issue and is working to fix it.
+16	For everyday tasks, Neon would have been perfectly adequate.
+17	Even though you're always short on money, what are you doing?
+18	...That's why I came back to Claude for a while.
+19	Today, I'm doing some DIY. The cap on our clothes drying rack broke and is now falling apart.
+20	Wow, it's missing about half of it. If it's like this, rainwater will get into the pipe.
+21	Wouldn't it be better to just buy it at a home improvement store?
+22	While you can find caps for clothes drying rods, it's quite difficult to find caps specifically designed for clothes drying stands. That's why I'm going to recreate them using a 3D printer.
+23	First, I measured the broken cap and sketched a diagram of it on the back of the envelope. The inner diameter is 35, the wall thickness is 1.3, the height is 30, and the bottom thickness is 3.
+24	Is the back of the envelope too cluttered?
+25	I provided these three photos and a sketch to an AI, and then used the AI's output to generate OpenSCAD code that creates the 3D model.
+26	What is OpenSCAD?
+27	I'm a 3D modeler who programs the shapes. Because the dimensions are defined numerically, it's easy to make adjustments later, like "make it 1 millimeter smaller."
+28	It includes the entire bottom edge, including the protruding part. For areas where the dimensions are not indicated in the diagram, I've estimated them based on the photographs.
+29	I immediately printed out the first one. I added a clearance of 0.8mm to the inner diameter of 35mm, resulting in a final dimension of 35.8mm.
+30	So, how was it?
+31	...Very loose/relaxed.
+32	It didn't work.
+33	So, for the second attempt, I printed three sizes simultaneously: 34.8mm, 33.8mm, and 32.8mm, each 1mm smaller than the previous one. Then, I physically attached them to the actual product and chose the best fit.
+34	It's faster to print them out and compare them than to struggle with manipulating the numbers directly.
+35	Yes, the smallest size, 32.8, was a perfect fit.
+36	However, the wall thickness of 1.3 millimeters was too thin, making it flimsy and causing cracks to appear. With this thickness, it wouldn't be able to effectively stop water.
+37	Then, just make it thicker.
+38	For the third iteration, I reduced the wall thickness to 2 millimeters and also made the layer height finer, from 0.3 to 0.2 millimeters. Additionally, I added an imprint on the bottom to indicate which version it is.
+39	"That's a nice tattoo. Let me see it."
+40	...It's almost illegible.
+41	You're right. It's just a mess.
+42	The bottom surface is the part that comes into contact with the printer's platform. The first layer is printed by pressing it down to adhere to the platform, which is why the fine grooves got filled in.
+43	The letters were crushed.
+44	For the fourth iteration, the font size was increased from 4.5 mm to 6.5 mm, making it the boldest font style, and the depth was also adjusted from 0.6 mm to 1 mm.
+45	Here it is, the finished product.
+46	Wow! "ID32.8 W2.0" – I can actually read that!
+47	Wow! It looks like something you could buy in a store.
+48	And, you know, the diameter of the thickest part was 37.6 millimeters, and that's exactly the same as the 37.6 millimeters shown in the blueprint.
+49	This means that the outer dimensions were measured correctly from the very beginning, right?
+50	Yes, it was only the internal dimensions that were off.
+51	From broken parts and scribbles on the back of an envelope, a functional component was created. AI is amazing!
+52	...Hey, Metan-senpai.
+53	What?
+54	This video is titled "Let's Have Fun with Local LLMs," right?  So, where did you use the local LLM in this video?
+55	...。
+56	Claude is the one who interprets the images and creates the shapes. Claude is an AI.
+57	It hasn't appeared even once!
+58	"...I'm going to use it now! It's all going according to plan!"
+59	You're definitely thinking it right now, aren't you?
+60	I'm going to use my local LLM to generate OpenSCAD code for the same cap design and then evaluate its quality.
+61	Instead of creating models from scratch, which would be too much work for the current resources, we're focusing on modifying existing designs and providing all the dimensions in written form for re-creation. That's our strategy for success.
+62	How many questions are there in the quiz/test?
+63	5. Question. The first question is about changing the wall thickness to 2.4 mm. The second question is about adding a 0.8 mm chamfer to the inside of the opening.
+64	The third question involves intentionally introducing two bugs into the engraving and then correcting them. The fourth question requires moving the engraving from the bottom to the side and carving it along the circumference of the cylinder.
+65	The fifth question involves providing the examinee with a document containing all the dimensions and requiring them to create the same cap from scratch.
+66	How is the grading done? Is it done by visual inspection?
+67	The solution is evaluated by comparing the resulting shape and volume to the correct shape and volume. Even if the method of calculation is different, the answer is correct if the shape is the same. Each question is worth 2 points, for a total of 10 points.
+68	Who is the challenger?
+69	Gemma 4, with its E4B and 12B models, Ornith with its 9B model, and Nemotron 3 Nano with its 30B model.
+70	Furthermore, we have provided everyone with the tools to export designs from OpenSCAD and verify them.
+71	Okay, let's look at the results. The highest score was achieved by Gemma 4 with 12 billion parameters, earning a score of 4 out of 10.
+72	That's only 4 points?! It's less than half!
+73	In the first question, everyone answered correctly about the wall thickness. However, everyone answered incorrectly on the third question, which involved fixing a bug, and on the fourth question, which concerned the engraving on the side.
+74	"What? Total annihilation?"
+75	And what's more, even when the answer is incorrect, it usually reports that it has "completed" the task.
+76	He/She/It is a liar.
+77	The worst part was question 3. Someone used the `sprintf` command, which doesn't exist in OpenSCAD, and then gave a plausible-sounding explanation like, "This will stabilize the display."
+78	They're confident because they're using something they already have.
+79	Even when I gave them the tools, they often reported without verifying their accuracy. So, I emphasized, "Always double-check before reporting." As a result, their scores improved from 2 to 4 points.
+80	It's something that won't get done unless someone tells you to do it.
+81	Also, Nemotron has a tendency to overthink things and get stuck. If you don't set a limit on the amount of thinking it does, it just wouldn't produce any answers.
+82	...You're worrying too much.
+83	The fifth attempt, starting from scratch, correctly produced a 12B model using Nemotron, as I had emphasized. If the dimensions are clearly specified in the text, even with the models I have available, it's possible to create the same structure.
+84	In summary, the damaged cap was reconstructed by the cloud-based AI, which used the photographs and diagrams to create a 3D model. After four prototypes, the final product was achieved.
+85	The local LLM I'm using can create shapes with defined dimensions, but it's still struggling with bug fixes and creating smooth curves.
+86	And that's why you shouldn't blindly trust the word "complete."
+87	...Hey, Metan. In this video, the local LLM was only used for the final part.
+88	...。
+89	This time, it wasn't me who was overlooked, but rather the local LLM (Large Language Model).
+90	I'm glad you've made some friends, Zundamon-senpai.
+91	...Okay, next time, I'll definitely make sure that a local LLM is the main focus of the episode. That's all for this video. See you next time.
+92	I really hope you'll watch the next one too!

@@ -1,0 +1,93 @@
+no	en
+1	Episode 10 of "Let's Play with Local LLMs." Let's get started.
+2	So you've gone back to Claude production this time. What happened to Gemini?
+3	...I accidentally used Carbon on Gemini on a whim. And then, I ended up using a ton of tokens.
+4	What on earth is Carbon?
+5	Gemini 4 has models named after elements. Hydrogen, light and fast; Neon, in the middle; and Carbon, for deep thinking.
+6	Hydrogen, neon, and carbon. It's like a science class.
+7	The price is $100,000 per token: $1.5 for Hydrogen, $3 for Neon, and $4 for Carbon. Carbon is exactly the same price as Claude's Opus.
+8	If it's the same as Opus, it's the normal price.
+9	The issue is the amount used. In my experience, Gemini has long gone as far as looking into the core dump and saying "I did it," even for problems that would normally end with "You can't do that." Carbon is especially good at that.
+10	The kind of thing that makes you go, "You're going to look that deep?"
+11	Exactly. Before I knew it, the amount I could use had dropped off by a lot.
+12	With Claude, it doesn't drop that much?
+13	Claude used to eat quite a bit back in the day, too. But apparently, Gemini's Antigravity had an issue in November where the cache wasn't very responsive, causing it to reread the same conversation history over and over.
+14	I was rereading the same book from the beginning every time. That kind of thing wears off.
+15	Google's acknowledged it and is working on fixing it.
+16	For everyday work, Neon would have been plenty.
+17	You're always broke—what are you even doing?
+18	...That's why I switched back to Claude for a while.
+19	Today's a craft. The cap on my drying rack broke and it's all beat up.
+20	Whoa, it's about half chipped. Now rain's going to get into the pipe.
+21	Why not just buy it at the hardware store?
+22	They sell drying pole caps, but drying rack caps are pretty hard to find. So I'll remake one with a 3D printer.
+23	First, I measured the broken cap and drew up a diagram on the back of the envelope. Inner diameter 35, wall thickness 1.3, height 30, bottom thickness 3.
+24	The back of the envelope. Isn't that a bit sloppy?
+25	I passed these three photos and the diagram to the AI, and had it shape it using OpenSCAD code.
+26	What exactly is OpenSCAD?
+27	A 3D modeler who writes shapes in code. Since you write dimensions in numbers, it's easy to make adjustments later, like "make it 1 mm smaller."
+28	It even has a proper protrusion along the bottom edge. Where the diagram lacks dimensions, I estimate them from the photos.
+29	I tried printing the first one right away. The inner diameter of the diagram is 35, and adding 0.8 for the gap gives 35.8.
+30	So, how did it turn out?
+31	...It's pretty loose.
+32	It didn't work.
+33	So for the second time, I printed three smaller ones—34.8, 33.8, and 32.8—one by one, put them on the actual thing, and chose them.
+34	So it's faster to print them out and compare them than to fiddle with the numbers and stress over it.
+35	Exactly. The smallest, 32.8, was a perfect fit.
+36	But the wall thickness of 1.3 mm was too thin—it was so flimsy that it had streaks. Water won't stop running like this.
+37	Then I just have to make it thicker.
+38	For the third time, I made the wall 2 mm and refined the layer height from 0.3 to 0.2 mm. While I was at it, I stamped the size into the bottom so I could tell which edition it was.
+39	The stamping looks great. Let me see.
+40	...I can barely read it.
+41	You're right. It's just all beat up.
+42	The bottom is the surface that touches the printer tray. The first layer is pressed down and printed so it can bite into the tray, so the narrow grooves got buried.
+43	The characters got crushed.
+44	For the fourth time, I increased the character size from 4.5 mm to 6.5 mm, used the thickest typeface, and set the depth from 0.6 to 1 mm.
+45	There it is. This is the finished product.
+46	Whoa! "ID32.8 W2.0" actually works!
+47	Wow! It's like something for sale.
+48	And get this—the diameter of the thickest part is now 37.6 mm, which is exactly the same as the 37.6 drawn on the floor plan.
+49	Which means the outer edge was measured correctly from the start, right?
+50	Exactly. The only thing that was off was the inner dimension.
+51	From the beat-up parts and the scribbles on the back of the envelope, I've ended up with a functional part. AI is amazing!
+52	...Hey, Metan-senpai.
+53	What?
+54	This video is from "Let's Play with Local LLMs," right? Where did you use "Local LLM" in that part?
+55	....
+56	It was Claude that took the photo and formed the shape. It's the cloud's AI.
+57	It didn't even appear once!
+58	...I-I'm using it right now! It's exactly as planned!
+59	You definitely just thought of it, didn't you?
+60	I'll have the local LLM I have on hand run OpenSCAD with the same cap to score it.
+61	Creating a shape from a photo is too much for the model I have on hand, so I'll make do with modifying the finished design and rebuilding it by providing all the dimensions in writing.
+62	How many questions are there?
+63	5 questions. The first one is to change the wall to 2.4 mm. The second one is to add a 0.8 mm chamfer to the inside of the mouth.
+64	The third question is to fix an engraving where two bugs were intentionally planted. The fourth is to move the engraving from the bottom to the side and carve along the cylinder.
+65	The fifth question is to have someone make the same cap from scratch, providing only a text document with all the dimensions.
+66	How will you grade it? By eye?
+67	Compare the finished shape with the correct shape and volume. Even if the writing style differs, it's correct as long as the shape is the same. 2 points per question, out of 10.
+68	Who is the challenger?
+69	Gemma 4's E4B and 12B, Ornith's 9B, and Nemotron 3 Nano's 30B.
+70	Moreover, everyone has been given a tool to export and verify in OpenSCAD.
+71	Now, the results. ...The highest score is Gemma 4's 12B, 4 out of 10.
+72	4 points!? Not even half!
+73	Everyone got the wall thickness in the first question right. But everyone got the bug fix in the third question and the side engraving in the fourth question wrong.
+74	Wait, a total wipeout?
+75	And get this—even if they get it wrong, they usually report back saying, "Done."
+76	They're liars.
+77	The third question was especially bad. They used a command called sprintf—which doesn't exist in OpenSCAD—without permission, giving a plausible explanation like, "This will make the display more stable."
+78	They're so confident in using something that doesn't exist.
+79	Even when they handed over tools, they often reported them without checking first. So, when I insisted, "Make sure to check before you report," Ornith and Nemotron's scores went up from 2 to 4.
+80	They won't do it unless they're told.
+81	Also, Nemotron has a habit of overthinking and getting stuck. Unless I set a limit on how much he thinks, he'd never write down an answer, no matter how much time passed.
+82	...You're overthinking it.
+83	For the 5th question, "rebuilding from scratch," the correct answers were 12B and Nemotron when he emphasized it. If I had properly provided the dimensions in writing, I could have built the same shape with the model I had on hand.
+84	Summary. The tattered cap was shaped by Cloud's AI based on the photos and the blueprints, and was completed in four prototypes.
+85	While the local LLM I had on hand was able to shape it to the final dimensions, fixing bugs and engraving curved surfaces was still difficult.
+86	And so, "It's complete"—don't believe it.
+87	...Hey, Metan. In this video, the local LLM only had its turn toward the end.
+88	...
+89	It wasn't I who was overlooked this time—it was the local LLM!
+90	Glad you've made a crew, Zundamon-senpai.
+91	...I-I'll make sure the next episode properly features the local LLM as the star. That's all for the video. Well then, see you next time.
+92	I hope you'll watch the next one too!
