@@ -6,7 +6,7 @@ from pathlib import Path
 import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "video"))
-from slidekit import big, bullets, chat, code, flow, table, title
+from slidekit import big, bullets, code, flow, table, title
 
 # 意味が変わった訳の数（92 行中）。数え方は Claude Code が全行を見て付けたもの
 ERRORS_HEAD = ["訳したもの", "意味が変わった行", "かかった時間"]
@@ -16,8 +16,6 @@ ERRORS = [
     ["YouTube の自動翻訳", "12 行", "（自動）"],
 ]
 
-# 第10弾 7 行目の訳
-PRICE_JA = "めたん：料金は 100 万トークンあたり、入力が Hydrogen 1.5 ドル、Neon 3 ドル、Carbon 4 ドル。"
 
 SLIDES = {
     1: title("ローカル LLM で遊ぼう 第11弾", "英語字幕を、手元の LLM で作る"),
@@ -63,13 +61,13 @@ SLIDES = {
         ["そのうち、意味まで変わっていた行", "15 行"],
         ["残りは", "言い回し・用語のそろえ"],
     ], hl=[1]),
-    22: chat("料金の行（第10弾 7 行目）", [
-        ("日本語", PRICE_JA),
-        ("PLaMo", "The price is $100,000 per token: $1.5 for Hydrogen, $3 for Neon, and $4 for Carbon."),
+    22: table("料金の行（第10弾 7 行目）", ["", "訳"], [
+        ["日本語", "100 万トークンあたり、入力が Hydrogen 1.5 ドル …"],
+        ["PLaMo", "$100,000 per token …"],
     ], hl=[1]),
-    24: chat("ずんだもんの行（第10弾 56 行目）", [
-        ("日本語", "ずんだもん：写真を読んで形を起こしたのは、Claude なのだ。クラウドの AI なのだ。"),
-        ("PLaMo", "It was Claude that took the photo and formed the shape. It's the cloud's AI."),
+    24: table("ずんだもんの行（第10弾 56 行目）", ["", "訳"], [
+        ["日本語", "… Claude なのだ。クラウドの AI なのだ。"],
+        ["PLaMo", "… It's the cloud's AI."],
     ], hl=[1]),
     26: big("「全部を Claude がチェックするなら、ローカル LLM の意味がないよな」"),
     29: flow("案 1：3 モデルで訳して、割れた行だけ見る", [
@@ -90,15 +88,15 @@ SLIDES = {
         ["正しい", "… it estimated them from the photos."],
     ], hl=[1]),
     37: table("意味が変わった訳（第10弾の 92 行中）", ERRORS_HEAD, ERRORS[:2], hl=[1]),
-    39: chat("料金の行（第10弾 7 行目）を 3 モデルで", [
-        ("日本語", PRICE_JA),
-        ("PLaMo", "The price is $100,000 per token …"),
-        ("Hy-MT3", "The fees are 1.5 dollars per million tokens for input, 3 dollars for Neon, and 4 dollars for Carbon."),
-        ("TranslateGemma", "For every 1 million tokens, the input cost is $1.50 for Hydrogen, $3.00 for Neon, and $4.00 for Carbon."),
+    39: table("料金の行（第10弾 7 行目）を 3 モデルで", ["", "訳"], [
+        ["日本語", "入力が Hydrogen 1.5 ドル、Neon 3 ドル、Carbon 4 ドル"],
+        ["PLaMo", "$100,000 per token …"],
+        ["Hy-MT3", "1.5 dollars … for input, 3 dollars for Neon …"],
+        ["TranslateGemma", "$1.50 for Hydrogen, $3.00 for Neon, $4.00 for Carbon"],
     ], hl=[3]),
-    42: chat("Hy-MT3 の最初の訳（第10弾 76 行目）", [
-        ("日本語", "ずんだもん：うそつきなのだ。"),
-        ("Hy-MT3", "You're a liar, no da."),
+    42: table("Hy-MT3 の最初の訳（第10弾 76 行目）", ["", "訳"], [
+        ["日本語", "うそつきなのだ。"],
+        ["Hy-MT3", "You're a liar, no da."],
     ], hl=[1]),
     44: code("話し手の説明（直す前と直したあと）", [
         "# 前：日本語で、語尾まで書いていた",
@@ -136,13 +134,13 @@ SLIDES = {
     ], hl=[2]),
     62: big("YouTube の自動吹き替え（第10弾の最後の行）"),
     67: table("意味が変わった訳（第10弾の 92 行中）", ERRORS_HEAD, ERRORS, hl=[2]),
-    69: chat("YouTube の自動翻訳（第10弾 31 行目）", [
-        ("日本語", "めたん：……ゆるゆる。"),
-        ("YouTube", "Metan: ...very relaxed."),
+    69: table("YouTube の自動翻訳（第10弾 31 行目）", ["", "訳"], [
+        ["日本語", "めたん：……ゆるゆる。（キャップが）"],
+        ["YouTube", "Metan: ...very relaxed."],
     ], hl=[1]),
-    72: chat("料金の行（第10弾 7 行目）、YouTube の自動翻訳", [
-        ("日本語", PRICE_JA),
-        ("YouTube", "The fee is $1.50 per 1 million tokens, with inputs of $1.50 for Hydrogen, $3 for Neon, and $4 for Carbon."),
+    72: table("料金の行（第10弾 7 行目）、YouTube の自動翻訳", ["", "訳"], [
+        ["日本語", "100 万トークンあたり、入力が Hydrogen 1.5 ドル …"],
+        ["YouTube", "$1.50 per 1 million tokens, with inputs of $1.50 for Hydrogen …"],
     ], hl=[1]),
     74: bullets("まとめ", [
         "英語字幕は、手元の Hy-MT3-7B が訳す（92 行で 30 秒ちょっと）",
