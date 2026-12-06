@@ -26,7 +26,7 @@ DESC = os.path.join(render.OUT, "description.txt")
 THUMB = os.path.join(render.OUT, "thumbnail.png")
 TIMELINE = os.path.join(render.VOICE, "timeline.tsv")
 # 動画の中身を決めるファイル。どれかが動画より新しければ、作り直しが要る
-VIDEO_SOURCES = [os.path.join(render.VOICE, "all.wav"), TIMELINE,
+VIDEO_SOURCES = [os.path.join(render.VOICE, "all.wav"), TIMELINE, episode.path("script.tsv"),
                  episode.path("slides.py"), episode.path("screens.tsv"), episode.path("direction.tsv")]
 
 
@@ -57,12 +57,15 @@ def check_loudness():
 
 
 def check_srt():
-    stale = newer(SRT, [TIMELINE])
+    script = episode.path("script.tsv")
+    stale = newer(SRT, [TIMELINE, script])
     if stale is None:
         return False, "out/video/subtitles.srt がありません（video/render.py --srt）"
+    if not os.path.exists(TIMELINE):
+        return False, "out/voice/timeline.tsv がありません（先に voice/synth.py）"
     if stale:
-        return False, "timeline.tsv のほうが新しい（video/render.py --srt で作り直す）"
-    with open(TIMELINE) as f:
+        return False, f"{', '.join(stale)} のほうが新しい（video/render.py --srt で作り直す）"
+    with open(script) as f:
         rows = sum(1 for _ in f) - 1
     with open(SRT) as f:
         cues = f.read().count(" --> ")
@@ -77,6 +80,8 @@ def check_srt_en():
     stale = newer(srt, [tsv, TIMELINE])
     if not os.path.exists(tsv) or stale is None:
         return False, "英語字幕がありません（video/translate_srt.py で訳して、video/review_en.py で見直す）"
+    if not os.path.exists(TIMELINE):
+        return False, "out/voice/timeline.tsv がありません（先に voice/synth.py）"
     if stale:
         return False, f"{', '.join(stale)} のほうが新しい（video/translate_srt.py で作り直す）"
     with open(TIMELINE) as f:
@@ -89,7 +94,7 @@ def check_srt_en():
 
 
 def check_description():
-    stale = newer(DESC, [episode.path("meta.py"), TIMELINE])
+    stale = newer(DESC, [episode.path("meta.py"), TIMELINE, episode.path("screens.tsv")])
     if stale is None:
         return False, "out/video/description.txt がありません（video/render.py --description）"
     if stale:
@@ -126,6 +131,8 @@ def check_resynth():
         stale = check.stale_lines()
     except OSError as e:  # VOICEVOX ENGINE が動いていない
         return False, f"VOICEVOX ENGINE に つながらないので確かめられません（{e}）"
+    except SystemExit as e:
+        return False, str(e)
     if stale:
         return False, f"辞書や読みが合成したときと違う行: {','.join(stale)}（voice/synth.py --only {','.join(stale)}）"
     return True, "辞書や読みを直したあとの合成し直しなし"

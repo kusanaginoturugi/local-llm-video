@@ -852,7 +852,10 @@ def measure_loudness(path, af=""):
 def loudnorm_filter(path, what):
     """path の音を測り、TARGET_LUFS にそろえる loudnorm のフィルタを返す（測る → 測った値で直す、の 2 回通しの 2 回目）。"""
     m = measure_loudness(path)
-    print(f"音量: {what} {float(m['input_i']):.1f} LUFS / TP {float(m['input_tp']):.1f} dBFS"
+    vals = {k: float(m[k]) for k in ("input_i", "input_tp", "input_lra", "input_thresh", "target_offset")}
+    if not all(math.isfinite(v) for v in vals.values()):
+        sys.exit(f"音量を測れませんでした（無音または短すぎます）: {path}")
+    print(f"音量: {what} {vals['input_i']:.1f} LUFS / TP {vals['input_tp']:.1f} dBFS"
           f" → {TARGET_LUFS:.0f} LUFS にそろえる", file=sys.stderr)
     return (f"loudnorm=I={TARGET_LUFS}:TP={TARGET_TP}:LRA=11:measured_I={m['input_i']}:measured_TP={m['input_tp']}"
             f":measured_LRA={m['input_lra']}:measured_thresh={m['input_thresh']}:offset={m['target_offset']}:linear=true"
@@ -865,8 +868,13 @@ def normalize_loudness(path):
     tmp = path + ".loudnorm.mp4"
     subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", path, "-map", "0:v", "-map", "0:a",
                     "-c:v", "copy", "-af", af, "-c:a", "aac", "-b:a", "192k", tmp], check=True)
+    try:
+        check_loudness(tmp)
+    except SystemExit:
+        if os.path.exists(tmp):
+            os.remove(tmp)
+        raise
     os.replace(tmp, path)
-    check_loudness(path)
 
 
 def check_loudness(path):
@@ -899,15 +907,15 @@ def main():
     args = ap.parse_args()
     os.makedirs(OUT, exist_ok=True)
 
+    if args.loudnorm:
+        normalize_loudness(os.path.join(OUT, "video.mp4"))
+        return
+
     lines = load_lines()
     chars = load_chars()
 
     if args.srt:
         print(write_srt(lines))
-        return
-
-    if args.loudnorm:
-        normalize_loudness(os.path.join(OUT, "video.mp4"))
         return
 
     if args.description:
@@ -917,7 +925,11 @@ def main():
     if args.still or args.stills:
         targets = lines if args.stills else [next(l for l in lines if l["no"] == args.still)]
         if args.stills:
-            os.makedirs(os.path.join(OUT, "stills"), exist_ok=True)
+            stills_dir = os.path.join(OUT, "stills")
+            os.makedirs(stills_dir, exist_ok=True)
+            for old in os.listdir(stills_dir):
+                if old.endswith(".png"):
+                    os.remove(os.path.join(stills_dir, old))
         for ln in targets:
             t = ln["start"] + (ln["end"] - ln["start"]) / 3
             l2d = None
@@ -930,6 +942,8 @@ def main():
             frame_at(base_frame(ln, t), ln, t, chars, l2d=l2d).save(path)
             if args.stills:
                 print(f"\r{ln['no']} / {lines[-1]['no']}", end="", file=sys.stderr)
+        if args.stills:
+            print(file=sys.stderr)
         return
 
     print(write_description(lines))
@@ -1011,7 +1025,9 @@ def main():
     ff.stdin.close()
     if stream:
         stream.close()
-    ff.wait()
+    rc = ff.wait()
+    if rc != 0:
+        sys.exit(f"ffmpeg が失敗しました（終了コード {rc}）")
     if not args.preview:  # プレビューは一部だけなので、全体の音量は測れない
         check_loudness(os.path.join(OUT, name))
         print(write_srt(lines), file=sys.stderr)  # 字幕ファイルも一緒に作る（第10弾で上げ忘れた）

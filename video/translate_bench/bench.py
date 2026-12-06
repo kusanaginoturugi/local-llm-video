@@ -89,7 +89,7 @@ def translate(model):
     out, history, prev = [], [], []
     for r in timeline:
         if model.startswith("plamo"):
-            en = translate_srt.translate(r["text"], r["speaker"], history, glossary)
+            en = translate_srt.translate(r["text"], r["speaker"], history, glossary, model=model)
         elif model.startswith("Hy-MT"):
             en = chat(model, hy_prompt(r["text"], translate_srt.SPEAKER.get(r["speaker"], r["speaker"]), prev, glossary))
         else:

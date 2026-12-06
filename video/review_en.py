@@ -60,13 +60,14 @@ def main():
         no = parts[0].strip()
         if len(parts) >= 3 and no in rows:
             found.append((no, parts[1].strip(), parts[2].strip()))
+    os.makedirs(episode.VIDEO_OUT, exist_ok=True)
     with open(RESULT, "w") as f:
         f.write("no\tproblem\tja\ten\tsuggestion\n")
         for no, problem, fix in found:
             f.write(f"{no}\t{problem}\t{rows[no]['ja']}\t{rows[no]['en']}\t{fix}\n")
     print(f"{len(rows)} 行を {time.time() - t0:.0f} 秒で見直した（{MODEL}）", file=sys.stderr)
     if not found:
-        if "なし" not in res.stdout:
+        if res.stdout.strip() != "なし":
             print("答えを読み取れませんでした:\n" + res.stdout)
         else:
             print("意味の変わっている行は挙がりませんでした。")

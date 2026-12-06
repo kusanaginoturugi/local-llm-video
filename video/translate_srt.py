@@ -66,10 +66,11 @@ def names(glossary):
     return {t["source"]: t["target"] for t in glossary}
 
 
-def translate(text, speaker, history, glossary):
-    if MODEL.startswith("plamo"):
-        return translate_plamo(text, speaker, history, glossary)
-    return translate_hy(text, speaker, history, glossary)
+def translate(text, speaker, history, glossary, model=None):
+    m = model or MODEL
+    if m.startswith("plamo"):
+        return translate_plamo(text, speaker, history, glossary, model=m)
+    return translate_hy(text, speaker, history, glossary, model=m)
 
 
 def post_chat(body):
@@ -79,7 +80,7 @@ def post_chat(body):
         return json.load(res)["choices"][0]["message"]["content"].strip()
 
 
-def translate_hy(text, speaker, history, glossary):
+def translate_hy(text, speaker, history, glossary, model=None):
     """モデルカードの「用語（Terminology）」と「背景情報（Structured Data 2）」の形を合わせた頼み方。system はなし。"""
     terms = "\n".join(f"{t['source']} translates to {t['target']}" for t in glossary)
     background = (f"A conversation from the explainer video series \"Let's Play with Local LLMs\". "
@@ -89,17 +90,17 @@ def translate_hy(text, speaker, history, glossary):
               "Please translate the following text into English, taking the provided background information into "
               "consideration. Note that you must ONLY output the translated result without any additional explanation.\n\n"
               f"[Source Text]\n{text}")
-    return post_chat({"model": MODEL, "temperature": 0, "max_tokens": 600,
+    return post_chat({"model": model or MODEL, "temperature": 0, "max_tokens": 600,
                       "messages": [{"role": "user", "content": prompt}]})
 
 
-def translate_plamo(text, speaker, history, glossary):
+def translate_plamo(text, speaker, history, glossary, model=None):
     messages = []
     for ja, en in history[-HISTORY:]:
         messages += [{"role": "user", "content": ja}, {"role": "assistant", "content": en}]
     messages.append({"role": "user", "content": text})
     context = f"解説動画『ローカル LLM で遊ぼう』の会話。この行の話し手は{SPEAKER.get(speaker, speaker)}。"
-    return post_chat({"model": MODEL, "temperature": 0, "max_tokens": 600, "messages": messages,
+    return post_chat({"model": model or MODEL, "temperature": 0, "max_tokens": 600, "messages": messages,
                       "chat_template_kwargs": {"target_lang": "en", "source_lang": "ja", "context": context,
                                                "glossary": glossary}})
 
@@ -116,6 +117,7 @@ def write_srt(rows, timeline, glossary):
         ms = round(float(t) * 1000)
         return f"{ms // 3600000:02d}:{ms // 60000 % 60:02d}:{ms // 1000 % 60:02d},{ms % 1000:03d}"
     en_name = names(glossary)
+    os.makedirs(os.path.dirname(SRT), exist_ok=True)
     with open(SRT, "w") as f:
         for i, r in enumerate(timeline, 1):
             en = rows[r["no"]]["en"]
@@ -136,8 +138,8 @@ def main():
         for r in timeline:
             old = rows.get(r["no"])
             if not (old and old["ja"] == r["text"] and old["en"]):  # 日本語が変わった行と、まだ訳していない行だけ訳す
-                rows[r["no"]] = {"no": r["no"], "speaker": r["speaker"], "ja": r["text"],
-                                 "en": translate(r["text"], r["speaker"], history, glossary)}
+                en = translate(r["text"], r["speaker"], history, glossary).replace("\t", " ").replace("\n", " ")
+                rows[r["no"]] = {"no": r["no"], "speaker": r["speaker"], "ja": r["text"], "en": en}
                 done += 1
             history.append((r["text"], rows[r["no"]]["en"]))
             print(f"\r{r['no']} / {timeline[-1]['no']}", end="", file=sys.stderr)

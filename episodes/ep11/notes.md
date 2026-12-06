@@ -75,8 +75,8 @@
 
 ## 吹き替えの音量
 
-62 行目の YouTube の吹き替え（`out/dub/dub_92.wav`）は -17.7 LUFS で、まわりの声（-24〜-26 LUFS）より 7 dB ほど大きく、制作者が聞いて「うるさかった」。
-`ffmpeg -i out/dub/dub_92.wav -af loudnorm=I=-25:TP=-3:LRA=11 -ar 48000 out/dub/dub_92_quiet.wav` で下げて、こちらを鳴らす。
+62 行目の YouTube の吹き替え（`out/dub/dub_92.wav`、ステレオ -14.8 LUFS・モノラル変換後 -17.7 LUFS）は、まわりの声（-24〜-26 LUFS）より 7 dB ほど大きく、制作者が聞いて「うるさかった」。
+`ffmpeg -i out/dub/dub_92.wav -af aformat=channel_layouts=mono,loudnorm=I=-25:TP=-3:LRA=11 -ar 48000 out/dub/dub_92_quiet.wav` で先にモノラル化してから下げて、こちらを鳴らす。
 
 ## サムネイル（2026-12-09）
 

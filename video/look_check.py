@@ -49,8 +49,18 @@ def free_vram():
             print(f"下ろした: {m['id']}", file=sys.stderr)
 
 
-def hidden(answer):
-    return '"hidden": true' in answer.replace('"hidden":true', '"hidden": true')
+def parse_answer(answer):
+    """モデルの応答から (hidden: bool, where: str) を取り出す。"""
+    m = re.search(r"\{.*\}", answer, re.S)
+    if m:
+        try:
+            obj = json.loads(m.group(0))
+            return bool(obj.get("hidden")), str(obj.get("where", ""))
+        except json.JSONDecodeError:
+            pass
+    is_hidden = '"hidden": true' in answer.replace('"hidden":true', '"hidden": true')
+    wm = re.search(r'"where":\s*"([^"]*)"', answer)
+    return is_hidden, (wm.group(1) if wm else "")
 
 
 def check_frame(path):
@@ -60,12 +70,11 @@ def check_frame(path):
     for where, box in look.CROPS.items():
         png = look.png_bytes(im.crop(box))
         a = look.ask(MODEL, png, look.PROMPT_CROP.format(where=where))
-        if not hidden(a):
+        is_hidden, text = parse_answer(a)
+        if not is_hidden:
             continue
-        m = re.search(r'"where":\s*"([^"]*)"', a)
-        text = m.group(1) if m else ""
         why = look.ask(MODEL, png, look.PROMPT_VERIFY.format(text=text)).strip()
-        if why.startswith("A"):  # キャラが隠している
+        if why.lstrip("(").startswith("A"):  # キャラが隠している
             found.append((where, text))
     return found
 

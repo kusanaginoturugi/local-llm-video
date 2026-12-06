@@ -1,6 +1,6 @@
 no	speaker	ja	en
 1	めたん	『ローカル LLM で遊ぼう』第11弾。始めるよ。	Episode 11 of "Let's Play with Local LLMs." Let's get started.
-2	ずんだもん	前回の最後、次はローカル LLM が主役の回にするって言ったのだ。	At the end of the last time, I said we'd make the next episode one where the local LLM is the main character.
+2	ずんだもん	前回の最後、次はローカル LLM が主役の回にするって言ったのだ。	At the end of the last episode, you said we'd make the next one where the local LLM is the main character.
 3	めたん	言ったわね。今回はちゃんと主役。動画の英語字幕を、手元の LLM に訳させるの。	I did say that. This time it really is the star. I'm having the local LLM translate the video's subtitles into English.
 4	つむぎ	英語字幕？ だれが見るの？	English subtitles? Who's going to watch them?
 5	めたん	海外の人が見てくれるかもしれないでしょ。それに字幕の翻訳は、手元の LLM にちょうどいい仕事なの。何回訳し直しても、料金がかからないから。	People overseas might watch it, right? Besides, translating subtitles is just the right task for the local LLM I have here. No matter how many times it re-translates, there's no cost.
@@ -32,10 +32,10 @@ no	speaker	ja	en
 31	つむぎ	似てなかったら、怪しいってことね。	If they don't match, that means something's off, right?
 32	めたん	そう。でも、割れた順に 41 行見ても、15 行のうち 12 行しか拾えなかった。	Right. But even if I looked at 41 lines in the order they diverged, I could only pick out 12 out of 15 lines.
 33	ずんだもん	半分近く見て、取りこぼすのだ。	It looks at nearly half and still misses some.
-34	めたん	「I estimate」と「it estimated」は、意味は違うのに、文としてはそっくりでしょ。主語の取り違えがいちばん多いのに、いちばん拾えないの。	"I estimate" and "it estimated" have different meanings, but as sentences, they're pretty identical, right? Subject misplacement is the most common issue, yet it's also the thing people miss the most.
+34	めたん	「I estimate」と「it estimated」は、意味は違うのに、文としてはそっくりでしょ。主語の取り違えがいちばん多いのに、いちばん拾えないの。	"I estimate" and "it estimated" have different meanings, but as sentences, they're pretty identical, right? Mixing up the subject is the most common mistake, yet it's also the hardest to catch this way.
 35	つむぎ	じゃあ、だめじゃん。	Then, that's not good, right?
 36	めたん	この案はやめた。でもね、比べてるうちに気づいたの。Hy-MT3 の訳が、そもそも良かった。	I gave up on this plan. But you know, while I was comparing them, I realized that the Hy-MT3 translation was actually good to begin with.
-37	めたん	Hy-MT3 の 92 行も全部見たら、意味が変わってたのは 9 行。PLaMo の 15 行から減った。	After looking at all 92 lines of Hy-MT3, only 9 had changed meanings. That's a decrease from the 15 lines in PlaMo.
+37	めたん	Hy-MT3 の 92 行も全部見たら、意味が変わってたのは 9 行。PLaMo の 15 行から減った。	After looking at all 92 lines of Hy-MT3, only 9 had changed meanings. That's a decrease from the 15 lines in PLaMo.
 38	ずんだもん	料金の行は、どうなったのだ？	What happened to the fee line?
 39	めたん	Hydrogen が抜けた。	Hydrogen was omitted.
 40	つむぎ	そっちも間違えてるじゃん。	That one got it wrong too!
@@ -81,4 +81,4 @@ no	speaker	ja	en
 80	つむぎ	今回ないがしろにされたのは、ずんだもん先輩の声だったね。	What got ignored this time was Zundamon-senpai's voice, right?
 81	めたん	動画はここまで。それでは、また次回。	That's all for the video. Well then, see you next time.
 82	ずんだもん	Please watch the next one too!	Please watch the next one too!
-83	つむぎ	最後まで英語なんだ。	It's all in English right up to the end.
+83	つむぎ	最後まで英語なんだ。	Still doing English right up to the end, huh.
