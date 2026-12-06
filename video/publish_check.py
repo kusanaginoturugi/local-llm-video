@@ -4,7 +4,7 @@
   python3 video/publish_check.py          # いちばん新しい回
   EPISODE=ep11 python3 video/publish_check.py
 
-見るもの: 動画（作り直しが要らないか）・音量・字幕ファイル・概要欄（「これまでの回」の URL）・サムネイル・
+見るもの: 動画（作り直しが要らないか）・音量・字幕ファイル（日本語と英語）・概要欄（「これまでの回」の URL）・サムネイル・
 読みの確認の記録・辞書を直したあとの合成し直し。1 つでもだめなら終了コード 1 で終わる。
 合成し直しを見るのに VOICEVOX ENGINE が要る。
 """
@@ -71,6 +71,23 @@ def check_srt():
     return True, f"subtitles.srt（{cues} 行）"
 
 
+def check_srt_en():
+    tsv = episode.path("subtitles_en.tsv")
+    srt = os.path.join(render.OUT, "subtitles.en.srt")
+    stale = newer(srt, [tsv, TIMELINE])
+    if not os.path.exists(tsv) or stale is None:
+        return False, "英語字幕がありません（video/translate_srt.py で訳して、全行を見直す）"
+    if stale:
+        return False, f"{', '.join(stale)} のほうが新しい（video/translate_srt.py で作り直す）"
+    with open(TIMELINE) as f:
+        rows = sum(1 for _ in f) - 1
+    with open(srt) as f:
+        cues = f.read().count(" --> ")
+    if cues != rows:
+        return False, f"英語字幕の区切り {cues} 個と台本の行 {rows} 行が合いません（video/translate_srt.py）"
+    return True, f"subtitles.en.srt（{cues} 行）"
+
+
 def check_description():
     stale = newer(DESC, [episode.path("meta.py"), TIMELINE])
     if stale is None:
@@ -114,7 +131,7 @@ def check_resynth():
     return True, "辞書や読みを直したあとの合成し直しなし"
 
 
-CHECKS = [("動画", check_video), ("音量", check_loudness), ("字幕", check_srt), ("概要欄", check_description),
+CHECKS = [("動画", check_video), ("音量", check_loudness), ("字幕", check_srt), ("英語字幕", check_srt_en), ("概要欄", check_description),
           ("サムネイル", check_thumbnail), ("読みの確認", check_reading), ("合成し直し", check_resynth)]
 
 
