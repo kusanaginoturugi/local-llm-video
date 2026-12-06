@@ -84,16 +84,26 @@ def spoken_lines(only):
     return out
 
 
-def show_kana(lines):
+def current_kana(lines):
+    """いまの辞書と読みの指定で作り直したクエリの読み（カナ）を、行ごとに返す。VOICEVOX ENGINE が要る。"""
     words = [(w["surface"], w["reading"]) for w in synth.load_tsv(episode.path("dict.tsv"))]
     common = [(w["surface"], w["reading"]) for w in synth.load_tsv(os.path.join(HERE, "dict_common.tsv"))]
     direction = {d["no"]: d for d in synth.load_tsv(episode.path("direction.tsv"))}
     styles = synth.style_ids()
-    stale = []
     for r, q, _ in lines:
         d = direction.get(r["no"], {})
-        now = synth.make_query(synth.apply_dict(r["text"], d.get("yomi"), words, common),
-                               synth.voice_for(r, direction, styles), d.get("kana"))["kana"]
+        yield r, q, synth.make_query(synth.apply_dict(r["text"], d.get("yomi"), words, common),
+                                     synth.voice_for(r, direction, styles), d.get("kana"))["kana"]
+
+
+def stale_lines():
+    """辞書や読みが合成したときと違う行の番号（video/publish_check.py から使う）。"""
+    return [r["no"] for r, q, now in current_kana(spoken_lines(None)) if now != q["kana"]]
+
+
+def show_kana(lines):
+    stale = []
+    for r, q, now in current_kana(lines):
         mark = ""
         if now != q["kana"]:
             mark = "  ※合成し直し"

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """合成済みの音声と台本から、口パクつきの解説動画と概要欄の文面を作る。
 
-  python3 render.py              # out/video/video.mp4 と out/video/description.txt（いちばん新しい回）
+  python3 render.py              # out/video/ に video.mp4・description.txt・subtitles.srt（いちばん新しい回）
   EPISODE=ep01 python3 render.py # 回を選ぶ
   python3 render.py --preview 30 # 先頭 30 秒だけ作る（確認用）
   python3 render.py --still 64   # 指定行の 1 コマを out/still_064.png に保存
@@ -1001,6 +1001,7 @@ def main():
     ff.wait()
     if not args.preview:  # プレビューは一部だけなので、全体の音量は測れない
         check_loudness(os.path.join(OUT, name))
+        print(write_srt(lines), file=sys.stderr)  # 字幕ファイルも一緒に作る（第10弾で上げ忘れた）
     print(os.path.join(OUT, name), file=sys.stderr)
 
 

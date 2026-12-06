@@ -94,7 +94,8 @@ YouTube の解説動画シリーズ「ローカル LLM で遊ぼう」を作る�
 | `video/termshot.py` | コマンドを仮想の端末で動かし、画面を PNG にする（pyte が必要） |
 | `video/termrec.py` | コマンドを仮想の端末で動かして出力と時刻を記録し、あとで動画にする（pyte が必要） |
 | `video/live2d_frames.py` | 第7弾から：Live2D のめたんとずんだもんを台本の時間どおりに動かし、`render.py` に 1 コマずつ渡す |
-| `video/render.py` | 動画 `video.mp4`、概要欄 `description.txt`、字幕 `subtitles.srt`（`--srt`）を作る |
+| `video/render.py` | 動画 `video.mp4`、概要欄 `description.txt`、字幕 `subtitles.srt` を作る（字幕だけなら `--srt`） |
+| `video/publish_check.py` | 公開前に、動画・音量・字幕・概要欄・サムネイル・読みの確認・合成し直しを、まとめて確かめる |
 | `video/make_thumbnail.py` | サムネイル `thumbnail.png`（1280x720）を作る |
 | `assets/fetch_official.sh` | 公式の SD 絵（ふだんの絵とリアクション用の表情違い）を zunko.jp から取ってくる |
 | `assets/fetch_bgm.sh` | BGM（魔王魂）を取ってくる |
@@ -116,7 +117,9 @@ sh assets/fetch_official.sh      # 公式イラストを取得（PSD の変換�
 sh assets/fetch_bgm.sh           # BGM を取得
 python3 video/make_mouths.py     # 口パク用の差分を作る
 python3 voice/synth.py           # 音声を合成（--kana all で読みの確認）
-python3 video/render.py          # 動画と概要欄を作る
+python3 video/render.py          # 動画と概要欄と字幕を作る
+python3 video/make_thumbnail.py  # サムネイルを作る
+python3 video/publish_check.py   # 公開前に、そろっているかを確かめる
 EPISODE=ep01 python3 video/render.py   # 前の回を作り直す
 ```
 
