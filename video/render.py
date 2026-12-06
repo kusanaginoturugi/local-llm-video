@@ -82,7 +82,7 @@ BGM_FILTER = "highpass=f=150,lowpass=f=3500"  # 帯域を絞って声の後ろ�
 # 書き出しのあとにそろえる音量（Issue #1）。YouTube は −14 LUFS 前後より大きい動画を下げ、小さい動画は上げない
 TARGET_LUFS = -14.0
 TARGET_TP = -1.5  # トゥルーピークの上限（dBFS）。AAC にしたときの音割れを避ける
-LUFS_TOLERANCE = 1.0  # 書き出したあと、目標からこれ以上ずれていたら注意を出す
+LUFS_TOLERANCE = 1.0  # 書き出したあと、目標からこれ以上ずれていたらエラーで止める
 
 JP = "/usr/share/fonts/noto-cjk/NotoSansCJK-Regular.ttc"
 JP_BOLD = "/usr/share/fonts/noto-cjk/NotoSansCJK-Bold.ttc"
@@ -856,7 +856,8 @@ def normalize_loudness(path):
     i, tp = float(after["input_i"]), float(after["input_tp"])
     print(f"音量: そろえたあと {i:.1f} LUFS / TP {tp:.1f} dBFS", file=sys.stderr)
     if abs(i - TARGET_LUFS) > LUFS_TOLERANCE or tp > TARGET_TP + 0.5:
-        print(f"※ 音量が目標（{TARGET_LUFS:.0f} LUFS、TP {TARGET_TP} dBFS 以下）から外れています", file=sys.stderr)
+        # 小さいまま公開しないように、注意ではなくエラーで止める（第1〜10弾は −21 LUFS 前後で公開してしまった）
+        sys.exit(f"※ 音量が目標（{TARGET_LUFS:.0f} LUFS、TP {TARGET_TP} dBFS 以下）から外れています。公開しないでください")
 
 
 def warn_reading_check():
