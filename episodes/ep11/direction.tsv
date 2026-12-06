@@ -1,0 +1,84 @@
+no	speaker	style	intonation	speed	gap	motion	react	sound	yomi	kana	memo
+1	めたん						pose_microphone				
+2	ずんだもん						pose_Upper				
+3	めたん						exp_laugh+mtnBody_yes				
+4	つむぎ						exp_1				
+5	めたん						exp_1+mtnBody_point				
+6	つむぎ						exp_1				
+7	めたん						exp_1+mtnBody_point				
+8	めたん						exp_laugh				
+9	ずんだもん						pose_Jaw+mtnBody_think				
+10	めたん						exp_1				
+11	つむぎ						exp_laugh2				
+12	めたん						exp_sad2				
+13	めたん						exp_laugh+mtnBody_point				
+14	ずんだもん						exp_laugh				
+15	めたん						exp_wink				
+16	めたん						exp_1+mtnBody_point		92 行=きゅうじゅうにぎょう		
+17	つむぎ						exp_surprise				
+18	めたん						exp_1		3 行=さんぎょう		
+19	めたん				0.3		exp_sad2		71 行=ななじゅういちぎょう		
+20	ずんだもん					jump	exp_surprise+mtnFace_surprise				
+21	めたん						exp_1		15 行=じゅうごぎょう		
+22	めたん						exp_sad3+mtnFace_sad				
+23	つむぎ					shake	exp_surprise2				
+24	めたん						exp_sad2		Cloud's=クラウズ		
+25	ずんだもん						pose_Jaw+mtnBody_think				
+26	めたん				0.4		exp_sad4+mtnFace_sad				
+27	つむぎ						pose_pointing				
+28	ずんだもん						exp_sad3				
+29	めたん						exp_1+mtnBody_think				
+30	めたん						exp_1+mtnBody_point		同じ 92 行=おなじきゅうじゅうにぎょう		
+31	つむぎ						exp_1				
+32	めたん						exp_sad2		41 行=よんじゅういちぎょう;15 行=じゅうごぎょう;12 行=じゅうにぎょう		
+33	ずんだもん					shake	exp_sad2				
+34	めたん						exp_1+mtnBody_point				
+35	つむぎ						exp_angry				
+36	めたん						exp_laugh+mtnBody_point				
+37	めたん						exp_laugh+mtnBody_yes		92 行=きゅうじゅうにぎょう;9 行=きゅうぎょう;15 行=じゅうごぎょう		
+38	ずんだもん						pose_Jaw+mtnBody_think				
+39	めたん				0.4		exp_sad				
+40	つむぎ						exp_laugh3				
+41	めたん						exp_1				
+42	めたん				0.3		exp_laugh2		You're a liar, no da.=ユーアー ア ライアー、ノー ダ		
+43	ずんだもん						exp_surprise				
+44	めたん						exp_laugh				
+45	つむぎ						exp_laugh2				
+46	めたん						exp_laugh+mtnBody_point		92 行=きゅうじゅうにぎょう		
+47	つむぎ						exp_1		9 行=きゅうぎょう		
+48	めたん						exp_1+mtnBody_point		直した訳=なおしたやく		
+49	ずんだもん						pose_cross				
+50	めたん						exp_laugh2+mtnBody_laugh		7 行=ななぎょう;6 行=ろくぎょう;2 行=にぎょう		
+51	つむぎ						exp_surprise2				
+52	めたん						exp_wink		十数行=じゅうすうぎょう		
+53	ずんだもん						exp_laugh+mtnBody_yes				
+54	ずんだもん					jump	exp_laugh2+mtnBody_laugh				
+55	ずんだもん						pose_Upper				
+56	ずんだもん				0.4	jump	exp_laugh+mtnBody_wave				
+57	つむぎ				0.6		exp_2				
+58	めたん						exp_laugh2				
+59	つむぎ						pose_pointing				
+60	めたん				0.5		exp_sad2+mtnFace_sad				
+61	つむぎ						exp_laugh3				
+62	ずんだもん				0.4		exp_surprise	out/dub/dub_92.wav			
+63	ずんだもん				0.8	shake	exp_surprise2+mtnBody_tremble				
+64	めたん						exp_1				
+65	ずんだもん				0.3		zunmon_3017				
+66	つむぎ						exp_1				
+67	めたん						exp_1+mtnBody_point		12 行=じゅうにぎょう		
+68	めたん						exp_1		9 行=きゅうぎょう		
+69	めたん				0.3		exp_laugh+mtnBody_point				
+70	つむぎ						exp_laugh3				
+71	めたん				0.1	shake	exp_angry+mtnBody_angry				
+72	めたん						exp_1				
+73	ずんだもん						exp_laugh				
+74	めたん						exp_1+mtnBody_point				
+75	めたん						exp_laugh+mtnBody_point				
+76	つむぎ						pose_peacesign				
+77	ずんだもん				0.5		exp_laugh				
+78	めたん						exp_laugh2+mtnBody_laugh				
+79	ずんだもん						exp_sad3				
+80	つむぎ						exp_laugh2				
+81	めたん						exp_laugh				
+82	ずんだもん				0.3	jump	exp_laugh+mtnBody_wave				
+83	つむぎ				0.5		exp_laugh3				
