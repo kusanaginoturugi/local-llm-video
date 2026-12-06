@@ -60,7 +60,7 @@ no	speaker	style	intonation	speed	gap	motion	react	sound	yomi	kana	memo
 59	つむぎ						pose_pointing				
 60	めたん				0.5		exp_sad2+mtnFace_sad				
 61	つむぎ						exp_laugh3				
-62	ずんだもん				0.4		exp_surprise	out/dub/dub_92.wav			
+62	ずんだもん				0.4		exp_surprise	out/dub/dub_92_quiet.wav			
 63	ずんだもん				0.8	shake	exp_surprise2+mtnBody_tremble				
 64	めたん						exp_1				
 65	ずんだもん				0.3		zunmon_3017				

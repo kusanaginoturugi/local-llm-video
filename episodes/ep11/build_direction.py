@@ -93,8 +93,9 @@ YOMI = {
 
 # 62 行目は声の代わりに、YouTube が付けた第10弾の英語の吹き替え（92 行目「次回も見てほしいのだ！」）を鳴らす。
 # out/ はリポジトリに入れないので、notes.md の yt-dlp のコマンドで取ってから合成する。
+# 吹き替えは声より 7 dB ほど大きくてうるさかった（制作者）ので、-25 LUFS に下げた dub_92_quiet.wav を使う（notes.md）。
 SOUND = {
-    62: "out/dub/dub_92.wav",
+    62: "out/dub/dub_92_quiet.wav",
 }
 
 REACT = {
