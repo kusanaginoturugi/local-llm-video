@@ -51,7 +51,7 @@ def description(chapters):
         "第4弾：0.8B で爆速ページ翻訳 https://youtu.be/TUADm3MbcKE",
         "第5弾：スキャンした本を検索できる PDF に https://youtu.be/jIOJKEpbWB0",
         "第6弾：Kindle の英語の本を、手元の LLM で訳して読む https://youtu.be/H36xadg0i-M",
-        "番外編：めたんとずんだもんの落語『二人癖』",
+        "番外編：めたんとずんだもんの落語『二人癖』 https://youtu.be/UoK0OB19OG0",
         "",
         "■ 制作",
         "台本・読者会の段取り・あらすじ・動画の組み立て: Claude Code（Claude Opus 5.5）",

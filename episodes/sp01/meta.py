@@ -43,6 +43,8 @@ def description(chapters):
         "第4弾：0.8B で爆速ページ翻訳 https://youtu.be/TUADm3MbcKE",
         "第5弾：スキャンした本を検索できる PDF に https://youtu.be/jIOJKEpbWB0",
         "第6弾：Kindle の英語の本を、手元の LLM で訳して読む https://youtu.be/H36xadg0i-M",
+        "第7弾：人間を演じる AI で、架空の読者会 https://youtu.be/eia4rQo36k0",
+        "第8弾：GGUF なのに動かない！？ Kandinsky ImageSR 2.0 で爆速超解像 https://youtu.be/odDQq-Zn41s",
         "",
         "■ 制作",
         "台本・翻刻・お囃子・動画の組み立て: Claude Code（Claude Opus 5.5）",
