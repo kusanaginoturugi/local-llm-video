@@ -93,7 +93,7 @@ pre{background:var(--field);border-radius:8px;padding:14px;overflow-x:auto;font:
 <div class="wrap">
 <h1>英語字幕は、手元の LLM に訳させて、軽いクラウドに見直させる</h1>
 <p class="lead">『ローカル LLM で遊ぼう』の動画に英語字幕を付けるため、手元の翻訳モデル 3 つを第10弾の字幕 92 行で比べました。訳は Hy-MT3-7B（手元）に任せ、見直しは Gemini 4 Hydrogen に挙げさせて、Claude は挙がった十数行だけを確かめる形に落ち着きました。</p>
-<nav class="toc"><a href="#how">この動画の作り方</a><a href="#first">1 回目：PLaMo で訳す</a><a href="#split">割れた行だけ見る案</a><a href="#hy">PLaMo と Hy-MT3 を全行で比べる</a><a href="#review">見直しを軽いクラウドに</a><a href="#now">今の流れ</a></nav>
+<nav class="toc"><a href="#how">この動画の作り方</a><a href="#first">1 回目：PLaMo で訳す</a><a href="#split">割れた行だけ見る案</a><a href="#hy">PLaMo と Hy-MT3 を全行で比べる</a><a href="#review">見直しを軽いクラウドに</a><a href="#now">今の流れ</a><a href="#youtube">YouTube がもう訳していた</a></nav>
 
 <div class="hero">
 <div class="frame" aria-label="第10弾の 7 行目の画面">
@@ -246,6 +246,21 @@ python3 video/publish_check.py   # 英語字幕もそろっているか</pre>
 <h3 style="margin-top:0">まだ分かっていないこと</h3>
 <p>測ったのは第10弾の 92 行だけです。間違いの数え方も Claude ひとりの判断なので、次の回で Hy-MT3 と Hydrogen の組み合わせがどれくらい当たるかを数え直します。</p>
 <p class="small">測った環境：RTX 4070（12GB）、llama.cpp の llama-server。モデルはどれも Q4_K_M。記録は <code>video/translate_bench/notes.md</code>、訳と見直しの全文は <code>video/translate_bench/</code> にあります。</p>
+</div>
+</div>
+</section>
+
+<section class="band" id="youtube">
+<div class="wrap two">
+<div>
+<h2>……と思ったら、YouTube がもう訳していた</h2>
+<p>できた英語字幕を第10弾に入れようと YouTube Studio の「言語」を開くと、英語の行がすでにありました。字幕も、タイトルと説明の英訳も、YouTube が自動で作って公開済み。そのうえ、英語の吹き替え音声（オートダビング）まで付いていました。</p>
+<p>VOICEVOX に英語をしゃべらせるのは無理だから字幕にしよう、と決めたばかりなのに、めたんとずんだもんは YouTube の上で、とっくに英語をしゃべっていました。</p>
+</div>
+<div>
+<h3 style="margin-top:0">それでも自分で訳す理由</h3>
+<p>YouTube の自動翻訳は、日本語の字幕から訳すだけで、キャラの英語名や前後の流れ、話し手を渡せません。手で入れた字幕は、自動翻訳の字幕と並んで選べるようになります。</p>
+<p class="small">どちらが上手く訳したかは、まだ比べていません。</p>
 </div>
 </div>
 </section>
