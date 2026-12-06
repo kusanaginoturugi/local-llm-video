@@ -7,6 +7,7 @@
   python3 render.py --still 64   # 指定行の 1 コマを out/still_064.png に保存
   python3 render.py --description # 概要欄の文面だけ out/description.txt に書き出す
   python3 render.py --srt         # 字幕ファイルだけ out/subtitles.srt に書き出す
+  python3 render.py --loudnorm    # 書き出し済みの video.mp4 の音量だけ −14 LUFS にそろえる
 """
 import argparse
 import csv
@@ -78,6 +79,10 @@ VIDEO_CODEC = {
 BGM_VOLUME = 0.12
 SING_BGM = 0.15  # 歌の行のあいだの BGM の音量（ふだんの何割にするか）
 BGM_FILTER = "highpass=f=150,lowpass=f=3500"  # 帯域を絞って声の後ろに下げる（空にすると原音のまま）
+# 書き出しのあとにそろえる音量（Issue #1）。YouTube は −14 LUFS 前後より大きい動画を下げ、小さい動画は上げない
+TARGET_LUFS = -14.0
+TARGET_TP = -1.5  # トゥルーピークの上限（dBFS）。AAC にしたときの音割れを避ける
+LUFS_TOLERANCE = 1.0  # 書き出したあと、目標からこれ以上ずれていたら注意を出す
 
 JP = "/usr/share/fonts/noto-cjk/NotoSansCJK-Regular.ttc"
 JP_BOLD = "/usr/share/fonts/noto-cjk/NotoSansCJK-Bold.ttc"
@@ -828,6 +833,32 @@ def write_srt(lines):
     return path
 
 
+def measure_loudness(path, af=""):
+    """音声のラウドネスを loudnorm で測って、その JSON（input_i, input_tp など）を返す。"""
+    chain = (af + "," if af else "") + f"loudnorm=I={TARGET_LUFS}:TP={TARGET_TP}:LRA=11:print_format=json"
+    err = subprocess.run(["ffmpeg", "-hide_banner", "-nostats", "-i", path, "-vn", "-af", chain, "-f", "null", "-"],
+                         capture_output=True, text=True, check=True).stderr
+    return json.loads(err[err.rindex("{"):err.rindex("}") + 1])
+
+
+def normalize_loudness(path):
+    """動画の音声だけを TARGET_LUFS にそろえる（映像はコピー）。測る → 測った値で直す、の 2 回通す。"""
+    m = measure_loudness(path)
+    print(f"音量: 書き出し {float(m['input_i']):.1f} LUFS / TP {float(m['input_tp']):.1f} dBFS"
+          f" → {TARGET_LUFS:.0f} LUFS にそろえる", file=sys.stderr)
+    af = (f"loudnorm=I={TARGET_LUFS}:TP={TARGET_TP}:LRA=11:measured_I={m['input_i']}:measured_TP={m['input_tp']}"
+          f":measured_LRA={m['input_lra']}:measured_thresh={m['input_thresh']}:offset={m['target_offset']}:linear=true")
+    tmp = path + ".loudnorm.mp4"
+    subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", path, "-map", "0:v", "-map", "0:a",
+                    "-c:v", "copy", "-af", af, "-ar", "48000", "-c:a", "aac", "-b:a", "192k", tmp], check=True)
+    os.replace(tmp, path)
+    after = measure_loudness(path)
+    i, tp = float(after["input_i"]), float(after["input_tp"])
+    print(f"音量: そろえたあと {i:.1f} LUFS / TP {tp:.1f} dBFS", file=sys.stderr)
+    if abs(i - TARGET_LUFS) > LUFS_TOLERANCE or tp > TARGET_TP + 0.5:
+        print(f"※ 音量が目標（{TARGET_LUFS:.0f} LUFS、TP {TARGET_TP} dBFS 以下）から外れています", file=sys.stderr)
+
+
 def warn_reading_check():
     """公開用の動画を作るとき、読みの確認（AGENTS.md の手順）の記録が notes.md になければ知らせる。"""
     notes = episode.path("notes.md")
@@ -843,6 +874,7 @@ def main():
     ap.add_argument("--still", type=int, help="指定行の 1 コマを PNG で保存")
     ap.add_argument("--description", action="store_true", help="概要欄の文面だけ書き出す")
     ap.add_argument("--srt", action="store_true", help="字幕ファイル（SRT）だけ書き出す")
+    ap.add_argument("--loudnorm", action="store_true", help="作り直さずに、書き出し済みの video.mp4 の音量だけそろえる")
     args = ap.parse_args()
     os.makedirs(OUT, exist_ok=True)
 
@@ -851,6 +883,10 @@ def main():
 
     if args.srt:
         print(write_srt(lines))
+        return
+
+    if args.loudnorm:
+        normalize_loudness(os.path.join(OUT, "video.mp4"))
         return
 
     if args.description:
@@ -946,6 +982,7 @@ def main():
     if stream:
         stream.close()
     ff.wait()
+    normalize_loudness(os.path.join(OUT, name))
     print(os.path.join(OUT, name), file=sys.stderr)
 
 
