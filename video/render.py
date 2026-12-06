@@ -7,7 +7,7 @@
   python3 render.py --still 64   # 指定行の 1 コマを out/still_064.png に保存
   python3 render.py --description # 概要欄の文面だけ out/description.txt に書き出す
   python3 render.py --srt         # 字幕ファイルだけ out/subtitles.srt に書き出す
-  python3 render.py --loudnorm    # 書き出し済みの video.mp4 の音量だけ −14 LUFS にそろえる
+  python3 render.py --loudnorm    # render.py を通さずに作った video.mp4 の音量だけ −14 LUFS にそろえる
 """
 import argparse
 import csv
@@ -80,10 +80,12 @@ VIDEO_CODEC = {
 BGM_VOLUME = 0.12
 SING_BGM = 0.15  # 歌の行のあいだの BGM の音量（ふだんの何割にするか）
 BGM_FILTER = "highpass=f=150,lowpass=f=3500"  # 帯域を絞って声の後ろに下げる（空にすると原音のまま）
-# 書き出しのあとにそろえる音量（Issue #1）。YouTube は −14 LUFS 前後より大きい動画を下げ、小さい動画は上げない
+# 動画の音量（Issue #1）。YouTube は −14 LUFS 前後より大きい動画を下げ、小さい動画は上げない。
+# 声（all.wav）だけを先にこの値にそろえてから BGM を重ねる。混ぜたあとで全体を持ち上げると、
+# 声の息継ぎで浮く BGM まで大きくなり、右に振った声が一瞬左に寄ってガサついて聞こえた（2026-12-06、ep10 の行 89）
 TARGET_LUFS = -14.0
 TARGET_TP = -1.5  # トゥルーピークの上限（dBFS）。AAC にしたときの音割れを避ける
-LUFS_TOLERANCE = 1.0  # 書き出したあと、目標からこれ以上ずれていたらエラーで止める
+LUFS_TOLERANCE = 1.0  # 書き出したあとに測り、目標からこれ以上ずれていたらエラーで止める
 
 JP = "/usr/share/fonts/noto-cjk/NotoSansCJK-Regular.ttc"
 JP_BOLD = "/usr/share/fonts/noto-cjk/NotoSansCJK-Bold.ttc"
@@ -842,20 +844,31 @@ def measure_loudness(path, af=""):
     return json.loads(err[err.rindex("{"):err.rindex("}") + 1])
 
 
-def normalize_loudness(path):
-    """動画の音声だけを TARGET_LUFS にそろえる（映像はコピー）。測る → 測った値で直す、の 2 回通す。"""
+def loudnorm_filter(path, what):
+    """path の音を測り、TARGET_LUFS にそろえる loudnorm のフィルタを返す（測る → 測った値で直す、の 2 回通しの 2 回目）。"""
     m = measure_loudness(path)
-    print(f"音量: 書き出し {float(m['input_i']):.1f} LUFS / TP {float(m['input_tp']):.1f} dBFS"
+    print(f"音量: {what} {float(m['input_i']):.1f} LUFS / TP {float(m['input_tp']):.1f} dBFS"
           f" → {TARGET_LUFS:.0f} LUFS にそろえる", file=sys.stderr)
-    af = (f"loudnorm=I={TARGET_LUFS}:TP={TARGET_TP}:LRA=11:measured_I={m['input_i']}:measured_TP={m['input_tp']}"
-          f":measured_LRA={m['input_lra']}:measured_thresh={m['input_thresh']}:offset={m['target_offset']}:linear=true")
+    return (f"loudnorm=I={TARGET_LUFS}:TP={TARGET_TP}:LRA=11:measured_I={m['input_i']}:measured_TP={m['input_tp']}"
+            f":measured_LRA={m['input_lra']}:measured_thresh={m['input_thresh']}:offset={m['target_offset']}:linear=true"
+            ",aresample=48000")  # loudnorm は 192kHz で出すので戻す
+
+
+def normalize_loudness(path):
+    """render.py を通さずに作った動画の音声を、BGM ごと TARGET_LUFS にそろえる（映像はコピー）。"""
+    af = loudnorm_filter(path, "書き出し")
     tmp = path + ".loudnorm.mp4"
     subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", path, "-map", "0:v", "-map", "0:a",
-                    "-c:v", "copy", "-af", af, "-ar", "48000", "-c:a", "aac", "-b:a", "192k", tmp], check=True)
+                    "-c:v", "copy", "-af", af, "-c:a", "aac", "-b:a", "192k", tmp], check=True)
     os.replace(tmp, path)
+    check_loudness(path)
+
+
+def check_loudness(path):
+    """書き出した動画の音量を測って表示し、目標から外れていたらエラーで止める。"""
     after = measure_loudness(path)
     i, tp = float(after["input_i"]), float(after["input_tp"])
-    print(f"音量: そろえたあと {i:.1f} LUFS / TP {tp:.1f} dBFS", file=sys.stderr)
+    print(f"音量: 書き出した動画 {i:.1f} LUFS / TP {tp:.1f} dBFS", file=sys.stderr)
     if abs(i - TARGET_LUFS) > LUFS_TOLERANCE or tp > TARGET_TP + 0.5:
         # 小さいまま公開しないように、注意ではなくエラーで止める（第1〜10弾は −21 LUFS 前後で公開してしまった）
         sys.exit(f"※ 音量が目標（{TARGET_LUFS:.0f} LUFS、TP {TARGET_TP} dBFS 以下）から外れています。公開しないでください")
@@ -922,8 +935,10 @@ def main():
     # 途中から作るときは、音を start 秒から読むので、時刻は start を引いた値で書く
     sing_duck = "*".join(f"(1-{1 - SING_BGM:.2f}*clip((t-{l['start'] - 1 - start:.2f}),0,1)*clip(({l['end'] + 1 - start:.2f}-t),0,1))"
                          for l in lines if l["sing"]) or "1"
+    # 声だけを先に TARGET_LUFS にそろえ、BGM は BGM_VOLUME のまま重ねる（測るのは途中から作るときも all.wav 全体）
+    voice_ln = loudnorm_filter(audio, "声（all.wav）")
     afilter = (
-        "[1:a]aformat=sample_rates=48000:channel_layouts=stereo,asplit[voice][key];"
+        f"[1:a]{voice_ln},aformat=sample_rates=48000:channel_layouts=stereo,asplit[voice][key];"
         f"[2:a]aformat=sample_rates=48000:channel_layouts=stereo,{BGM_FILTER + ',' if BGM_FILTER else ''}volume={BGM_VOLUME},volume='{sing_duck}':eval=frame,"
         f"afade=t=in:d=2,afade=t=out:st={max(0, total - start - 4):.2f}:d=4[bgm];"
         "[bgm][key]sidechaincompress=threshold=0.02:ratio=6:attack=40:release=700[duck];"
@@ -984,7 +999,8 @@ def main():
     if stream:
         stream.close()
     ff.wait()
-    normalize_loudness(os.path.join(OUT, name))
+    if not args.preview:  # プレビューは一部だけなので、全体の音量は測れない
+        check_loudness(os.path.join(OUT, name))
     print(os.path.join(OUT, name), file=sys.stderr)
 
 
