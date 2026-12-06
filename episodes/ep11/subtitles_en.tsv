@@ -1,0 +1,84 @@
+no	speaker	ja	en
+1	めたん	『ローカル LLM で遊ぼう』第11弾。始めるよ。	Episode 11 of "Let's Play with Local LLMs." Let's get started.
+2	ずんだもん	前回の最後、次はローカル LLM が主役の回にするって言ったのだ。	At the end of the last time, I said we'd make the next episode one where the local LLM is the main character.
+3	めたん	言ったわね。今回はちゃんと主役。動画の英語字幕を、手元の LLM に訳させるの。	I did say that. This time it really is the star. I'm having the local LLM translate the video's subtitles into English.
+4	つむぎ	英語字幕？ だれが見るの？	English subtitles? Who's going to watch them?
+5	めたん	海外の人が見てくれるかもしれないでしょ。それに字幕の翻訳は、手元の LLM にちょうどいい仕事なの。何回訳し直しても、料金がかからないから。	People overseas might watch it, right? Besides, translating subtitles is just the right task for the local LLM I have here. No matter how many times it re-translates, there's no cost.
+6	つむぎ	てかさ、この動画って、どうやって作ってるの？	So, anyway, how are you making this video?
+7	めたん	台本は表になってるの。行番号、話し手、セリフ。それと、行ごとの演出の表と、後ろに出す画面のスクリプト。	The script is in tabular form. Line numbers, speaker, and dialogue lines. Also, a table of directions for each line, plus the script for the screens shown behind us.
+8	めたん	それをコマンドで組み立てる。VOICEVOX で声を合成して、Live2D でわたくしたちを動かして、動画にするの。	I assemble that using commands. I synthesize voices with VOICEVOX, animate us with Live2D, and turn it into a video.
+9	ずんだもん	台本はだれが書いてるのだ？	Who writes the script?
+10	めたん	Claude Code。台本も演出も画面も、コマンドを流すのも。制作者は、題材を決めて、聞いて、直しを頼む係。	Claude Code. The script, the direction, the screens, and even running the commands—all of it. The creator is the one who decides on the topic, listens to it, and asks for revisions.
+11	つむぎ	監督じゃん。	So they're the director.
+12	めたん	手元の LLM にも、仕事を任せてみたのよ。セリフの読み間違いを探す係は gemma にやらせてみたけど、漢字の読み違いを見逃すから見送り。	I also tried assigning work to the LLM I have on hand. I tried having Gemma handle the task of looking for misread lines, but it misses misread kanji characters, so I dropped that idea.
+13	めたん	わたくしたちに隠れたスライドの文字を探す係は、gemma-4-12B が全部見つけたから、採用。	For the role of finding slide text hidden behind us, gemma-4-12B found all of it, so it got hired.
+14	ずんだもん	一人はクビで、一人は採用なのだ。	One person is fired, and one person is hired.
+15	めたん	同じ gemma だけどね。そして今回は、英語字幕の係。	It's the same Gemma, though. And this time, it's the role for English subtitles.
+16	めたん	最初は、第4弾でも使った PLaMo 3 Translate 0.8B。前回の字幕 92 行を訳させたら、4 秒で終わった。	At first, it was PLaMo 3 Translate 0.8B, which was also used in Episode 4. When I had it translate the previous 92 lines of subtitles, it finished in 4 seconds.
+17	つむぎ	はやっ。	Wow.
+18	めたん	用語集と、話し手の説明と、前の 3 行も一緒に渡してるの。めたんは Metan、ずんだもんは Zundamon、ってね。	I'm also passing along the glossary, the speaker's explanation, and those previous three lines together. So, Metan is Metan, and Zundamon is Zundamon, you know.
+19	めたん	で、Claude が全行を日本語と見比べたら、71 行を直すことになった。	So, when Claude compared all the lines with the Japanese text, it ended up having to correct 71 lines.
+20	ずんだもん	ほとんど全部なのだ！	Almost all of it!
+21	めたん	大半は言い回しをそろえただけ。意味まで変わってたのは 15 行よ。たとえば、前回の料金の話。	Most of it was just standardizing the phrasing. Only 15 lines had their meanings changed. For example, the previous discussion about the fees.
+22	めたん	「100 万トークンあたり 1.5 ドル」が、「1 トークンあたり 10 万ドル」になってた。	"1.5 dollars per million tokens" had turned into "100,000 dollars per token."
+23	つむぎ	破産するじゃん。	We're going bankrupt, right?
+24	めたん	「クラウドの AI」も「Cloud's AI」。クラウドさんの AI になってた。	"Cloud AI" also became "Cloud's AI." It had turned into Cloud-san's AI.
+25	ずんだもん	だれなのだ、クラウドさん。	Who is Cloud-san?
+26	めたん	そしたら、制作者に言われたの。「全部 Claude がチェックするなら、ローカル LLM の意味がないよな」って。	Then, the creator told me, "If Claude checks everything, then local LLMs wouldn't make any sense, would they?"
+27	つむぎ	ド正論。	Absolutely spot-on.
+28	ずんだもん	結局、主役は Claude なのだ。また LLM がないがしろなのだ。	In the end, Claude is the main character. Once again, the LLMs are being neglected.
+29	めたん	だから考えたの。モデルを 3 つ並べて訳させて、訳が割れた行だけ見ればいいんじゃないかって。	So I thought: what if we run three models side by side and have them translate, and we just look at the lines where the translations diverge?
+30	めたん	PLaMo と、Tencent の Hy-MT3-7B と、Google の TranslateGemma 12B。同じ 92 行を訳させて、訳どうしがどれくらい似てるかを、文の意味を数字にするモデルで測ったの。	PLaMo, Tencent's Hy-MT3-7B, and Google's TranslateGemma 12B. I had them all translate the same 92 lines, and I measured how similar their translations were using a model that converts sentence meanings into numbers.
+31	つむぎ	似てなかったら、怪しいってことね。	If they don't match, that means something's off, right?
+32	めたん	そう。でも、割れた順に 41 行見ても、15 行のうち 12 行しか拾えなかった。	Right. But even if I looked at 41 lines in the order they diverged, I could only pick out 12 out of 15 lines.
+33	ずんだもん	半分近く見て、取りこぼすのだ。	It looks at nearly half and still misses some.
+34	めたん	「I estimate」と「it estimated」は、意味は違うのに、文としてはそっくりでしょ。主語の取り違えがいちばん多いのに、いちばん拾えないの。	"I estimate" and "it estimated" have different meanings, but as sentences, they're pretty identical, right? Subject misplacement is the most common issue, yet it's also the thing people miss the most.
+35	つむぎ	じゃあ、だめじゃん。	Then, that's not good, right?
+36	めたん	この案はやめた。でもね、比べてるうちに気づいたの。Hy-MT3 の訳が、そもそも良かった。	I gave up on this plan. But you know, while I was comparing them, I realized that the Hy-MT3 translation was actually good to begin with.
+37	めたん	Hy-MT3 の 92 行も全部見たら、意味が変わってたのは 9 行。PLaMo の 15 行から減った。	After looking at all 92 lines of Hy-MT3, only 9 had changed meanings. That's a decrease from the 15 lines in PlaMo.
+38	ずんだもん	料金の行は、どうなったのだ？	What happened to the fee line?
+39	めたん	Hydrogen が抜けた。	Hydrogen was omitted.
+40	つむぎ	そっちも間違えてるじゃん。	That one got it wrong too!
+41	めたん	料金の行を正しく訳せたのは、TranslateGemma だけだったの。ただ TranslateGemma は、決まった頼み方で前の行を渡してないから、話し手の取り違えが多くて。	Only TranslateGemma translated the fee line correctly. But with TranslateGemma's fixed prompt format, we can't pass it the previous lines, so it often mixed up who was speaking.
+42	めたん	ちなみに Hy-MT3 は、最初こう訳してきたの。「You're a liar, no da.」	By the way, Hy-MT3 initially translated it like this: "You're a liar, no da."
+43	ずんだもん	のだ、なのだ？	"No da"... no da?
+44	めたん	話し手の説明に「語尾はのだ」って書いたら、英語にまで混ぜてきたのよ。	When I wrote "the ending is 'noda'" in the speaker's explanation, they even mixed it into the English.
+45	つむぎ	律儀すぎ。	Way too faithful.
+46	めたん	説明を英語にして、語尾を書かないようにしたら消えた。だから、訳は Hy-MT3 に決定。92 行で 30 秒ちょっと。	When I turned the explanation into English and made sure not to write the ending particle, it disappeared. So, the translation has been decided on as Hy-MT3. It's a little over 30 seconds with 92 lines.
+47	つむぎ	でも、それでも 9 行は間違えるんでしょ。結局 Claude が全部見るの？	But even so, it still gets 9 lines wrong, right? So in the end, is Claude going to look at everything?
+48	めたん	そこで、見直しは軽いモデルに任せたの。Gemini 4 の Hydrogen に、「意味が変わってる行だけ挙げて、直した訳も付けて」って頼む。	So, I left the review to a lightweight model. I asked Gemini 4's Hydrogen, "Just list the lines where the meaning has changed, and also include the corrected translation."
+49	ずんだもん	前回 Carbon で使いすぎたのに、また Gemini なのだ。	We burned through so much with Carbon last time, and it's Gemini again.
+50	めたん	いちばん軽い Hydrogen だから平気よ。102 秒で、Hy-MT3 の間違い 7 行のうち 6 行を拾った。しかも、Claude が見逃してた 2 行まで見つけたの。	It's fine because it's the lightest Hydrogen. In 102 seconds, it caught 6 out of the 7 lines with errors in Hy-MT3. What's more, it even found the 2 lines that Claude had missed.
+51	つむぎ	Claude より目がいいじゃん。	It's got better eyes than Claude!
+52	めたん	使ったのは、Gemini の週の枠の 1 パーセントくらい。Claude は、挙がった十数行だけ確かめればいい。	I used only about one percent of Gemini's weekly quota. For Claude, all it needs to do is check the dozen-plus lines that came up.
+53	ずんだもん	ローカル LLM が訳して、軽い AI が見直して、Claude が最後に見る。役割分担なのだ。	The local LLM translates, a lightweight AI reviews, and Claude checks it last. This is the division of roles.
+54	ずんだもん	ということは、この動画の英語字幕も、手元の LLM が訳したのだ！	So, the English subtitles for this video were also translated by the local LLM I'm using!
+55	ずんだもん	ボクも、英語でごあいさつするのだ。	I'll also say hello in English.
+56	ずんだもん	Hello everyone. I am Zundamon.	Hello everyone. I am Zundamon.
+57	つむぎ	……エヴェリョオネ？	..."Ev-ree-yo-neh"?
+58	めたん	最高のジャパニーズイングリッシュね。	What great Japanese English!
+59	つむぎ	てかさ、前回の動画、YouTube がもう英語にしてたよ。	Hey, by the way, YouTube had already switched the previous video to English.
+60	めたん	……そうなのよ。英語字幕を入れようとしたら、YouTube が自動で訳した字幕が、もう公開されてたの。タイトルと概要欄の英訳まで。	...That's right. When I tried to add English subtitles, YouTube had already published automatically translated subtitles—down to the English translations of the title and description section.
+61	つむぎ	しかも、英語でしゃべってたし。	And they were even talking in English.
+62	ずんだもん	（YouTube の自動吹き替え：前回の「次回も見てほしいのだ！」）	(YouTube auto-dub: from last video, "I really hope you watch the next one too!")
+63	ずんだもん	……だれなのだ、この人。ボクの声じゃないのだ！	...Who is this person? It's not my voice!
+64	めたん	YouTube の自動吹き替えね。英語の音声まで、勝手に付けてくれるの。	That's YouTube's auto-dubbing. It even adds English audio on its own.
+65	ずんだもん	声まで、ないがしろにされたのだ……。	Even my voice has been disregarded...
+66	つむぎ	じゃあ、苦労して訳した意味なくない？	Then wasn't all that hard work translating pointless?
+67	めたん	そう思って、YouTube の自動翻訳も同じように数えたの。意味が変わってたのは 12 行。	With that in mind, I counted YouTube's automatic translation in the same way. Twelve lines had their meanings changed.
+68	めたん	Hy-MT3 は 9 行で、しかも見直しで直せる。YouTube は、字幕に話し手の名前が付いてても、「わたし」と「あの人たち」を取り違えるの。	Hy-MT3 has 9 lines, and they can even be fixed with a review. YouTube, even when the speaker's name is included in the subtitles, gets "I" and "those people" mixed up.
+69	めたん	傑作はこれ。「……ゆるゆる」が「very relaxed」。	Here's the masterpiece. "...yuruyuru" (loose) became "very relaxed."
+70	つむぎ	めたん先輩、キャップ作りながら、くつろいでたの？	Metan-senpai, were you relaxing while making caps?
+71	めたん	ゆるかったのは、キャップ！	What was loose was the cap!
+72	めたん	料金の行も、1.5 ドルが 2 回出てきたわ。結局、料金の行を正しく訳せたのは、TranslateGemma だけ。	In the fee row too, "1.5 dollars" appeared twice. In the end, the only one that was able to translate the fee row correctly was TranslateGemma.
+73	ずんだもん	TranslateGemma、地味にえらいのだ。	TranslateGemma is actually pretty impressive.
+74	めたん	まとめ。英語字幕は、手元の Hy-MT3-7B が訳して、Gemini 4 の Hydrogen が見直して、Claude は挙がった行だけ確かめる。	Summary. The English subtitles are translated by the Hy-MT3-7B I have on hand, reviewed by Gemini 4's Hydrogen, and Claude only checks the lines that were flagged.
+75	めたん	手で入れた字幕は、YouTube の自動翻訳と並んで選べるの。この動画も、字幕の設定で English を選ぶと見られるわ。	The subtitles you entered manually can be selected alongside YouTube's automatic translation. For this video as well, if you choose English in the subtitle settings, you'll be able to watch it.
+76	つむぎ	自動翻訳と、どっちがいいか見比べてみてね。	Go ahead and compare which one is better, the automatic translation or the other.
+77	ずんだもん	……ねえ、めたん。今回は、ローカル LLM がちゃんと主役だったのだ。	...Hey, Metan. This time, the local LLM was properly the main character.
+78	めたん	でしょ。約束どおり。	Right? Just as promised.
+79	ずんだもん	でも、ボクの英語の声は、知らない人だったのだ。	But my English voice belonged to someone I didn't know.
+80	つむぎ	今回ないがしろにされたのは、ずんだもん先輩の声だったね。	What got ignored this time was Zundamon-senpai's voice, right?
+81	めたん	動画はここまで。それでは、また次回。	That's all for the video. Well then, see you next time.
+82	ずんだもん	Please watch the next one too!	Please watch the next one too!
+83	つむぎ	最後まで英語なんだ。	It's all in English right up to the end.

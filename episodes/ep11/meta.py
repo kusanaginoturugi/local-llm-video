@@ -9,7 +9,7 @@ THUMBNAIL = {
     "color": (235, 170, 200),
     "title": "英語字幕を",
     "title2": "手元のLLMで作る",
-    "pill": ("YouTubeの自動翻訳", "12行 vs 9行"),
+    "pill": ("YouTubeに", "勝った！？"),
     "live2d": True,
     "metan": "exp_laugh",
     "zundamon": "exp_surprise2",
