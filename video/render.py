@@ -5,6 +5,7 @@
   EPISODE=ep01 python3 render.py # 回を選ぶ
   python3 render.py --preview 30 # 先頭 30 秒だけ作る（確認用）
   python3 render.py --still 64   # 指定行の 1 コマを out/still_064.png に保存
+  python3 render.py --stills      # 全行の 1 コマを out/video/stills/ に保存（見た目の確認用）
   python3 render.py --description # 概要欄の文面だけ out/description.txt に書き出す
   python3 render.py --srt         # 字幕ファイルだけ out/subtitles.srt に書き出す
   python3 render.py --loudnorm    # render.py を通さずに作った video.mp4 の音量だけ −14 LUFS にそろえる
@@ -887,6 +888,7 @@ def main():
     ap.add_argument("--preview", type=float, help="先頭から指定秒だけ作る")
     ap.add_argument("--start", type=float, default=0.0, help="--preview と一緒に：この秒から作る（例 --start 1000 --preview 41 で最後だけ）")
     ap.add_argument("--still", type=int, help="指定行の 1 コマを PNG で保存")
+    ap.add_argument("--stills", action="store_true", help="全行の 1 コマを stills/ に PNG で保存")
     ap.add_argument("--description", action="store_true", help="概要欄の文面だけ書き出す")
     ap.add_argument("--srt", action="store_true", help="字幕ファイル（SRT）だけ書き出す")
     ap.add_argument("--loudnorm", action="store_true", help="作り直さずに、書き出し済みの video.mp4 の音量だけそろえる")
@@ -908,15 +910,22 @@ def main():
         print(write_description(lines))
         return
 
-    if args.still:
-        ln = next(l for l in lines if l["no"] == args.still)
-        t = ln["start"] + (ln["end"] - ln["start"]) / 3
-        l2d = None
-        if LIVE2D:
-            stream = Live2DStream(lines, round(t * FPS), 1)
-            l2d = stream.next()
-            stream.close()
-        frame_at(base_frame(ln, t), ln, t, chars, l2d=l2d).save(os.path.join(OUT, f"still_{args.still:03d}.png"))
+    if args.still or args.stills:
+        targets = lines if args.stills else [next(l for l in lines if l["no"] == args.still)]
+        if args.stills:
+            os.makedirs(os.path.join(OUT, "stills"), exist_ok=True)
+        for ln in targets:
+            t = ln["start"] + (ln["end"] - ln["start"]) / 3
+            l2d = None
+            if LIVE2D:
+                stream = Live2DStream(lines, round(t * FPS), 1)
+                l2d = stream.next()
+                stream.close()
+            path = (os.path.join(OUT, "stills", f"{ln['no']:03d}.png") if args.stills
+                    else os.path.join(OUT, f"still_{ln['no']:03d}.png"))
+            frame_at(base_frame(ln, t), ln, t, chars, l2d=l2d).save(path)
+            if args.stills:
+                print(f"\r{ln['no']} / {lines[-1]['no']}", end="", file=sys.stderr)
         return
 
     print(write_description(lines))
