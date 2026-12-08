@@ -20,8 +20,8 @@ Live2D のキャラ（四国めたん・ずんだもん・春日部つむぎ）�
 - フォント：Noto Sans CJK JP・PlemolJP Console・Noto Color Emoji。パスは `video/render.py` の先頭に Arch Linux の場所で直書きなので、ほかの OS では書き換える
 - BGM：`sh assets/fetch_bgm.sh`
 - Live2D モデル（坂本アヒル式。めたん・ずんだもんは東北ずん子・ずんだもんプロジェクト公式ショップで 0 円で購入〔手続きは要る〕、つむぎは KASUKABEproject の Booth で無料）を
+  （めたん https://shop.zunko.jp/products/live2d%E3%83%A2%E3%83%87%E3%83%AB-%E5%9B%9B%E5%9B%BD%E3%82%81%E3%81%9F%E3%82%93-%E5%9D%82%E6%9C%AC%E3%82%A2%E3%83%92%E3%83%AB%E5%BC%8F 、ずんだもん https://shop.zunko.jp/products/live2d%E3%83%A2%E3%83%87%E3%83%AB-%E3%81%9A%E3%82%93%E3%81%A0%E3%82%82%E3%82%93-%E5%9D%82%E6%9C%AC%E3%82%A2%E3%83%92%E3%83%AB%E5%BC%8F 、つむぎ https://kasukabe294.booth.pm/items/8818575 ）
   `assets/live2d/` に展開して `.venv-live2d` を作る（README の「Live2D」）。第7弾からの見た目（`render.py` の `LIVE2D`）はこれがないと組み立てられない。
-  同じキャラでも絵柄の違うモデル（つむぎの「公式live2Dモデル」）は使わない
 - オチで出す SD 絵（`react` に `zunmon_3017` などと書く行）を使うなら、`sh assets/fetch_official.sh` → `python3 video/make_mouths.py`
 - NVIDIA の GPU がなければ `VCODEC=x264`
 
