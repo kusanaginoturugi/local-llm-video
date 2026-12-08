@@ -117,7 +117,7 @@ def check_reading():
     notes = episode.path("notes.md")
     if os.path.exists(notes) and "## 読みの確認" in open(notes).read():
         return True, "notes.md に「## 読みの確認」あり"
-    return False, "notes.md に「## 読みの確認」がありません（AGENTS.md の「合成したあと、公開する前に」）"
+    return False, "notes.md に「## 読みの確認」がありません（CLAUDE.md の「合成したあと、公開する前に」）"
 
 
 def check_resynth():

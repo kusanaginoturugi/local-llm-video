@@ -146,7 +146,7 @@ EPISODE=ep01 python3 video/render.py   # 前の回を作り直す
 第7弾（と番外編）から、めたん・ずんだもん・つむぎは Live2D で動かします。表情の付け方は `characters.md` の「見た目」を見てください。
 
 ```sh
-# 公式ショップで買った zip と、つむぎの zip（Booth）を assets/live2d/ に置いて展開する
+# 公式ショップで 0 円で買った zip と、つむぎの zip（Booth）を assets/live2d/ に置いて展開する
 # （中のフォルダ名を metan/ と zundamon/ と tsumugi/ にする。zip のファイル名は cp932 なので unzip -O cp932）
 #   assets/live2d/metan/shikoku_metan.model3.json
 #   assets/live2d/zundamon/zundamon.model3.json
@@ -163,7 +163,7 @@ live2d-py は Live2D Cubism SDK を使います。個人の制作では出版許
 VOICEVOX 本体のユーザー辞書は変更しません。英字の語は単語の区切りでだけ置き換えます（`ini` は `Gemini` には当たりません）。
 1 か所だけの読み間違いは辞書に入れず、行ごとの読みで直してください。`annotate` 列が `yes` の語は、字幕で最初に出たときだけ「VRAM（ブイラム）」のように読みを添えます。
 
-耳が VOICEVOX の読み方に慣れると、聞き間違えやすい読みに気づきにくくなります。公開の前に `voice/check.py` で 2 通りに確かめます（手順は `AGENTS.md` の「合成したあと、公開する前に」）。
+耳が VOICEVOX の読み方に慣れると、聞き間違えやすい読みに気づきにくくなります。公開の前に `voice/check.py` で 2 通りに確かめます（手順は `CLAUDE.md` の「合成したあと、公開する前に」）。
 
 - `python3 voice/check.py --kana`：合成した読み（カナ）を全行出します。「5分の1」を「ゴフンノイチ」と読むような、同じ字の読み違いはここでしか見つかりません。辞書や読みを直したのにまだ合成し直していない行には「※合成し直し」と付きます。
 - 手元の LLM に読みを確かめさせる実験（`voice/kana_bench.py`、記録は `voice/kana_bench/notes.md`）。別の辞書の読みと突き合わせる `voice/reading_diff.py` は Sudachi を使います：`python3 -m venv .venv-sudachi && .venv-sudachi/bin/pip install sudachipy sudachidict_core`
@@ -179,7 +179,7 @@ VOICEVOX 本体のユーザー辞書は変更しません。英字の語は単�
 
 - 音声：VOICEVOX で合成した四国めたん・ずんだもん・春日部つむぎの音声は、[VOICEVOX 利用規約](https://voicevox.hiroshiba.jp/term/)と各音源の利用規約に従います。公開時はクレジット表記「VOICEVOX:四国めたん」「VOICEVOX:ずんだもん」「VOICEVOX:春日部つむぎ」が必要です。
 - イラスト：四国めたん・ずんだもんのイラストは[東北ずん子・ずんだもんプロジェクト](https://zunko.jp/)の公式素材です。[キャラクター利用ガイドライン](https://zunko.jp/guideline.html)に従ってください。再配布を避けるため、画像そのものと口パク差分はリポジトリに含めていません。
-- Live2D モデル：四国めたん・ずんだもん（坂本アヒル式）は[東北ずん子・ずんだもんプロジェクト公式ショップ](https://shop.zunko.jp/)で購入したものです。ローカルの `assets/live2d/` に置き、リポジトリには含めません。
+- Live2D モデル：四国めたん・ずんだもん（坂本アヒル式）は[東北ずん子・ずんだもんプロジェクト公式ショップ](https://shop.zunko.jp/)で 0 円で購入したものです（購入の手続きは要りますが、無料です）。ローカルの `assets/live2d/` に置き、リポジトリには含めません。
 - 春日部つむぎ：Live2D モデル（坂本アヒル式）は [KASUKABEproject の Booth](https://kasukabe294.booth.pm/items/8818575) で無料で配られているものです（加筆・加工しない、個人活動なら収益化してよい、二次配布しない）。ローカルの `assets/live2d/` に置き、リポジトリには含めません。第4弾のSD絵は[KASUKABEproject の公式立ち絵](https://kasukabe294.booth.pm/items/3474402)を参考に生成・編集したものです。画像はリポジトリに含めず、動画に使用します。
 - スクリーンショット：`episodes/ep01/slides/hf-*.png` と `episodes/ep02/slides/hf-whisper-files.png` は Hugging Face の画面、`episodes/ep02/slides/voxtype-github.png` は GitHub の画面です。
 - BGM：[魔王魂](https://maou.audio/)「[アコースティック51](https://maou.audio/bgm_acoustic51/)」（CC BY 4.0）。公開時はクレジット表記「BGM：魔王魂」が必要です。リポジトリには曲ファイルを含めていません。

@@ -876,11 +876,11 @@ def check_loudness(path):
 
 
 def warn_reading_check():
-    """公開用の動画を作るとき、読みの確認（AGENTS.md の手順）の記録が notes.md になければ知らせる。"""
+    """公開用の動画を作るとき、読みの確認（CLAUDE.md の手順）の記録が notes.md になければ知らせる。"""
     notes = episode.path("notes.md")
     if not (os.path.exists(notes) and "## 読みの確認" in open(notes).read()):
         print("※ notes.md に「## 読みの確認」がありません。公開の前に voice/check.py --kana で全行の読みを確かめて、"
-              "結果を書いてください（AGENTS.md の「合成したあと、公開する前に」）", file=sys.stderr)
+              "結果を書いてください（CLAUDE.md の「合成したあと、公開する前に」）", file=sys.stderr)
 
 
 def main():
