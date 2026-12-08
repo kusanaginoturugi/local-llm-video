@@ -83,7 +83,6 @@ EPISODE=ep10 python3 video/render.py       # 前の回を作り直す
 
 ## 作業上の決まり
 
-- リポジトリを直す前に `git pull`。コミットは main に直接してよい（一人プロジェクト）
 - 読みの直し：1 か所だけなら `yomi`（`build_direction.py` がある回はそちら）、その回で何度も出るなら `dict.tsv`、シリーズ共通なら `voice/dict_common.tsv`。
   VOICEVOX 本体のユーザー辞書は変えない。数字の読みはシリーズの決まりに合わせる（12B は「ジューニビー」、7B は「ナナビー」）
 - 公開（動画そのものの「公開」ボタン）は制作者が押す
