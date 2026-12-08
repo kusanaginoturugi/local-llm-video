@@ -156,6 +156,11 @@ flowchart TD
   - 動画: https://youtu.be/uqMQFZlZnRQ
   - 英語字幕 `out/video/subtitles.en.srt` は、公開後に作った（訳は `subtitles_en.tsv`）
 
+- 第11弾：英語字幕を手元の LLM で作る（`episodes/ep11/`）
+  - 動画: https://youtu.be/t_MmfEy2Jlk
+  - 記事: https://claude.ai/artifact/DMwSXUqiPkvLArfe32sdyu
+  - 字幕を手元の Hy-MT3-7B で訳し、Gemini 4 Hydrogen に怪しい行を挙げさせる形にした経緯と数字は `video/translate_bench/notes.md`
+
 第1〜3弾の制作には Claude Code、画面の撮影には Claude in Chrome を使用しました。第4弾の台本・記事・検証・動画の組み立てには Codex GPT-6-Sol、第5・6弾には Claude Code（Claude Opus 5.5）、第8弾の環境構築・Web デモ・台本・演出・動画の組み立てには Gemini（Antigravity）を使用しました。
 
 ## 構成
