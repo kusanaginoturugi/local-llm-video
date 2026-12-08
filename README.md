@@ -8,6 +8,57 @@
 
 人がやるのは、題材を決めること、聞いて直しを頼むこと、公開ボタンを押すことです。それ以外は、次の AI と道具が分担します。
 
+```mermaid
+flowchart TD
+  idea["題材を決める"]:::human
+
+  subgraph S1["台本"]
+    script["台本・演出・画面を書く<br>build_script.py / build_direction.py / slides.py"]:::agent
+  end
+
+  subgraph S2["声"]
+    synth["声の合成<br>VOICEVOX ENGINE"]:::tool
+    kana["読み（カナ）を字で確かめる<br>voice/check.py --kana"]:::agent
+    asr["文字起こしと比べる<br>whisper-server 互換"]:::local
+  end
+
+  subgraph S3["動画"]
+    render["動画・字幕・概要欄・サムネイル<br>Live2D + ffmpeg（声を −14 LUFS に）"]:::tool
+    look["隠れた文字探し（任意）<br>gemma-4-12B"]:::local
+  end
+
+  subgraph S4["英語字幕"]
+    mt["英訳<br>Hy-MT3-7B"]:::local
+    review["怪しい行を挙げる<br>Gemini 4 Hydrogen（agy）"]:::cloud
+    fix["挙がった行だけ確かめて直す"]:::agent
+  end
+
+  subgraph S5["公開"]
+    check["そろっているか確かめる<br>video/publish_check.py"]:::agent
+    listen["音だけで通して聞く"]:::human
+    studio["YouTube Studio に入力<br>Claude in Chrome"]:::cloud
+    publish["公開ボタンを押す"]:::human
+  end
+
+  idea --> script --> synth --> kana
+  synth -.-> asr -.-> kana
+  kana -- "読み違いは直して合成し直す" --> synth
+  kana --> render
+  render -.-> look
+  render --> mt --> review --> fix
+  fix --> check
+  render --> check
+  check --> listen --> studio --> publish
+
+  classDef human fill:#fde2e4,stroke:#c9184a,color:#000
+  classDef agent fill:#e2ecfd,stroke:#1d4ed8,color:#000
+  classDef local fill:#e3f6e5,stroke:#2b8a3e,color:#000
+  classDef cloud fill:#fff3cd,stroke:#b8860b,color:#000
+  classDef tool fill:#eeeeee,stroke:#555,color:#000
+```
+
+色：赤＝人（制作者）、青＝コーディングエージェント（Claude Code ほか）、緑＝手元の LLM、黄＝クラウドの AI、灰＝ツール。点線は補助の確認。
+
 | 工程 | 担当 |
 | --- | --- |
 | 台本・演出・画面・組み立て（コマンドを流す） | コーディングエージェント：Claude Code（第4弾は Codex、第8弾は Gemini（Antigravity）） |
