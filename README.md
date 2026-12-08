@@ -6,7 +6,7 @@
 
 ## パイプライン
 
-人がやるのは、題材を決めること、聞いて直しを頼むこと、公開ボタンを押すことです。それ以外は、次の AI と道具が分担します。
+人（制作者）は、題材を決め、台本やプレビューを見てはダメ出しして書き直させ、最後に音だけで通して聞いて、公開ボタンを押します。手を動かすのは、次の AI と道具です。
 
 ```mermaid
 flowchart TD
@@ -14,6 +14,7 @@ flowchart TD
 
   subgraph S1["台本"]
     script["台本・演出・画面を書く<br>build_script.py / build_direction.py / slides.py"]:::agent
+    readscript["台本を読んでダメ出し"]:::human
   end
 
   subgraph S2["声"]
@@ -25,6 +26,7 @@ flowchart TD
   subgraph S3["動画"]
     render["動画・字幕・概要欄・サムネイル<br>Live2D + ffmpeg（声を −14 LUFS に）"]:::tool
     look["隠れた文字探し（任意）<br>gemma-4-12B"]:::local
+    preview["プレビューを見てダメ出し<br>render.py --preview / --still"]:::human
   end
 
   subgraph S4["英語字幕"]
@@ -40,15 +42,20 @@ flowchart TD
     publish["公開ボタンを押す"]:::human
   end
 
-  idea --> script --> synth --> kana
+  idea --> script --> readscript
+  readscript -- "書き直させる" --> script
+  readscript --> synth --> kana
   synth -.-> asr -.-> kana
   kana -- "読み違いは直して合成し直す" --> synth
   kana --> render
   render -.-> look
+  render --> preview
+  preview -- "台本・演出・画面・読みを直させる" --> script
   render --> mt --> review --> fix
   fix --> check
   render --> check
   check --> listen --> studio --> publish
+  listen -- "気になったところを直させる" --> script
 
   classDef human fill:#fde2e4,stroke:#c9184a,color:#000
   classDef agent fill:#e2ecfd,stroke:#1d4ed8,color:#000
