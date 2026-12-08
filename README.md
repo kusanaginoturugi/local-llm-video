@@ -1,7 +1,34 @@
-# ローカル LLM で遊ぼう（動画制作）
+# local-llm-video：AI マルチモデルの動画制作パイプライン
 
-YouTube の解説動画シリーズ「ローカル LLM で遊ぼう」を作るためのリポジトリです。
-台本から VOICEVOX で音声を合成し、口パクつきの解説動画と概要欄の文面までを生成します。
+コーディングエージェント（Claude Code ほか）を中心に、クラウドと手元の複数の AI を工程ごとに使い分けて、キャラクターが掛け合う解説動画を作るパイプラインです。
+台本（TSV）から VOICEVOX で声を合成し、Live2D のキャラクターが動く動画・字幕・英語字幕・概要欄・サムネイルまでを組み立てます。
+このパイプラインで作っているのが、YouTube の解説動画シリーズ「[ローカル LLM で遊ぼう](#これで作っているものローカル-llm-で遊ぼう)」です。
+
+## パイプライン
+
+人がやるのは、題材を決めること、聞いて直しを頼むこと、公開ボタンを押すことです。それ以外は、次の AI と道具が分担します。
+
+| 工程 | 担当 |
+| --- | --- |
+| 台本・演出・画面・組み立て（コマンドを流す） | コーディングエージェント：Claude Code（第4弾は Codex、第8弾は Gemini（Antigravity）） |
+| 声 | VOICEVOX ENGINE（四国めたん・ずんだもん・春日部つむぎ） |
+| キャラクターの動き | Live2D（live2d-py、坂本アヒル式のモデル） |
+| 読みの確認 | エージェント（Claude か Gemini）が、合成した読み（カナ）を字で見る。文字起こし（whisper-server 互換）との比較も使う |
+| 英語字幕の翻訳 | 手元の Hy-MT3-7B（llama-server） |
+| 英語字幕の見直し | Gemini 4 Hydrogen（agy）が怪しい行を挙げ、エージェントがその行だけ確かめる |
+| 隠れた文字探し（任意） | 手元の gemma-4-12B |
+| 動画・音量 | ffmpeg（声を −14 LUFS にそろえてから BGM を重ねる） |
+| YouTube Studio への入力 | Claude in Chrome（概要欄・英語字幕） |
+
+どの工程をどの AI に任せるかは、測って決めています（記録は `video/translate_bench/`・`video/look_bench/`・`voice/kana_bench/` の `notes.md`）。
+たとえば、読みの確認を手元の LLM に任せる案は、漢字の読み違いを見逃すので見送りました。
+
+## 自分の動画を作る
+
+フォークして Claude Code で開けば、`CLAUDE.md` に、そろえるもの・新しい回の作り方・公開前の確認の手順がまとめてあります（Codex は `AGENTS.md`、Gemini は `GEMINI.md` から同じものを読みます）。
+声・Live2D モデル・BGM は、どれも無料で手に入ります（下の「必要なもの」と「ライセンスと利用条件」）。
+
+## これで作っているもの：ローカル LLM で遊ぼう
 
 - 第1弾：llama-server を立ち上げよう（2026-10-18 公開、`episodes/ep01/`）
   - 動画: https://youtu.be/3Sk9T1VqNsg
@@ -87,6 +114,8 @@ YouTube の解説動画シリーズ「ローカル LLM で遊ぼう」を作る�
 
 | パス | 中身 |
 | --- | --- |
+| `episodes/epNN/build_script.py` | 台本を書くところ。`script.tsv` を書き出す（第3弾から） |
+| `episodes/epNN/build_direction.py` | 演出と章。`direction.tsv` と `screens.tsv` を書き出す（これがある回は TSV を直接直さない） |
 | `episodes/epNN/script.tsv` | 台本（行番号・話者・セリフ） |
 | `episodes/epNN/direction.tsv` | 行ごとの演出（声のスタイル・抑揚・速さ `speed`・前の間・動き・リアクションの SD 絵／Live2D の表情）と、その行だけの読み（`yomi`）。`sound` 列に wav を書くと、その行は声の代わりにその音を鳴らす（番外編のお囃子） |
 | `episodes/epNN/dict.tsv` | この回だけで使う読み |
