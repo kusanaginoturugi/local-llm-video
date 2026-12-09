@@ -28,7 +28,8 @@
       "hero": ("zundamon", "exp_surprise2"),   # 大きく出すキャラ（Live2D）と表情
   }
 
-主役は話に応じて、めたん・つむぎにしても、崩した顔（exp_angry3・exp_sad4 など）にしてもよい。
+主役は話に応じて、めたん・つむぎにしても、崩した顔（exp_sad4 など）にしてもよい。めたんは左、ほかは右に置き、文字は反対側に寄せる。
+置く側・大きさ・位置は hero_side・hero_height・hero_shift で回ごとに調整する（bold() の説明）。
 表情の名前は assets/live2d/<キャラ>/*.model3.json の Expressions にある。
 
 --style で型を、--out で保存先を、--hero で主役（metan:exp_angry3 のように）を、その場だけ変えられる（見比べ用）。
@@ -40,7 +41,7 @@ import subprocess
 import sys
 import tempfile
 
-from PIL import Image, ImageDraw, ImageFilter, ImageFont
+from PIL import Image, ImageDraw, ImageFilter, ImageFont, ImageOps
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
@@ -160,40 +161,61 @@ def gradient(color):
 
 
 def bold(hero=None):
-    img = gradient(THUMB["color"])
+    """押しの強い型。主役は既定で、めたんは左、ずんだもん・つむぎは右。文字は反対側に寄せる。
+
+    回ごとの調整（その都度、画像を見て決める）:
+      "hero_side": "left" / "right"   主役を置く側
+      "hero_height": 640              主役の高さ（px）
+      "hero_shift": (dx, dy)          主役をずらす（右・下が正）
+    """
     hero_slug, hero_exp = hero or THUMB["hero"]
-    hero = live2d_portraits([{"slug": hero_slug, "exp": hero_exp, "mouth": 0.6, "height": 640}])[hero_slug]
+    side = THUMB.get("hero_side") if not hero else None
+    side = side or ("left" if hero_slug == "metan" else "right")
+    height = THUMB.get("hero_height", 640)
+    dx, dy = THUMB.get("hero_shift", (0, 0))
+
+    img = gradient(THUMB["color"])
+    if side == "left":
+        img = ImageOps.mirror(img)  # 明るい側を主役の後ろに
+    im = live2d_portraits([{"slug": hero_slug, "exp": hero_exp, "mouth": 0.6, "height": height}])[hero_slug]
     # つむぎは切り出しが横長（顔のアップ）なので、文字にかからない幅に収める
-    if hero.width > 560:
-        hero = hero.resize((560, round(hero.height * 560 / hero.width)), Image.LANCZOS)
-    hero = outline(hero, 10)
-    # 影を落としてから、右下に大きく
-    shadow = Image.new("RGBA", hero.size, (0, 0, 0, 0))
-    shadow.putalpha(hero.getchannel("A").point(lambda v: 90 if v else 0))
-    img.alpha_composite(shadow.filter(ImageFilter.GaussianBlur(12)), (W - hero.width + 70 + 12, H - hero.height + 40 + 12))
-    img.alpha_composite(hero, (W - hero.width + 70, H - hero.height + 40))
+    if im.width > 560:
+        im = im.resize((560, round(im.height * 560 / im.width)), Image.LANCZOS)
+    # めたんは動画用に左右反転して切り出している（live2d_frames.py の flip）。左に置くときは元の向きに戻して、文字のほうを向かせる。
+    # つむぎは規約で反転しない（characters.md）
+    if side == "left" and hero_slug == "metan":
+        im = ImageOps.mirror(im)
+    im = outline(im, 10)
+    x = (-70 if side == "left" else W - im.width + 70) + dx
+    y = H - im.height + 40 + dy
+    shadow = Image.new("RGBA", im.size, (0, 0, 0, 0))
+    shadow.putalpha(im.getchannel("A").point(lambda v: 90 if v else 0))
+    img.alpha_composite(shadow.filter(ImageFilter.GaussianBlur(12)), (x + 12, y + 12))
+    img.alpha_composite(im, (x, y))
 
     d = ImageDraw.Draw(img)
+    left = side == "right"  # 文字を左に寄せるか
+    tx, anchor = (40, "lm") if left else (W - 40, "rm")
     # 題材の帯（シリーズ名と回数の札は一覧の大きさで読めないので出さない）
     topic = THUMB["topic"]
     ft = fit(topic, 80, 800)
     tw = ft.getlength(topic)
-    d.rectangle((0, 50, 40 + tw + 40, 160), fill=INK)
-    d.text((40, 105), topic, font=ft, fill=YELLOW, anchor="lm")
+    band = (0, 50, 40 + tw + 40, 160) if left else (W - 40 - tw - 40, 50, W, 160)
+    d.rectangle(band, fill=INK)
+    d.text((tx, 105), topic, font=ft, fill=YELLOW, anchor=anchor)
     # 押しの言葉 2 行。太い白フチ＋外側に黒い細フチで、どの背景でも立つ
     l1, l2 = THUMB["hook"]
     accent = tuple(THUMB.get("accent", (230, 30, 60)))
     f1 = fit(l1, 150, 820)
     f2 = fit(l2, 230, 860)
-    for text, fnt, y, fill in ((l1, f1, 300, INK), (l2, f2, 515, accent)):
+    for text, fnt, ty, fill in ((l1, f1, 300, INK), (l2, f2, 515, accent)):
         layer = Image.new("RGBA", (W, H))
-        ld = ImageDraw.Draw(layer)
-        stroked(ld, (44, y), text, fnt, INK, INK, 22)
+        stroked(ImageDraw.Draw(layer), (tx + 4, ty), text, fnt, INK, INK, 22, anchor)
         img.alpha_composite(layer.filter(ImageFilter.GaussianBlur(6)), (6, 8))
         d = ImageDraw.Draw(img)
-        stroked(d, (40, y), text, fnt, fill, INK, 18)
-        stroked(d, (40, y), text, fnt, fill, WHITE, 11)
-        d.text((40, y), text, font=fnt, fill=fill, anchor="lm")
+        stroked(d, (tx, ty), text, fnt, fill, INK, 18, anchor)
+        stroked(d, (tx, ty), text, fnt, fill, WHITE, 11, anchor)
+        d.text((tx, ty), text, font=fnt, fill=fill, anchor=anchor)
     return img
 
 
