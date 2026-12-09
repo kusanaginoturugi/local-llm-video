@@ -14,6 +14,12 @@ THUMBNAIL = {
     "metan": "exp_laugh",
     "zundamon": "exp_surprise2",
     "tsumugi": "exp_laugh3",
+    # 押しの強い型（第11弾から。上の title〜tsumugi は前の型で作るときに使う）
+    "style": "bold",
+    "topic": "手元のLLMで英語字幕",
+    "hook": ("YouTubeに", "勝った!?"),
+    "accent": (230, 30, 60),
+    "hero": ("zundamon", "exp_surprise2"),
 }
 
 

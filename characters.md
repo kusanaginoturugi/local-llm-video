@@ -61,7 +61,8 @@
   `exp_surprise` `exp_surprise2` `exp_wink`、ポーズつきの `pose_Middle`〜`pose_Middle3` `pose_peacesign`〜`pose_peacesign3` `pose_pointing`。
   モーション：2 人と同じものに加えて `mtnFace_angry` `mtnBody_peacesign`（ずんだもんの `mtnBody_wave` はない）。
   同じ Booth の「春日部つむぎ公式live2Dモデル」（イラスト 春日部つくし、モデリング 米田らん*）は等身の高い絵で、2 人と絵柄が合わないので使わない。
-- サムネイル（`video/make_thumbnail.py`）はまだ SD 絵。
+- サムネイル（`video/make_thumbnail.py`）は、第9弾から Live2D（`meta.py` の `THUMBNAIL` に `"live2d": True`）。第8弾までと番外編は SD 絵。
+  第11弾から、押しの強い型（`"style": "bold"`）。主役のキャラ 1 人を大きく出す（`"hero"`）。話に応じて、ずんだもんに限らず、めたん・つむぎを崩した顔で出してもよい（制作者 2026-12-09）。
 
 ## 四国めたん
 

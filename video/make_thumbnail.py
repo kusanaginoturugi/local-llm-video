@@ -14,7 +14,26 @@
   }
 
 作りは「一色の背景に、大きな黒い文字と、黒い札が 1 つ」。小さい文字は一覧の大きさ（320x180）では読めないので入れない。
+
+"style": "bold" にすると、押しの強い型になる（題材は上の帯に、押しの言葉を大きく、キャラは 1 人を大きく）。
+シリーズ名と回数の札は、一覧の大きさでは読めないので出さない。
+
+  THUMBNAIL = {
+      "number": 11,
+      "color": (235, 170, 200),
+      "style": "bold",
+      "topic": "手元のLLMで英語字幕",          # 上の帯（何の話か）
+      "hook": ("YouTubeに", "勝った!?"),       # 大きい 2 行。2 行目が強調色
+      "accent": (230, 30, 60),                 # 強調色（1 色だけ）
+      "hero": ("zundamon", "exp_surprise2"),   # 大きく出すキャラ（Live2D）と表情
+  }
+
+主役は話に応じて、めたん・つむぎにしても、崩した顔（exp_angry3・exp_sad4 など）にしてもよい。
+表情の名前は assets/live2d/<キャラ>/*.model3.json の Expressions にある。
+
+--style で型を、--out で保存先を、--hero で主役（metan:exp_angry3 のように）を、その場だけ変えられる（見比べ用）。
 """
+import argparse
 import json
 import os
 import subprocess
@@ -110,7 +129,88 @@ def pill(img, small, big):
     d.text((box[0] + 40 + f1.getlength(small) + gap, 600), big, font=f2, fill=YELLOW, anchor="ls")
 
 
+def stroked(d, xy, text, f, fill, stroke, width, anchor="lm"):
+    d.text(xy, text, font=f, fill=fill, anchor=anchor, stroke_width=width, stroke_fill=stroke)
+
+
+def outline(im, width, color=WHITE):
+    """透明部分の外側に縁を付ける（キャラを背景から浮かせる）。"""
+    pad = width + 2
+    base = Image.new("RGBA", (im.width + pad * 2, im.height + pad * 2))
+    base.alpha_composite(im, (pad, pad))
+    a = base.getchannel("A").point(lambda v: 255 if v > 40 else 0).filter(ImageFilter.MaxFilter(width * 2 + 1))
+    edge = Image.new("RGBA", base.size, color + (0,))
+    edge.putalpha(a)
+    edge.alpha_composite(base)
+    return edge
+
+
+def gradient(color):
+    """回ごとの色で、右上が明るく左下が濃い（彩度を上げた）グラデーション。"""
+    import colorsys
+
+    import numpy as np
+    h, sat, v = colorsys.rgb_to_hsv(*(c / 255 for c in color))
+    light = colorsys.hsv_to_rgb(h, sat * 0.55, min(1, v + 0.08))
+    dark = colorsys.hsv_to_rgb(h, min(1, sat * 1.9 + 0.15), v * 0.88)
+    y, x = np.mgrid[0:H, 0:W]
+    t = np.clip((x / W) * 0.55 + (1 - y / H) * 0.45, 0, 1)[..., None]
+    arr = (np.array(dark) * (1 - t) + np.array(light) * t) * 255
+    return Image.fromarray(arr.astype("uint8"), "RGB").convert("RGBA")
+
+
+def bold(hero=None):
+    img = gradient(THUMB["color"])
+    hero_slug, hero_exp = hero or THUMB["hero"]
+    hero = live2d_portraits([{"slug": hero_slug, "exp": hero_exp, "mouth": 0.6, "height": 640}])[hero_slug]
+    # つむぎは切り出しが横長（顔のアップ）なので、文字にかからない幅に収める
+    if hero.width > 560:
+        hero = hero.resize((560, round(hero.height * 560 / hero.width)), Image.LANCZOS)
+    hero = outline(hero, 10)
+    # 影を落としてから、右下に大きく
+    shadow = Image.new("RGBA", hero.size, (0, 0, 0, 0))
+    shadow.putalpha(hero.getchannel("A").point(lambda v: 90 if v else 0))
+    img.alpha_composite(shadow.filter(ImageFilter.GaussianBlur(12)), (W - hero.width + 70 + 12, H - hero.height + 40 + 12))
+    img.alpha_composite(hero, (W - hero.width + 70, H - hero.height + 40))
+
+    d = ImageDraw.Draw(img)
+    # 題材の帯（シリーズ名と回数の札は一覧の大きさで読めないので出さない）
+    topic = THUMB["topic"]
+    ft = fit(topic, 80, 800)
+    tw = ft.getlength(topic)
+    d.rectangle((0, 50, 40 + tw + 40, 160), fill=INK)
+    d.text((40, 105), topic, font=ft, fill=YELLOW, anchor="lm")
+    # 押しの言葉 2 行。太い白フチ＋外側に黒い細フチで、どの背景でも立つ
+    l1, l2 = THUMB["hook"]
+    accent = tuple(THUMB.get("accent", (230, 30, 60)))
+    f1 = fit(l1, 150, 820)
+    f2 = fit(l2, 230, 860)
+    for text, fnt, y, fill in ((l1, f1, 300, INK), (l2, f2, 515, accent)):
+        layer = Image.new("RGBA", (W, H))
+        ld = ImageDraw.Draw(layer)
+        stroked(ld, (44, y), text, fnt, INK, INK, 22)
+        img.alpha_composite(layer.filter(ImageFilter.GaussianBlur(6)), (6, 8))
+        d = ImageDraw.Draw(img)
+        stroked(d, (40, y), text, fnt, fill, INK, 18)
+        stroked(d, (40, y), text, fnt, fill, WHITE, 11)
+        d.text((40, y), text, font=fnt, fill=fill, anchor="lm")
+    return img
+
+
 def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--style", help="meta.py の style を上書き（plain / bold）")
+    ap.add_argument("--out", help="保存先（既定は out/video/thumbnail.png）")
+    ap.add_argument("--hero", help="bold の主役を上書き（metan:exp_angry3 のように。表情の見比べ用）")
+    args = ap.parse_args()
+    style = args.style or THUMB.get("style", "plain")
+    out = args.out or OUT
+    if style == "bold":
+        img = bold(args.hero.split(":", 1) if args.hero else None)
+        os.makedirs(os.path.dirname(os.path.abspath(out)), exist_ok=True)
+        img.convert("RGB").save(out)
+        print(out)
+        return
     img = Image.new("RGBA", (W, H), tuple(THUMB["color"]) + (255,))
     d = ImageDraw.Draw(img)
     badges(d)
@@ -143,9 +243,9 @@ def main():
         img.alpha_composite(metan, (10, H - metan.height + 80))
         img.alpha_composite(zun, (W - zun.width - 20, H - zun.height + 20))
 
-    os.makedirs(os.path.dirname(OUT), exist_ok=True)
-    img.convert("RGB").save(OUT)
-    print(OUT)
+    os.makedirs(os.path.dirname(os.path.abspath(out)), exist_ok=True)
+    img.convert("RGB").save(out)
+    print(out)
 
 
 if __name__ == "__main__":
