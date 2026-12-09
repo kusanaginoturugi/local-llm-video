@@ -20,6 +20,11 @@ THUMBNAIL = {
     "hook": ("YouTubeに", "勝った!?"),
     "accent": (230, 30, 60),
     "hero": ("zundamon", "exp_surprise2"),
+    # YouTube の「テストと比較」に出す別案（out/video/thumbnail_metan.png・thumbnail_tsumugi.png）
+    "variants": {
+        "metan": {"hero": ("metan", "exp_sad4")},
+        "tsumugi": {"hero": ("tsumugi", "exp_surprise2"), "hero_shift": (100, 40)},
+    },
 }
 
 

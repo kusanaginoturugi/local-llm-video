@@ -26,13 +26,18 @@
       "hook": ("YouTubeに", "勝った!?"),       # 大きい 2 行。2 行目が強調色
       "accent": (230, 30, 60),                 # 強調色（1 色だけ）
       "hero": ("zundamon", "exp_surprise2"),   # 大きく出すキャラ（Live2D）と表情
+      "variants": {                            # 別案。out/video/thumbnail_<名前>.png に作る（「テストと比較」用）
+          "metan": {"hero": ("metan", "exp_sad4")},
+          "tsumugi": {"hero": ("tsumugi", "exp_surprise2"), "hero_shift": (100, 40)},
+      },
   }
 
 主役は話に応じて、めたん・つむぎにしても、崩した顔（exp_sad4 など）にしてもよい。めたんは左、ほかは右に置き、文字は反対側に寄せる。
 置く側・大きさ・位置は hero_side・hero_height・hero_shift で回ごとに調整する（bold() の説明）。
 表情の名前は assets/live2d/<キャラ>/*.model3.json の Expressions にある。
 
---style で型を、--out で保存先を、--hero で主役（metan:exp_angry3 のように）を、その場だけ変えられる（見比べ用）。
+--style で型を、--out で保存先を、--hero で主役（metan:exp_angry3 のように）を、--shift・--height で主役の位置と高さを、
+その場だけ変えられる（見比べ用。YouTube の「テストと比較」に出す別案もこれで作る）。
 """
 import argparse
 import json
@@ -224,14 +229,29 @@ def main():
     ap.add_argument("--style", help="meta.py の style を上書き（plain / bold）")
     ap.add_argument("--out", help="保存先（既定は out/video/thumbnail.png）")
     ap.add_argument("--hero", help="bold の主役を上書き（metan:exp_angry3 のように。表情の見比べ用）")
+    ap.add_argument("--shift", help="bold の主役の位置を上書き（60,20 のように。右・下が正）")
+    ap.add_argument("--height", type=int, help="bold の主役の高さを上書き")
     args = ap.parse_args()
     style = args.style or THUMB.get("style", "plain")
+    if args.shift:
+        THUMB["hero_shift"] = tuple(int(v) for v in args.shift.split(","))
+    if args.height:
+        THUMB["hero_height"] = args.height
     out = args.out or OUT
     if style == "bold":
         img = bold(args.hero.split(":", 1) if args.hero else None)
         os.makedirs(os.path.dirname(os.path.abspath(out)), exist_ok=True)
         img.convert("RGB").save(out)
         print(out)
+        # 別案（YouTube の「テストと比較」用）。--hero などで見比べているときは作らない
+        if not (args.hero or args.out or args.shift or args.height):
+            base = {k: v for k, v in THUMB.items() if not k.startswith("hero_")}
+            for name, v in THUMB.get("variants", {}).items():
+                THUMB.clear()
+                THUMB.update({**base, **v})
+                path = os.path.join(os.path.dirname(OUT), f"thumbnail_{name}.png")
+                bold().convert("RGB").save(path)
+                print(path)
         return
     img = Image.new("RGBA", (W, H), tuple(THUMB["color"]) + (255,))
     d = ImageDraw.Draw(img)
