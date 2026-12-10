@@ -249,6 +249,23 @@ python3 -m venv .venv-live2d
 .venv-live2d/bin/pip install live2d-py==1.0.0 glfw PyOpenGL numpy pillow
 ```
 
+#### ずんだもんを v1 から v2 にする（2026-12-10 のコミットから）
+
+`video/live2d_frames.py` は 2026-12-10 から v2 に合わせてある。v1 を置いたままの環境で pull すると、エラーは出ずに、ずんだもんが画面の右下にはみ出して耳しか映らない（切り抜く位置が v2 の 2 倍のキャンバスに合わせてあるため）。
+pull したら、動画やサムネイルを作る前に差し替える。v2 の zip は git に入っていないので、公式ショップの購入履歴から取り直すか、手元のほかの PC の `assets/live2d/` から持ってくる。
+
+```sh
+cd assets/live2d
+mv zundamon zundamon_v1            # 戻せるように残す（git 管理外）
+unzip -q 'ずんだもん(坂本アヒル式) Live2Dモデルv2.zip'
+mv 'ずんだもん(坂本アヒル式) v2/zundamon_ahirushiki' zundamon
+rmdir 'ずんだもん(坂本アヒル式) v2'
+ls -d zundamon/zundamon.4096       # v2 ならある（v1 は zundamon.2048）
+```
+
+確かめるときは、`EPISODE=ep09 python3 video/render.py --still 20` で `episodes/ep09/out/video/still_020.png` を見て、ずんだもんが右の列に頭から胸まで収まっていればよい（合成済みの回ならどれでもよい）。
+`.venv-live2d` は作り直さなくてよい（live2d-py 1.0.0 のままで動く）。違いの詳細は `episodes/ep11/notes.md` の「ずんだもんの Live2D を v2 にした」。
+
 `render.py` はシステムの Python のまま動き、`.venv-live2d` で `video/live2d_frames.py` を子プロセスとして立ち上げて、1 コマずつ絵を受け取ります。
 GPU（OpenGL）で描くので、デスクトップのセッションの中で動かしてください（見えないウィンドウを作ります）。
 live2d-py は Live2D Cubism SDK を使います。個人の制作では出版許諾契約は要りません（[SDK のライセンス](https://www.live2d.com/sdk/license/)）。
