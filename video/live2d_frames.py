@@ -30,7 +30,8 @@ CHARS = {
               "cx": 557, "top": 540, "bottom": 1352, "size": (440, 470), "flip": True},  # 髪の幅 約 735px が列に収まる。
     # めたんの絵は体ごと画面の左を向いているので、左右を反転して右（ずんだもんの側）を向かせる
     "zundamon": {"model": "assets/live2d/zundamon/zundamon.model3.json",
-                 "cx": 540, "top": 500, "bottom": 1312, "size": (440, 470)},  # めたんと同じ倍率。耳が立っても切れない
+                 "cx": 1080, "top": 1000, "bottom": 2624, "size": (440, 470)},  # めたんと同じ倍率。耳が立っても切れない
+    # v2（2026-12-09 配布）でキャンバスが 1082x1594 → 2164x3188 px になったので、v1 の値（540・500・1312）を 2 倍にした
     # つむぎは字幕の右（ずんだもんの隣）に、頭から胸までを出す。2 人と同じく髪は切らず、体だけ画面の下で切れる。
     # 幅は枠（210px）より広く取って、ポニーテールまで入れる（ずんだもんの列には、ずんだもんの髪がかからない分だけはみ出す）。
     # 規約で加工できないので、左右は反転しない
@@ -147,7 +148,9 @@ def main():
         GL.glBindTexture(GL.GL_TEXTURE_2D, stex)
         GL.glTexImage2D(GL.GL_TEXTURE_2D, 0, GL.GL_RGBA8, ow, oh, 0, GL.GL_RGBA, GL.GL_UNSIGNED_BYTE, None)
         GL.glFramebufferTexture2D(GL.GL_FRAMEBUFFER, GL.GL_COLOR_ATTACHMENT0, GL.GL_TEXTURE_2D, stex, 0)
-        motions = {os.path.basename(mm["File"]).split(".")[0]: i for i, mm in enumerate(m.GetMotions()[""])}
+        # モーションは、グループ "" にまとめたモデルと、1 つずつ別のグループにしたモデル（ずんだもん v2）がある
+        motions = {os.path.basename(mm["File"]).split(".")[0]: (g, i)
+                   for g, group in m.GetMotions().items() for i, mm in enumerate(group)}
         reset_ids = sorted(motion_params(os.path.join(ROOT, c["model"])) & set(m.GetParamIds()))
         defaults = {i: m.GetParamDefaultById(i) for i in reset_ids}
         exps, _ = model_vocab(s)
@@ -177,7 +180,7 @@ def main():
                                     m.StopAllMotions()
                                     m.ResetAllParameters()
                                     m.SaveParameters()
-                                m.StartMotion("", c["motions"][name], 3)
+                                m.StartMotion(*c["motions"][name], 3)
                                 c["reset"] = b   # 行が終わったら止める
             # このモデルのモーションはループするうえ、止めても最後の値が残る。
             # 行が終わったら止めて、RESET コマかけて初期値に寄せ、最後に保存されている値ごと初期値にする

@@ -240,6 +240,8 @@ EPISODE=ep01 python3 video/render.py   # 前の回を作り直す
 ```sh
 # 公式ショップで 0 円で買った zip と、つむぎの zip（Booth）を assets/live2d/ に置いて展開する
 # （中のフォルダ名を metan/ と zundamon/ と tsumugi/ にする。zip のファイル名は cp932 なので unzip -O cp932）
+# ずんだもんは v2（2026-12-09 配布、zip は「〜Live2Dモデルv2.zip」）を使う。v2 の zip はそのまま unzip でよく、
+# 中の「ずんだもん(坂本アヒル式) v2/zundamon_ahirushiki/」を zundamon/ にする。v1 とはキャンバスの大きさが違い、そのままでは切り抜く位置が合わない
 #   assets/live2d/metan/shikoku_metan.model3.json
 #   assets/live2d/zundamon/zundamon.model3.json
 #   assets/live2d/tsumugi/kasukabe_tsumugi.model3.json
