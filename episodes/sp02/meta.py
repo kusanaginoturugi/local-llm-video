@@ -15,6 +15,13 @@ THUMBNAIL = {
     "pill": ("Colab L4", "256K読破"),
     "metan": "met_s214",
     "zundamon": "zunmon_3022",
+    # 押しの強い型（2026-12-11 に全回をこの型へ入れ替えた。上は前の型で作るときに使う）
+    "style": "bold",
+    "live2d": True,
+    "topic": "13.5万トークン丸ごと",
+    "hook": ("ミオと", "サシ飲み"),
+    "accent": (200, 60, 0),
+    "hero": ("metan", "exp_laugh2"),
 }
 
 

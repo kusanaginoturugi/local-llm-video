@@ -16,6 +16,13 @@ THUMBNAIL = {
     "pill": ("返事まで", "0.2秒"),
     "metan": "met_s214",
     "zundamon": "zunmon_3022",
+    # 押しの強い型（2026-12-11 に全回をこの型へ入れ替えた。上は前の型で作るときに使う）
+    "style": "bold",
+    "live2d": True,
+    "topic": "ずんだもんと声で会話",
+    "hook": ("返事まで", "0.2秒!"),
+    "accent": (40, 120, 20),
+    "hero": ("zundamon", "exp_surprise2"),
 }
 
 

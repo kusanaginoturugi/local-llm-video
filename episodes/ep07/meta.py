@@ -17,6 +17,13 @@ THUMBNAIL = {
     "pill": ("続きを読みたい度", "全部4"),
     "metan": "met_s214",
     "zundamon": "zunmon_3022",
+    # 押しの強い型（2026-12-11 に全回をこの型へ入れ替えた。上は前の型で作るときに使う）
+    "style": "bold",
+    "live2d": True,
+    "topic": "AIが人間を演じる読者会",
+    "hook": ("架空の", "読者会!?"),
+    "accent": (200, 60, 0),
+    "hero": ("metan", "exp_shy2"),
 }
 
 

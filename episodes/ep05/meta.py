@@ -15,6 +15,13 @@ THUMBNAIL = {
     "pill": ("GPUで", "1冊1分"),
     "metan": "met_s222",
     "zundamon": "zunmon_3019",
+    # 押しの強い型（2026-12-11 に全回をこの型へ入れ替えた。上は前の型で作るときに使う）
+    "style": "bold",
+    "live2d": True,
+    "topic": "スキャン本を検索できるPDFに",
+    "hook": ("GPUで", "1冊1分"),
+    "accent": (230, 30, 60),
+    "hero": ("zundamon", "exp_smile"),
 }
 
 

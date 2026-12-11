@@ -12,6 +12,13 @@ THUMBNAIL = {
     "pill": ("12GB GPU", "3.5秒"),
     "metan": "met_s214",
     "zundamon": "zunmon_3022",
+    # 押しの強い型（2026-12-11 に全回をこの型へ入れ替えた。上は前の型で作るときに使う）
+    "style": "bold",
+    "live2d": True,
+    "topic": "Kandinsky ImageSRで超解像",
+    "hook": ("GGUFなのに", "動かない!?"),
+    "accent": (230, 30, 60),
+    "hero": ("zundamon", "exp_angry3"),
 }
 
 

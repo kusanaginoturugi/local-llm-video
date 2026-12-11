@@ -17,6 +17,13 @@ THUMBNAIL = {
     "pill": ("VRAM", "12GB"),           # 下の黒い札（小さい言葉、黄色で大きく見せる言葉）
     "metan": "met_s214",                # 左下に置くめたんの SD 絵
     "zundamon": "zunmon_3022",          # 右下に置くずんだもんの SD 絵
+    # 押しの強い型（2026-12-11 に全回をこの型へ入れ替えた。上は前の型で作るときに使う）
+    "style": "bold",
+    "live2d": True,
+    "topic": "自分のPCにAIサーバー",
+    "hook": ("家のPCで", "AIが動く!"),
+    "accent": (230, 30, 60),
+    "hero": ("metan", "exp_laugh"),
 }
 
 

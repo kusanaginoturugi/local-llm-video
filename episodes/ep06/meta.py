@@ -18,6 +18,13 @@ THUMBNAIL = {
     "pill": ("1画面", "1.5秒"),
     "metan": "met_s222",
     "zundamon": "zunmon_3022",
+    # 押しの強い型（2026-12-11 に全回をこの型へ入れ替えた。上は前の型で作るときに使う）
+    "style": "bold",
+    "live2d": True,
+    "topic": "Kindleの洋書を手元のLLMで",
+    "hook": ("1画面", "1.5秒"),
+    "accent": (0, 110, 200),
+    "hero": ("metan", "exp_wink"),
 }
 
 

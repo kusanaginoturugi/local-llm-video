@@ -11,6 +11,13 @@ THUMBNAIL = {
     "pill": ("明治の", "速記から"),
     "metan": "met_s214",
     "zundamon": "zunmon_3022",
+    # 押しの強い型（2026-12-11 に全回をこの型へ入れ替えた。上は前の型で作るときに使う）
+    "style": "bold",
+    "live2d": True,
+    "topic": "めたんとずんだもんの落語",
+    "hook": ("明治の", "二人癖"),
+    "accent": (150, 40, 20),
+    "hero": ("zundamon", "exp_laugh"),
 }
 
 

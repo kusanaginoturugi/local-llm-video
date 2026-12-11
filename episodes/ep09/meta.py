@@ -13,6 +13,13 @@ THUMBNAIL = {
     "metan": "exp_wink",
     "zundamon": "exp_surprise2",
     "tsumugi": "pose_peacesign",
+    # 押しの強い型（2026-12-11 に全回をこの型へ入れ替えた。上は前の型で作るときに使う）
+    "style": "bold",
+    "topic": "自炊本をePub 3に",
+    "hook": ("5モデル", "徹底比較"),
+    "accent": (230, 30, 60),
+    "hero": ("tsumugi", "pose_peacesign"),
+    "hero_shift": (100, 40),
 }
 
 

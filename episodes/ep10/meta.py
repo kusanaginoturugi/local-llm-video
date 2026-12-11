@@ -13,6 +13,12 @@ THUMBNAIL = {
     "metan": "exp_shy2",
     "zundamon": "exp_laugh2",
     "tsumugi": "pose_pointing",
+    # 押しの強い型（2026-12-11 に全回をこの型へ入れ替えた。上は前の型で作るときに使う）
+    "style": "bold",
+    "topic": "3Dプリンタでキャップ修理",
+    "hook": ("LLMは", "10点中4点"),
+    "accent": (230, 30, 60),
+    "hero": ("metan", "exp_sad4"),
 }
 
 

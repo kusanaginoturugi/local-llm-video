@@ -46,7 +46,7 @@ Live2D のキャラ（四国めたん・ずんだもん・春日部つむぎ）�
   - `build_script.py` → `script.tsv`（no / speaker / text）
   - `build_direction.py` → `direction.tsv`（演出・`yomi`・`sound`）と `screens.tsv`（章・画面）。これがある回は TSV を直接直さず、こちらを直して作り直す
   - `slides.py`（`SLIDES`、補足の `NOTES`）/ `meta.py`（概要欄の `description()` とサムネイルの `THUMBNAIL`）
-    サムネイルは `"style": "bold"`（第11弾から）。一覧の大きさ（320x180）で読めない小さい文字は入れない。主役（`"hero"`）の表情は `make_thumbnail.py --hero metan:exp_angry3 --out 〜` で見比べられる
+    サムネイルは `"style": "bold"`（第11弾から。2026-12-11 に第1〜10弾・外伝・番外編もこの型に作り直して、Studio で差し替えた）。一覧の大きさ（320x180）で読めない小さい文字は入れない。主役（`"hero"`）の表情は `make_thumbnail.py --hero metan:exp_angry3 --out 〜` で見比べられる
   - `dict.tsv`（その回の読み）/ `subtitles_en.tsv`（英訳。手で直した訳はここに残る）/ `glossary_en.tsv`（その回の英訳の用語）
   - `notes.md`（経緯と「## 読みの確認」）/ `demo/`（撮影・検証の素材）/ `out/`（生成物。git 管理外）
 - `voice/` — `synth.py`（合成 → `out/voice/`）、`check.py`（読みのカナ・文字起こしとの比較）、`dict_common.tsv`（シリーズ共通の読み）

@@ -15,6 +15,13 @@ THUMBNAIL = {
     "pill": ("全部", "ローカル"),
     "metan": "met_s214",
     "zundamon": "zunmon_3019",
+    # 押しの強い型（2026-12-11 に全回をこの型へ入れ替えた。上は前の型で作るときに使う）
+    "style": "bold",
+    "live2d": True,
+    "topic": "音声入力を全部ローカルで",
+    "hook": ("しゃべるだけで", "文章に!"),
+    "accent": (230, 30, 60),
+    "hero": ("zundamon", "exp_laugh2"),
 }
 
 
