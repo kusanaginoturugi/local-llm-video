@@ -82,4 +82,10 @@
   - 記事: https://claude.ai/artifact/DMwSXUqiPkvLArfe32sdyu
   - 字幕を手元の Hy-MT3-7B で訳し、Gemini 4 Hydrogen に怪しい行を挙げさせる形にした経緯と数字は `video/translate_bench/notes.md`
 
+- 第12弾：音声認識ガチバトル・地獄耳はどいつだ（`episodes/ep12/`）
+  - 動画: https://youtu.be/654IK6xQf8M
+  - 結果のまとめ（ステージごとの表・グラフ・6 台のキャラ設定）: https://claude.ai/artifact/HeJFuBDZBiqTWn6JpYjUs2
+  - 音声認識 6 台の計測とラリーの組み立ては `voice/asr_bench/notes.md`・`voice/asr_bench/rally.md`。6 台の声は Irodori-TTS v5 Small で作った
+  - サムネイルは YouTube の A/B テストで 3 枚（めたん・つむぎ・前の型）を比べている
+
 第1〜3弾の制作には Claude Code、画面の撮影には Claude in Chrome を使用しました。第4弾の台本・記事・検証・動画の組み立てには Codex GPT-6-Sol、第5・6弾には Claude Code（Claude Opus 5.5）、第8弾の環境構築・Web デモ・台本・演出・動画の組み立てには Gemini（Antigravity）を使用しました。
