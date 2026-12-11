@@ -20,9 +20,9 @@ THUMBNAIL = {
     "metan": "exp_laugh",
     "zundamon": "exp_surprise2",
     "tsumugi": "exp_laugh3",
-    # YouTube Studio の「テストと比較」用の別案（第11弾と同じく主役を替える）
+    # YouTube Studio の「テストと比較」用の別案。1 枚目めたん（この型）、2 枚目つむぎ（この型）、
+    # 3 枚目は前の型（上の color〜tsumugi）：make_thumbnail.py --style plain --out episodes/ep12/out/video/thumbnail_zundamon.png（制作者、2026-12-11）
     "variants": {
-        "zundamon": {"hero": ("zundamon", "exp_surprise2")},
         "tsumugi": {"hero": ("tsumugi", "exp_surprise2"), "hero_shift": (100, 40)},
     },
 }
