@@ -62,8 +62,7 @@ def description(chapters):
         "第9弾：自炊本を ePub 3 に ＆ 目視レビュー 5 モデル徹底比較 https://youtu.be/LbviBbvNAhw",
         "番外編：めたんとずんだもんの落語『二人癖』 https://youtu.be/UoK0OB19OG0",
         "第10弾：物干し台のキャップを 3D プリンタで作り直す https://youtu.be/uqMQFZlZnRQ",
-        # 第11弾は公開したら URL を入れる（URL がないと video/publish_check.py が止める）
-        "第11弾：英語字幕を手元の LLM で作る",
+        "第11弾：英語字幕を手元の LLM で作る https://youtu.be/t_MmfEy2Jlk",
         "",
         "■ 出場したモデル（音声認識）",
         "Haas-ja-v1.0（Third Intelligence、Apache-2.0）",

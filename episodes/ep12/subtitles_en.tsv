@@ -1,0 +1,154 @@
+no	speaker	ja	en
+1	めたん	『ローカル LLM で遊ぼう』第12弾。始めるよ。	Episode 12 of "Let's Play with Local LLMs". Let's get started.
+2	ずんだもん	前回は、ボクの英語の声が、知らない人だったのだ。	Last time, my English voice belonged to someone I didn't know.
+3	めたん	今回は、わたくしたちの声そのものが主役。これまでの動画のセリフを、全部、音声認識に聞かせたの。	This time, our voices themselves are the main focus. I fed all the lines from previous videos into speech recognition.
+4	つむぎ	全部？	All of it?
+5	めたん	第1弾から第11弾、外伝と番外編まで。1,541 行、2 時間 12 分。	From Episode 1 to Episode 11, including the spin-offs and special episodes. 1,541 lines, 2 hours and 12 minutes.
+6	めたん	実はこのシリーズ、合成した声を音声認識に書き取らせて、台本と比べてるの。読み間違いを探すためにね。	Actually, in this series, we have the synthesized voices transcribed using speech recognition and then compare them with the script. That's to spot mishearings.
+7	ずんだもん	ボクたちの声、ずっと聞かれてたのだ。	Our voices had been being listened to all along.
+8	めたん	その聞き役を、6 つのモデルで競わせる。題して、音声認識ガチバトル。地獄耳はどいつだ！	We'll have six models compete in that listening role. Title: Speech Recognition Showdown. Which one has Devil's Ears!
+9	つむぎ	で、勝ち負けはどうやって決めんの？	So, how do you decide who wins and who loses?
+10	めたん	ラリーにしたの。決まった順にステージを走って、タイムの合計がいちばん短い車が優勝。	I made it a rally. Cars race through the stages in the predetermined order, and the car with the shortest total time wins.
+11	ずんだもん	車なのだ？	So it's a car?
+12	めたん	モデルが車。書き取りの間違いが多いほど、タイムが延びる。ふつうのステージは 5 分が基準で、字幕の間違いが 1 ポイント増えると、だいたい 3 秒遅れる。	The model is a car. The more transcription errors there are, the longer the time becomes. For regular stages, 5 minutes is the standard; for every 1-point increase in subtitle errors, the car gets roughly 3 seconds slower.
+13	めたん	それと、短いスーパースペシャルステージ。速さと、メモリの軽さを競う。こっちは基準が 30 秒。	Also, there's the short Super Special Stage. It's a competition of speed and low memory usage. The benchmark here is 30 seconds.
+14	つむぎ	短いってことは、なんかあるんでしょ。	If it's short, there's gotta be something going on, right?
+15	めたん	あるわよ。ふつうのステージで差がつかなくても、スペシャルでひっくり返る。それがラリーの見どころなの。	Of course there is. Even if the gap doesn't materialize in a regular stage, it can be turned around in a special stage. That's what makes rally racing so exciting.
+16	めたん	それじゃ、エントリーを紹介するわ。モデルごとに書き取りの癖があって、それでキャラを付けたの。	Alright then, I'll go over the entries. Each model has its own quirks in transcription, and that's what gave them their personalities.
+17	めたん	ゼッケン 1、Haas。制作者の音声入力で、毎日働いてるホーム。知らない言葉を、ご近所さんの名前にする癖がある。	Car number 1, Haas. A home that works every day via the creator's voice input. It has a habit of turning unfamiliar words into the names of neighbors.
+18	めたん	ずんだもんの「のだ、なのだ？」は、「野田、なのだ」。	Zundamon's "noda, nanoda?" is "Noda, nanoda."
+19	ずんだもん	野田さんって、だれなのだ！	Who is Mr. Noda!?
+20	Haas	わしの庭みたいなもんだよ。毎日この人たちの声を聞いてるからねえ。	It's like my own garden, you know. After all, I listen to these people's voices every day.
+21	めたん	ゼッケン 2、Kanaria。0.26B のいちばん小さいモデルで、GPU なしで動く。数字を全部、漢数字で書くの。	Car number 2, Kanaria. It's the smallest model at 0.26B, and it runs without a GPU. It writes every number in kanji numerals.
+22	めたん	第7弾の「4、4、4、4、4」は、「四十四万四千四百四十」。	In Episode 7, "4, 4, 4, 4, 4" became "four hundred forty-four thousand four hundred forty."
+23	ずんだもん	足し算しちゃったのだ。	It went and added them up!
+24	Kanaria	車重二百九十メガ。電気代もかからないのよ。あ、GPU？ 要りません。	Vehicle weight is two hundred and ninety mega. It doesn't even cost anything for electricity. Oh, a GPU? I don't need one.
+25	めたん	ゼッケン 3、Cohere の Transcribe 2.0 Nano。12 月 7 日に出たばかりの新顔。句読点をいちばんきっちり打つ優等生。でも、外すときは堂々と外す。	Car number 3: Cohere's Transcribe 2.0 Nano. A newcomer that just came out on December 7th. The straight-A student who places punctuation most precisely. But when it misses, it misses boldly.
+26	めたん	「汚名返上なのだ！」は、「おめえ返上なのだ」。	"Clearing my name, noda!" became "clearing yer name, noda."
+27	つむぎ	ケンカ売ってんじゃん。	You're picking a fight, aren't you?
+28	Nano	デビュー四日目っす！ でもポテンシャルはトップクラスだと思ってます、アグリー？	It's my fourth day since debut! But I think my potential is top-tier, Agree?
+29	めたん	ゼッケン 4、Whisper large-v3。前チャンピオンで、第2弾の音声入力もこの人。ファイルがいちばん重くて、句読点をほとんど打たない。ときどき詩人になるの。	Car number 4, Whisper large-v3. The former champion, and this person also handled the voice input for Episode 2. Their file is the heaviest, and they hardly use punctuation. They occasionally become a poet.
+30	めたん	第1弾の「大規模言語モデル」は、「大規模ゲームモデル」。	The "large language model" from Episode 1 is the "large game model."
+31	ずんだもん	遊んでるのだ。	It's just playing around!
+32	Whisper	チャンピオンは、追われる側さ。今日も、ささやくように勝たせてもらう。	The champion is the one being chased. Today too, I'll let myself win in a whisper.
+33	めたん	ゼッケン 5、NVIDIA の Parakeet。とにかく速い。そして、漢字をあんまり使わない。	Car number 5, NVIDIA's Parakeet. It's just incredibly fast. And it doesn't use kanji very often.
+34	めたん	「llama-server に突っ込む前に、中身を確認するのだ」は、「だまサーバーにつっこむまえになかみをかくにんするのだ」。	"Check the contents before throwing it into llama-server, noda" became "check the contents before throwing it into dama server noda," all in plain hiragana.
+35	つむぎ	ひらがなばっか。	All hiragana.
+36	Parakeet	ボクはやいよ！ はやいよ！ もう走っていい？	I'm fast! Fast! Can I run now?
+37	めたん	ゼッケン 6、Qwen3-ASR。1.7B で、パラメータはいちばん多い。物騒な言葉を、お寺の言葉にするの。	Car number 6, Qwen3-ASR. It's 1.7B, and it has the most parameters. Turning ominous words into temple-related phrases.
+38	めたん	つむぎさんの「屠るって字じゃん。屋台、物騒すぎ」が、「おふるって地蔵、屋台、仏像過ぎ」。	Tsumugi's "That's the kanji for slaughter. That food stall is way too violent" became "Ofuru Jizo, food stall, way too much like a Buddha statue."
+39	つむぎ	あーし、そんな信心深くないんだけど。	I'm not that pious, though.
+40	Qwen	勝ち負けは煩悩ですな。まあ、勝ちますが。	Winning and losing are indeed afflictions, aren't they? Well, I'll win, though.
+41	めたん	本番の前に、シェイクダウン。GPU なしの、CPU だけの試走よ。タイムは総合に入らない。	Before the real thing, a shakedown. A trial run using only the CPU, no GPU. The time won't count toward the overall score.
+42	めたん	最速は Kanaria。2 時間 12 分の声を、3 分ちょっとで書き取った。	Kanaria is the fastest. She transcribed a 2-hour-12-minute audio recording in just over three minutes.
+43	つむぎ	いちばん小さい子が、いちばん速いじゃん。	The smallest kid is the fastest, right?
+44	めたん	シェイクダウン最速です！ 3 分ちょっと。	Fastest in the Shakedown! Just over 3 minutes.
+45	Kanaria	そろばんに電気は要らないのよ。	Abacuses don't need electricity.
+46	つむぎ	てか先輩、なんで敬語なの。	Hey, Senpai, why are you using polite language?
+47	めたん	インタビューだから。	Because it's an interview.
+48	めたん	Whisper さんは 3 時間半で、時間切れでした。	Whisper ran out of time after three and a half hours.
+49	Kanaria	あら。残業代、ちゃんとつけておいてあげてね。	Oh. Make sure to properly add the overtime pay for them, okay?
+50	Whisper	GPU のない夜は、長すぎる。本番で会おう。	Nights without a GPU are far too long. See you in the real race.
+51	ずんだもん	声の長さより、書き取りのほうが長いのだ。	The transcription is longer than the duration of the voice.
+52	めたん	声より遅い車は、リタイア扱い。ただ、本番は GPU だから、出走はできるの。	Cars slower than the voice are treated as retired. However, since the real thing uses a GPU, they can still take part.
+53	めたん	Day 1。最初はスーパースペシャル、GPU での速さ。	Day 1. First up is the Super Special Stage—the speed with a GPU.
+54	めたん	GPU だと、どの車も 2 時間の声を 12 分半以内で書き取る。いちばん速い Parakeet と Haas は、44 秒と 45 秒。	With a GPU, every car transcribes two hours of audio within 12 and a half minutes. The fastest, Parakeet and Haas, take 44 seconds and 45 seconds.
+55	ずんだもん	一瞬なのだ！	It's just a moment!
+56	めたん	でも、30 秒のステージに直すと、差は最大で 2.67 秒。まだほとんど差はつかないの。	But when converted to a 30-second stage, the difference is a maximum of 2.67 seconds. There's still hardly any difference at all.
+57	めたん	ここから、わたくしたちのステージ。SS1 は、わたくしのセリフ 749 行。優勝は Nano。上位 3 台は、0.8 秒の中よ。	From here, our stage. SS1 has 749 lines of my dialogue. Nano wins. The top three models are within 0.8 seconds.
+58	めたん	SS2 は、ずんだもんの 507 行。優勝は Haas。	SS2 has 507 lines from Zundamon. The winner is Haas.
+59	ずんだもん	野田さんの人なのだ。	That's the Mr. Noda guy!
+60	めたん	Parakeet は、ここで 18 秒以上失って最下位。	Parakeet lost 18 seconds or more here and finished last.
+61	めたん	SS3 は、つむぎさんの 244 行。また Haas。	SS3 is Tsumugi's 244 lines. Haas again.
+62	つむぎ	あーしの声、そんなに難しい？	Is my voice that hard to understand?
+63	めたん	全車が外した行が、ひとつあるの。番外編の「あーしは？」。	There's one line that all the cars missed: the special episode, "What about me?"
+64	めたん	Haas は「足は」、Whisper は「おしまい」、Qwen は「私は」。	Haas heard "ashi wa" (my legs?), Whisper heard "oshimai" (the end), and Qwen heard "watashi wa" (as for me).
+65	つむぎ	おしまいって何。あーし、終わったの？	What does "end" mean? Am I done?
+66	めたん	Day 1 首位です！ ずんだもんとつむぎさんのステージで連勝でした。	Day 1: First place! I got consecutive wins in Zundamon and Tsumugi's stages.
+67	Haas	そりゃあ、毎日聞いてるからねえ。野田さんの声は。	Well, I listen to Mr. Noda's voice every day, after all.
+68	めたん	……ずんだもんの「のだ」ですよね？ それに、つむぎさんの「あーしは？」が「足は?」でしたけど。	...it's Zundamon's "noda," right? Also, Tsumugi-san's "aa-shi wa?" was "ashi wa?", though.
+69	Haas	いやあ、野田さんちの子かと思ってねえ。足の具合まで聞いてくれて、ありがたい子たちだよ。	Wow, I thought they were from Mr. Noda's place. They even asked about my feet—what lovely kids they are.
+70	つむぎ	足の具合は、聞いてないから。	I didn't ask about your feet.
+71	めたん	Day 2。SS4 は、ひとことステージ。5 字以下の短い行が 58 本。前後の話がないから、いちばん聞き取りにくいの。	Day 2. SS4 is the One-Word Stage. There are 58 short lines of five characters or fewer. Since there's no preceding or following context, it's the most difficult to transcribe.
+72	めたん	優勝は、いちばん小さい Kanaria。1 字差で。	The winner is the smallest Kanaria. By just one character.
+73	ずんだもん	小さいのに、やるのだ。	Despite being small, they do it.
+74	めたん	逆に Haas は、ここで 14 秒以上失って 3 位に落ちた。首位は Nano。	Conversely, Haas lost more than 14 seconds here and dropped to third place. Nano is in first place.
+75	めたん	SS5 は英字ステージ。LLM、GPU、モデルの名前。英字を含む 481 行。	SS5 is an English-stage section. LLM, GPU, and model names. 481 lines containing English characters.
+76	めたん	Nano と Whisper が、1 万 9 千字のうち 3,755 字のずれで、ぴったり同タイム。	Nano and Whisper have an exact tie with a discrepancy of 3,755 characters out of 19,000.
+77	つむぎ	仲良しじゃん。	They're good friends, right?
+78	めたん	ところが、書き取りの中身は全然違うの。1,541 行のうち、同じだったのは 138 行だけ。	However, the content of the transcription is completely different. Out of 1,541 lines, only 138 were identical.
+79	めたん	SS6 は用語ステージ。このシリーズの読みの辞書に載ってる言葉が、885 か所。辞書なしで、いくつ正しく書けるか。	SS6 is the terminology stage. There are 885 words listed in the reading dictionary for this series. How many can you write correctly without the dictionary?
+80	めたん	優勝は Whisper、342 か所。これで、ついに首位。Nano とは 0.37 秒差。	Whisper wins, with 342 correct entries. With this, it's finally in first place. It's 0.37 seconds ahead of Nano.
+81	ずんだもん	でも、半分も書けてないのだ。	But it didn't even get half of them right!
+82	めたん	いちばんよくてもね。出たばかりのモデルの名前ばっかりだから。	Even at best, though. It's all just names of models that have just been released.
+83	めたん	用語ステージを取って、ついに首位です！ Nano とは 0.37 秒差。	Having taken the Terminology Stage, I'm finally in first place! A 0.37-second gap from Nano.
+84	Whisper	言葉はね、知っている者にしか聞こえないのさ。	Words, you see, can only be heard by those who know them.
+85	めたん	第1弾の「大規模言語モデル」は「大規模ゲームモデル」でしたが。	The "large language model" in Episode 1 was a "large game model," though.
+86	Whisper	……あの頃は、遊びたい盛りだった。	...Back then, I was in the prime of my desire to play.
+87	めたん	シェイクダウンではリタイアでしたが。	You retired in the Shakedown, though.
+88	Whisper	あれは試走さ。本番の私は、GPU の上でしか歌わない。	That was a test run. In the real thing, I only sing on the GPU.
+89	めたん	Day 3。最初は 2 つ目のスーパースペシャル、VRAM。書き取りのあいだに、GPU のメモリをどれだけ使ったか。	Day 3. First, the second Super Special: VRAM. During the transcription, how much GPU memory was used?
+90	めたん	この PC の GPU は 12GB。使った割合だけ、タイムが延びる。Kanaria は CPU で走るから、0 でステージ優勝。	This PC's GPU has 12GB. Time increases only by the percentage used. Since Kanaria runs on the CPU, it wins the stage with a score of 0.
+91	めたん	Nano は 1.5GB。Whisper は 4GB で、10 秒以上かかった。	Nano is 1.5GB. Whisper is 4GB, and it took more than 10 seconds.
+92	つむぎ	あ、逆転。	Ah, a comeback.
+93	めたん	そう。0.37 秒リードしてた Whisper が、6 秒差の 2 位に落ちたの。	Right. Whisper, which was leading by 0.37 seconds, dropped to second place, six seconds behind.
+94	めたん	首位から落ちました。VRAM 4GB でした。	It dropped from first place. It had 4GB of VRAM.
+95	Whisper	スターには、広い楽屋が要るのさ。12GB のうちの、たった 3 分の 1 だろう？	A star needs a spacious dressing room. That's just one-third of the 12GB, right?
+96	ずんだもん	楽屋代、高すぎなのだ。	The dressing room fee is way too high.
+97	めたん	SS7 は、一字一句ステージ。台本と、句読点まで一字一句同じに書けた行の数。	SS7 is a word-for-word stage. The number of lines where the script, down to the punctuation marks, was written identically, word for word.
+98	めたん	また Nano と Whisper が、624 行で同タイム。差は縮まらない。	Once again, Nano and Whisper are tied at the same time with 624 lines. The gap isn't narrowing.
+99	つむぎ	てことは、6 割の行は、どっか違うってこと？	So, does that mean 60 percent of the lines are off somewhere?
+100	めたん	句読点ひとつ、数字の書き方ひとつでも、違いは違いだから。	Even a single punctuation mark or a single way of writing a number—because a difference is still a difference.
+101	めたん	そして SS8、タイトルの地獄耳ステージ。	And then SS8, the Devil's Ears stage from the title.
+102	めたん	書き取りを読みのカナに直して、合成した読みと比べるの。字の書き方じゃなく、音を聞けたかどうか。	We convert the transcription into kana readings and compare them with the synthesized readings. It's not about how the characters are written, but whether the models could hear the sounds.
+103	めたん	5 万 4 千字のうち、Nano は 967 字ずれた。Whisper は 969 字。	Out of 54,000 characters, Nano was off by 967 characters. Whisper was off by 969 characters.
+104	ずんだもん	2 字差なのだ！	It's just a two-character difference!
+105	めたん	タイムで 0.01 秒。写真判定で Nano。	0.01 seconds apart. Nano wins by a photo finish.
+106	めたん	0.01 秒差での優勝、地獄耳の称号です！	Winning by a 0.01-second margin—this is the title of Devil's Ears!
+107	Nano	マジっすか！ 二字！ 二字ってどれっすか！	No way! Two characters! Which two characters are they?!
+108	めたん	わかりません。	I don't know.
+109	Nano	ですよね！ アグリーです！	Right! It's Agreeable!
+110	つむぎ	わかんないんだ。	So you don't know either.
+111	めたん	最終ステージは SS9、辞書持ち込み。用語集を持ち込んで走るステージ……だったんだけど。	The final stage is SS9, with a dictionary allowed. It was supposed to be a stage where you run with a glossary... but.
+112	めたん	用語集を書き取りの前に渡せるのは、Whisper と Qwen だけだった。ほかの 4 台は、書き取ったあとで置き換えるしかない。	Only Whisper and Qwen could be given the glossary before transcription. For the other four, the terms can only be replaced after transcription.
+113	めたん	公平に比べられないから、走ったあとでキャンセルにしたの。	Since they can't be compared fairly, I canceled the stage after the run.
+114	めたん	SS9 はキャンセルです。総合は SS8 までで確定します。	SS9 is canceled. The overall ranking will be finalized up to SS8.
+115	Whisper	……私のいちばんの舞台が、まぼろしか。	...is my greatest stage just an illusion?
+116	めたん	でも、入っていても 1.24 秒届いていませんでした。	But even with it included, you would still have fallen short by 1.24 seconds.
+117	Whisper	それは、言わなくていい。	There's no need to say that.
+118	Qwen	拙僧は用語集をまるごと唱えましたが。有り難いお経でしたな。	This humble monk recited the entire glossary, mind you. A most blessed sutra it was.
+119	ずんだもん	お経なのだ？	So it's a sutra?
+120	めたん	第4弾のある行で、書き取りの代わりに、渡した用語集をまるごと読み上げたの。台本の何倍もの長さで。	In one line of Episode 4, instead of transcribing, Qwen read out the entire glossary we'd handed it. Many times longer than the script.
+121	めたん	最終順位。優勝は、Cohere の Transcribe 2.0 Nano。デビュー 4 日目。	Final ranking. The winner is Cohere's Transcribe 2.0 Nano. Fourth day since debut.
+122	めたん	2 位は Whisper、6.02 秒差。3 位は Haas、25.06 秒差。	Second place goes to Whisper, with a 6.02-second gap. Third place goes to Haas, with a 25.06-second gap.
+123	めたん	4 位 Qwen、5 位 Parakeet、6 位 Kanaria。上位 3 台と下位 3 台は、80 秒以上離れたわ。	4th place: Qwen, 5th place: Parakeet, 6th place: Kanaria. The top three models and the bottom three models were separated by more than 80 seconds.
+124	めたん	総合優勝、おめでとうございます！	Congratulations on winning the overall championship!
+125	Nano	入社四日目で優勝っす！	I won on my fourth day at the company!
+126	めたん	シェイクダウンでは 1 時間 19 分かかっていましたが。	In the Shakedown, it took 1 hour and 19 minutes, though.
+127	Nano	CPU は正直キツいっす。でも本番は GPU なんで！ VRAM も 1.5GB で、エコっす！	The CPU is honestly tough. But for the actual run, it's the GPU! With 1.5GB of VRAM too, it's eco-friendly!
+128	めたん	第6弾では「汚名返上」を「おめえ返上」と書いてましたが。	In Episode 6, you wrote "clearing my name" as "clearing yer name," though.
+129	Nano	あー……それも、ここで汚名返上ってことで！	Ah... so in this case, it's "clearing my name" then!
+130	ずんだもん	それ、ボクのセリフなのだ。	That's my line.
+131	Whisper	王座は、若い者に譲るものさ。……台本と、広い楽屋さえあれば、ね。	The throne is something one passes on to the younger generation... as long as you have a script and a spacious dressing room, of course.
+132	Haas	三位で十分だよ。明日からも、この人の音声入力はわしの仕事だからねえ。	Third place is plenty. Starting tomorrow as well, this person's voice input will be my job, after all.
+133	Qwen	一度も勝たずに四位。中道とは、こういうことですな。	Fourth place without winning a single time. This is what being moderate means, then.
+134	Parakeet	いちばんはやいのに！ 五位！ つぎはもっとはやく走る！	Even though I'm the fastest! Fifth place! Next time, I'll run even faster!
+135	Kanaria	六位。でもシェイクダウンと VRAM は一位よ。帳簿は黒字。	Sixth place. But Shakedown and VRAM are first place. The books show a profit.
+136	めたん	まとめ。上位 3 台は、字幕の間違いがどれも 12% くらいで、ほとんど同じ。	Summary. For the top 3 machines, all of their subtitle errors are around 12%, so they're almost identical.
+137	めたん	実は、字幕のステージだけなら、Whisper が 2.10 秒リード。差がついたのは、GPU の速さと VRAM なの。	Actually, if we're just looking at the subtitle stage, Whisper is ahead by 2.10 seconds. What created the gap was the GPU speed and VRAM.
+138	つむぎ	じゃあ、ルール次第で Whisper が勝ってたってこと？	So, does that mean Whisper would have won depending on the rules?
+139	めたん	そう。スーパースペシャルの基準を 7 秒より短くしてたら、Whisper の優勝。どのルールで走らせるかで、勝ちは入れ替わるの。	Exactly. If the Super Special stage's threshold were set below 7 seconds, Whisper would win. Depending on which rules are used to run the models, the winner can change.
+140	めたん	それと、地獄耳ステージでは、どの車も 98% の音は聞けてた。差がつくのは、聞いたものをどう書くか。	Also, in the Devil's Ears stage, every car heard 98% of the sounds. The difference is in how they write down what they heard.
+141	ずんだもん	用語集を渡したら、Whisper はどうなるのだ？	What will happen to Whisper once the glossary has been handed over?
+142	めたん	キャンセルした SS9 では、字幕の間違いが 12% から 6.4% に、ほぼ半分になった。用語集を渡せるなら、Whisper は今でも強いわ。	In the canceled SS9, subtitle errors dropped from 12% to 6.4%, almost halving. If we could hand out the glossary, Whisper would still be strong.
+143	つむぎ	で、制作者の音声入力は、どうすんの？	So, what about the voice input from the creators?
+144	めたん	Nano に替えようか、考えてるって。	They're thinking about switching to Nano, apparently.
+145	ずんだもん	優勝したからなのだ？	Is it because Nano won?
+146	めたん	キャラの声が、気に入ったから。	Because they liked its character voice.
+147	つむぎ	理由、そこ？	The reason, is it that?
+148	めたん	上位 3 台は、どれも間違いが 12% くらい。どれもすごいんだから、最後は好みで選んでいいのよ。	All three top entries have around a 12% error rate. Since they're all amazing, you can pick the one you like at the end.
+149	ずんだもん	……ゲンさん、「明日からもわしの仕事」って言ってたのだ。	...Old Gen said, "From tomorrow on, it's still my job."
+150	つむぎ	ないがしろ、ゲンさんにうつってんじゃん。	Looks like getting brushed aside rubbed off on Old Gen.
+151	ずんだもん	……てことは、今回のボクは、ないがしろにされなかったのだ！	...which means this time, I wasn't ignored!
+152	つむぎ	野田さんって呼ばれてたけどね。	You were called Mr. Noda, though.
+153	めたん	動画はここまで。それでは、また次回。	That's all for the video. See you next time.
