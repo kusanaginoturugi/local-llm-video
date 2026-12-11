@@ -39,6 +39,12 @@
 - 96 行「楽屋代」→「楽屋台」
 - Nano が「なの」「七」「名の」になる行が多い（74・83・105・144 など）。25・121 行の「2.0 Nano」は「2.07」
 
+Irodori の 28 行は、耳で聞く前の下見として Haas に書き取らせて台本と並べた（2026-12-11）。言葉の抜けや言い換えはなし。制作者が聞くときに気にしてほしい行：
+- 132 行「三位で十分だよ」→「サインで十分だよ」。頭の [laughing] に「三位」が食われているかもしれない
+- 88 行「あれは試走さ」→「思想さ」（同じ音。直前の 87 行で「シェイクダウン」と言っているので通じるはず）
+- 69・84 行の笑い声は `irodori.tsv` のタグ（[laughing]・[smug chuckle]）どおり
+- 合成のとき、llama-server のルーターが gemma-4-E4B（3.8GB、寝かせない設定）を GPU に載せていて、Irodori が CUDA のメモリ不足で落ちた。`curl -X POST 127.0.0.1:8080/models/unload -d '{"model":"gemma-4-E4B-it-qat"}'` で下ろしてから通った
+
 ## meta.py と synth.py（2026-12-11）
 
 - `voice/synth.py`：SPEAKERS に 6 台（Haas・Kanaria・Nano・Whisper・Parakeet・Qwen、slug は asr_〜、中央）を足した。`irodori` のある話者は、
