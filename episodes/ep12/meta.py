@@ -20,6 +20,11 @@ THUMBNAIL = {
     "metan": "exp_laugh",
     "zundamon": "exp_surprise2",
     "tsumugi": "exp_laugh3",
+    # YouTube Studio の「テストと比較」用の別案（第11弾と同じく主役を替える）
+    "variants": {
+        "zundamon": {"hero": ("zundamon", "exp_surprise2")},
+        "tsumugi": {"hero": ("tsumugi", "exp_surprise2"), "hero_shift": (100, 40)},
+    },
 }
 
 
