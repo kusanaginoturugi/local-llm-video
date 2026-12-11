@@ -5,25 +5,27 @@ no	speaker	text
 32	Whisper	チャンピオンは、追われる側さ。[pause]今日も、<whisper>ささやくように</whisper>勝たせてもらう。
 36	Parakeet	<fast>ボクはやいよ！ はやいよ！ もう走っていい？</fast>
 40	Qwen	勝ち負けは煩悩ですな。[pause]まあ、勝ちますが。
-45	Kanaria	[cheerful]そろばんに電気は要らないのよ。
-49	Kanaria	あら。[pause]残業代、ちゃんとつけておいてあげてね。
-50	Whisper	[sigh]GPU のない夜は、長すぎる。[pause]本番で会おう。
-67	Haas	[laughing]そりゃあ、毎日聞いてるからねえ。野田さんの声は。
-69	Haas	いやあ、野田さんちの子かと思ってねえ。足の具合まで聞いてくれて、ありがたい子たちだよ。[laughing]
-84	Whisper	[smug chuckle]言葉はね、知っている者にしか聞こえないのさ。
-86	Whisper	[pause]……あの頃は、遊びたい盛りだった。
-88	Whisper	あれは試走さ。本番の私は、GPU の上でしか歌わない。
-95	Whisper	スターには、広い楽屋が要るのさ。[pause]12GB のうちの、たった 3 分の 1 だろう？
-107	Nano	マジっすか！ 二字！ [laughing]二字ってどれっすか！
-109	Nano	[cheerful]ですよね！ アグリーです！
-115	Whisper	……私のいちばんの舞台が、まぼろしか。
-117	Whisper	[sigh]それは、言わなくていい。
-118	Qwen	拙僧は用語集をまるごと唱えましたが。[pause]有り難いお経でしたな。
-125	Nano	入社四日目で優勝っす！ [laughing]
-127	Nano	[embarrassed]CPU は正直キツいっす。でも本番は GPU なんで！ VRAM も 1.5GB で、エコっす！
-129	Nano	[embarrassed]あー……それも、ここで汚名返上ってことで！
-131	Whisper	王座は、若い者に譲るものさ。[pause]<whisper>……台本と、広い楽屋さえあれば、ね。</whisper>
-132	Haas	[laughing]三位で十分だよ。明日からも、この人の音声入力はわしの仕事だからねえ。
-133	Qwen	一度も勝たずに四位。[pause]中道とは、こういうことですな。
-134	Parakeet	<fast>いちばんはやいのに！ 五位！ つぎはもっとはやく走る！</fast>
-135	Kanaria	六位。でもシェイクダウンと VRAM は一位よ。[pause]帳簿は黒字。
+46	Haas	[laughing]わしは、たった二行で生まれたんだよ。
+53	Kanaria	[cheerful]そろばんに電気は要らないのよ。
+57	Kanaria	あら。[pause]残業代、ちゃんとつけておいてあげてね。
+58	Whisper	[sigh]GPU のない夜は、長すぎる。[pause]本番で会おう。
+75	Haas	[laughing]そりゃあ、毎日聞いてるからねえ。野田さんの声は。
+77	Haas	いやあ、野田さんちの子かと思ってねえ。足の具合まで聞いてくれて、ありがたい子たちだよ。[laughing]
+92	Whisper	[smug chuckle]言葉はね、知っている者にしか聞こえないのさ。
+94	Whisper	[pause]……あの頃は、遊びたい盛りだった。
+96	Whisper	あれは試走さ。本番の私は、GPU の上でしか歌わない。
+103	Whisper	スターには、広い楽屋が要るのさ。[pause]12GB のうちの、たった 3 分の 1 だろう？
+115	Nano	マジっすか！ 二字！ [laughing]二字ってどれっすか！
+117	Nano	[cheerful]ですよね！ アグリーです！
+123	Whisper	……私のいちばんの舞台が、まぼろしか。
+125	Whisper	[sigh]それは、言わなくていい。
+126	Qwen	拙僧は用語集をまるごと唱えましたが。[pause]有り難いお経でしたな。
+133	Nano	入社四日目で優勝っす！ [laughing]
+135	Nano	[embarrassed]CPU は正直キツいっす。でも本番は GPU なんで！ VRAM も 1.5GB で、エコっす！
+137	Nano	[embarrassed]あー……それも、ここで汚名返上ってことで！
+139	Whisper	王座は、若い者に譲るものさ。[pause]<whisper>……台本と、広い楽屋さえあれば、ね。</whisper>
+140	Haas	[laughing]三位で十分だよ。明日からも、この人の音声入力はわしの仕事だからねえ。
+141	Qwen	一度も勝たずに四位。[pause]中道とは、こういうことですな。
+142	Parakeet	<fast>いちばんはやいのに！ 五位！ つぎはもっとはやく走る！</fast>
+143	Kanaria	六位。でもシェイクダウンと VRAM は一位よ。[pause]帳簿は黒字。
+155	Nano	[quick gasp]マジっすか！ 声で採用っすか！ 明日から出社します！

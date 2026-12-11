@@ -39,116 +39,125 @@ no	speaker	style	intonation	speed	gap	motion	react	sound	yomi	kana	memo
 38	めたん						exp_laugh				
 39	つむぎ						exp_sad2		信心深く=しんじんぶかく		
 40	Qwen										
-41	めたん						exp_1+mtnBody_point				
-42	めたん						exp_laugh				
-43	つむぎ						exp_surprise				
-44	めたん						pose_microphone				
-45	Kanaria										
-46	つむぎ				0.4		exp_1				
-47	めたん				0.1		exp_wink				
-48	めたん						pose_microphone				
-49	Kanaria										
-50	Whisper										
-51	ずんだもん						exp_surprise				
-52	めたん						exp_1				
-53	めたん						exp_laugh+mtnBody_point				
-54	めたん						exp_1				
-55	ずんだもん						exp_surprise+mtnFace_surprise				
-56	めたん						exp_1				
-57	めたん						exp_laugh2+mtnBody_point				
-58	めたん						exp_1+mtnBody_point				
-59	ずんだもん						exp_sad2				
+41	めたん				0.4		exp_1+mtnBody_point				
+42	つむぎ					jump	exp_surprise				
+43	めたん						exp_1				
+44	めたん						exp_laugh				
+45	ずんだもん						pose_Jaw+mtnBody_think				
+46	Haas										
+47	めたん						exp_1				
+48	つむぎ						exp_laugh3				
+49	めたん						exp_1+mtnBody_point				
+50	めたん						exp_laugh				
+51	つむぎ						exp_surprise				
+52	めたん						pose_microphone				
+53	Kanaria										
+54	つむぎ				0.4		exp_1				
+55	めたん				0.1		exp_wink				
+56	めたん						pose_microphone				
+57	Kanaria										
+58	Whisper										
+59	ずんだもん						exp_surprise				
 60	めたん						exp_1				
-61	めたん						exp_1+mtnBody_point				
-62	つむぎ						exp_1		の声=のこえ		
-63	めたん						exp_1		行が=ぎょうが		
-64	めたん						exp_laugh				
-65	つむぎ				0.2	shake	exp_surprise2				
-66	めたん						pose_microphone				
-67	Haas										
-68	めたん				0.4		pose_microphone				
-69	Haas										
-70	つむぎ				0.3		exp_angry				
-71	めたん						exp_1+mtnBody_point		行が=ぎょうが		
+61	めたん						exp_laugh+mtnBody_point				
+62	めたん						exp_1				
+63	ずんだもん						exp_surprise+mtnFace_surprise				
+64	めたん						exp_1				
+65	めたん						exp_laugh2+mtnBody_point				
+66	めたん						exp_1+mtnBody_point				
+67	ずんだもん						exp_sad2				
+68	めたん						exp_1				
+69	めたん						exp_1+mtnBody_point				
+70	つむぎ						exp_1		の声=のこえ		
+71	めたん						exp_1		行が=ぎょうが		
 72	めたん						exp_laugh				
-73	ずんだもん						exp_surprise				
-74	めたん						exp_1				
-75	めたん						exp_1+mtnBody_point				
-76	めたん						exp_1				
-77	つむぎ						exp_laugh3				
-78	めたん						exp_1+mtnBody_point				
-79	めたん						exp_1+mtnBody_point				
+73	つむぎ				0.2	shake	exp_surprise2				
+74	めたん						pose_microphone				
+75	Haas										
+76	めたん				0.4		pose_microphone				
+77	Haas										
+78	つむぎ				0.3		exp_angry				
+79	めたん						exp_1+mtnBody_point		行が=ぎょうが		
 80	めたん						exp_laugh				
-81	ずんだもん						exp_sad2				
+81	ずんだもん						exp_surprise				
 82	めたん						exp_1				
-83	めたん						pose_microphone				
-84	Whisper										
-85	めたん						pose_microphone				
-86	Whisper										
-87	めたん						pose_microphone				
-88	Whisper										
-89	めたん						exp_1+mtnBody_point				
+83	めたん						exp_1+mtnBody_point				
+84	めたん						exp_1				
+85	つむぎ						exp_laugh3				
+86	めたん						exp_1+mtnBody_point				
+87	めたん						exp_1+mtnBody_point				
+88	めたん						exp_laugh				
+89	ずんだもん						exp_sad2				
 90	めたん						exp_1				
-91	めたん						exp_1				
-92	つむぎ				0.4	jump	exp_surprise2				
-93	めたん						exp_laugh+mtnBody_point				
-94	めたん						pose_microphone				
-95	Whisper										
-96	ずんだもん						exp_laugh+mtnBody_laugh		高すぎ=たかすぎ		
-97	めたん						exp_1+mtnBody_point		行の=ぎょうの		
+91	めたん						pose_microphone				
+92	Whisper										
+93	めたん						pose_microphone				
+94	Whisper										
+95	めたん						pose_microphone				
+96	Whisper										
+97	めたん						exp_1+mtnBody_point				
 98	めたん						exp_1				
-99	つむぎ						exp_1		行は=ぎょうは		
-100	めたん						exp_1				
-101	めたん						exp_laugh2+mtnBody_point				
-102	めたん						exp_1				
-103	めたん						exp_1				
-104	ずんだもん				0.3	jump	exp_surprise2+mtnBody_tremble				
-105	めたん				0.3	shake	exp_laugh2+mtnBody_laugh				
-106	めたん						pose_microphone				
-107	Nano										
-108	めたん				0.6		pose_microphone				
-109	Nano										
-110	つむぎ				0.3		exp_laugh3				
-111	めたん				0.3		exp_1+mtnBody_point				
-112	めたん						exp_1				
-113	めたん						exp_sad				
+99	めたん						exp_1				
+100	つむぎ				0.4	jump	exp_surprise2				
+101	めたん						exp_laugh+mtnBody_point				
+102	めたん						pose_microphone				
+103	Whisper										
+104	ずんだもん						exp_laugh+mtnBody_laugh		高すぎ=たかすぎ		
+105	めたん						exp_1+mtnBody_point		行の=ぎょうの		
+106	めたん						exp_1				
+107	つむぎ						exp_1		行は=ぎょうは		
+108	めたん						exp_1				
+109	めたん						exp_laugh2+mtnBody_point				
+110	めたん						exp_1				
+111	めたん						exp_1				
+112	ずんだもん				0.3	jump	exp_surprise2+mtnBody_tremble				
+113	めたん				0.3	shake	exp_laugh2+mtnBody_laugh				
 114	めたん						pose_microphone				
-115	Whisper										
-116	めたん				0.5		pose_microphone				
-117	Whisper				0.4						
-118	Qwen										
-119	ずんだもん						pose_Jaw+mtnBody_think				
-120	めたん						exp_laugh		行で=ぎょうで		
-121	めたん				0.5	jump	exp_laugh2+mtnBody_point				
-122	めたん						exp_1				
-123	めたん						exp_1				
-124	めたん						pose_microphone				
-125	Nano										
-126	めたん						pose_microphone				
-127	Nano										
-128	めたん						pose_microphone				
-129	Nano										
-130	ずんだもん						pose_cross				
-131	Whisper										
-132	Haas										
-133	Qwen										
-134	Parakeet										
-135	Kanaria										
-136	めたん						exp_1+mtnBody_point				
-137	めたん						exp_1				
-138	つむぎ						exp_1				
-139	めたん						exp_1+mtnBody_point				
-140	めたん						exp_1				
-141	ずんだもん						pose_Jaw+mtnBody_think				
-142	めたん						exp_laugh+mtnBody_point				
-143	つむぎ						exp_1				
-144	めたん						exp_1				
-145	ずんだもん						pose_Jaw+mtnBody_think				
-146	めたん						exp_shy				
-147	つむぎ				0.3		exp_surprise2				
-148	めたん						exp_laugh+mtnBody_yes				
-149	ずんだもん				0.6		exp_sad3				
-150	つむぎ						exp_laugh3				
-151	ずんだもん				0.5	jump	exp_laugh+mtnBody_laugh				
-152	つむぎ				0.3		exp_laugh3				
-153	めたん						exp_laugh				
+115	Nano										
+116	めたん				0.6		pose_microphone				
+117	Nano										
+118	つむぎ				0.3		exp_laugh3				
+119	めたん				0.3		exp_1+mtnBody_point				
+120	めたん						exp_1				
+121	めたん						exp_sad				
+122	めたん						pose_microphone				
+123	Whisper										
+124	めたん				0.5		pose_microphone				
+125	Whisper				0.4						
+126	Qwen										
+127	ずんだもん						pose_Jaw+mtnBody_think				
+128	めたん						exp_laugh		行で=ぎょうで		
+129	めたん				0.5	jump	exp_laugh2+mtnBody_point				
+130	めたん						exp_1				
+131	めたん						exp_1				
+132	めたん						pose_microphone				
+133	Nano										
+134	めたん						pose_microphone				
+135	Nano										
+136	めたん						pose_microphone				
+137	Nano										
+138	ずんだもん						pose_cross				
+139	Whisper										
+140	Haas										
+141	Qwen										
+142	Parakeet										
+143	Kanaria										
+144	めたん						exp_1+mtnBody_point				
+145	めたん						exp_1				
+146	つむぎ						exp_1				
+147	めたん						exp_1+mtnBody_point				
+148	めたん						exp_1				
+149	ずんだもん						pose_Jaw+mtnBody_think				
+150	めたん						exp_laugh+mtnBody_point				
+151	つむぎ						exp_1				
+152	めたん						exp_1				
+153	ずんだもん						pose_Jaw+mtnBody_think				
+154	めたん						exp_shy				
+155	Nano				0.2						
+156	つむぎ				0.3		exp_surprise2				
+157	めたん						exp_laugh+mtnBody_yes				
+158	ずんだもん				0.6		exp_sad3				
+159	つむぎ						exp_laugh3				
+160	ずんだもん				0.5	jump	exp_laugh+mtnBody_laugh				
+161	つむぎ				0.3		exp_laugh3				
+162	めたん						exp_laugh				
