@@ -42,8 +42,20 @@ CHARS = {
 DENY = ("pose_costume",)
 
 
+def check_zundamon_v2():
+    """ずんだもんが v2 か確かめる。v1 のままだと、切り抜く位置（v2 の 2 倍のキャンバス用）が合わず、エラーなしで耳しか映らない。"""
+    path = os.path.join(ROOT, CHARS["zundamon"]["model"])
+    with open(path) as f:
+        textures = json.load(f)["FileReferences"].get("Textures", [])
+    if not any(".4096/" in t for t in textures):
+        raise SystemExit(f"ずんだもんの Live2D が v2 ではありません（{', '.join(textures)}。v2 は zundamon.4096/）。"
+                         "README の「ずんだもんを v1 から v2 にする」で差し替えてください")
+
+
 def model_vocab(slug):
     """モデルの表情とモーションの名前（render.py の確かめにも使う）。"""
+    if slug == "zundamon":
+        check_zundamon_v2()
     path = os.path.join(ROOT, CHARS[slug]["model"])
     with open(path) as f:
         refs = json.load(f)["FileReferences"]
@@ -88,6 +100,7 @@ RESET = 12  # モーションを止めてから、ふだんの顔と姿勢に戻
 
 def main():
     # 標準出力はコマ専用にする。live2d-py の起動の表示や SDK のログ（C の printf も）は stderr に回す
+    check_zundamon_v2()
     out = os.fdopen(os.dup(1), "wb")
     os.dup2(2, 1)
     sys.stdout = sys.stderr
@@ -246,6 +259,7 @@ def main():
 
 def snapshot(spec_path):
     """サムネイル等向けに、指定キャラ・表情の 1 コマを RGBA PNG に保存する。"""
+    check_zundamon_v2()
     import glfw
     import live2d
     import numpy as np
