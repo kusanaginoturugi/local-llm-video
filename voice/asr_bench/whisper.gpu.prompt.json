@@ -1,0 +1,13 @@
+{
+ "model": "whisper",
+ "device": "gpu",
+ "prompt": true,
+ "lines": 1541,
+ "audio_sec": 7903.2,
+ "load_sec": 1.34,
+ "total_sec": 817.2,
+ "rtf": 0.1012,
+ "max_rss_mib": 801,
+ "max_vram_mib": 4450,
+ "date": "2026-12-11"
+}

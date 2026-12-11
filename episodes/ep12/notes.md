@@ -1,0 +1,68 @@
+# 第12弾：音声認識ガチバトル・地獄耳はどいつだ
+
+計測・ラリーの決め方・声は `voice/asr_bench/notes.md`、ステージの数字とモデルのセリフは `voice/asr_bench/rally.md`。
+
+## 台本（2026-12-11、案）
+
+- `build_script.py` に 147 行・9 章で書いた。モデルのセリフ 28 行は rally.md と同じ文（タグ付き）で、`irodori.tsv` に出す。script.tsv の字幕はタグを外す
+- 第11弾の締め（ずんだもんの英語の声が知らない人＝ないがしろ）を受けて「今回は声そのものが主役」から入り、締めは「ないがしろにされなかった」→ つむぎ「野田さんって呼ばれてたけどね」
+- エントリー紹介で各車の癖（台本 → 書き取り）を見せる（制作者、2026-12-11）。ネタ元の行の話し手：のだ→野田・四十四万…・おめえ返上・大規模ゲームモデル・だまサーバーはずんだもん、地蔵・仏像はつむぎ
+- インタビューの Q はめたんで、敬語にする。つむぎ「なんで敬語なの」→「インタビューだから」
+- 第11弾の 84 行より長いが、盛りだくさんなのでこのまま（制作者、2026-12-11。これまでの長さに理由があったわけではない）
+- 制作者の音声入力を Haas から Nano に替えるかは検討中（制作者、2026-12-11）。Nano に寄っている理由は Irodori で作ったキャラの声が気に入ったからで、書き取りの質はあまり気にしていない。どれを使うかはバランスを見て決める。締めの「制作者の音声入力は、どうすんの？」はこれに合わせて直す
+- まだやっていないこと：`voice/synth.py` の SPEAKERS に 6 台がない（Irodori で作った wav を使う仕組みが要る）。build_direction.py・slides.py・meta.py もまだ
+
+## 演出とスライド（2026-12-11、案）
+
+- 締めを「音声入力を Nano に替えるか検討中、理由はキャラの声」に直した（制作者「くだらん理由で選ぶのも示唆に富んでいて良い。どれもすごいんだから」）。153 行
+- `slides.py`：ステージの結果の表は `voice/asr_bench/rally.md` の表を読む（数字を二重に書かない）。インタビューは吹き出し（chat）で 1 行ずつ増やす
+- 表と吹き出しの名前の欄は絵文字を描けない（豆腐になる）ので、絵文字は吹き出しの本文の頭にだけ付けた。「≒」も豆腐になるので「約」にした
+- `build_direction.py`：めたんの Q の行は pose_microphone。6 台の行（Irodori）には react を付けない
+- render.py は meta.py がないと動かないので、スライドの見た目は meta を仮に差し替えて draw_slide だけで確かめた（12・16・17・41・53・63・66・69・88・89・101・121・131・135・139 行）
+
+## 読みの確認
+
+（合成前の下見、2026-12-11）VOICEVOX の行 125 行の読み（カナ）を全行見た。合成したあと、`check.py --kana` でもう一度見る。
+- `dict.tsv` に Haas=ハース（「優勝は Haas」「Parakeet と Haas」でエイチアースになる）、Day=デイ（デーになる）
+- `yomi`：「行」がくだりになる 63・71・97・99・120 行を、ぎょうに。96 行「高すぎ」がこうすぎ → たかすぎ。62 行「あーしの声」がのごえ → のこえ
+- 直さなかった：26 行の「汚名返上」と「おめえ返上」は、どちらもオメエヘンジョオ（汚名＝おめい）。音では同じに聞こえるので、違いはスライドの字で見せる
+
+## meta.py と synth.py（2026-12-11）
+
+- `voice/synth.py`：SPEAKERS に 6 台（Haas・Kanaria・Nano・Whisper・Parakeet・Qwen、slug は asr_〜、中央）を足した。`irodori` のある話者は、
+  その回の `irodori.tsv`（タグ付きの文）を `voice/asr_bench/irodori_voices.py batch` にまとめて渡して作る（モデルを読むのは 1 回）。参照音声は `out/irodori/audition/` の決めた候補（git 管理外）
+- Irodori の声は VOICEVOX より 8 dB ほど大きかった（Irodori −16 LUFS 前後、VOICEVOX −24 前後）ので、行ごとに −24 LUFS にそろえる（`IRODORI_LUFS`）
+- 全 153 行を合成して 820.6 秒。Irodori 28 行は 3 分のうち 1 分半ほど。Irodori は電子透かし（SilentCipher）を入れるので、そのときの表示が出る
+- `video/render.py` の COLOR・VOICE_SLUG に 6 台を足した。吹き出しがめたんと字幕に隠れたので `CHAT_BOTTOM = 180`（第7弾・第8弾と同じ）
+- `meta.py`：サムネイルの主役はマイクを持っためたん（pose_microphone）。「これまでの回」の第11弾は URL がまだない（公開したら入れる。publish_check.py が止める）
+- クレジット：Irodori-TTS v5 Small は MIT。モデルカードの倫理上の決まり（なりすましの禁止など）があるので、概要欄に「実在の人の声ではありません」と書いた
+
+## 別の PC で続ける（家など、2026-12-11）
+
+git に入っているのは台本・演出・スライド・meta・計測の結果（`voice/asr_bench/*.tsv`・`*.json`・`rally.md`）と、6 台の声の参照音声（`voice/asr_bench/voices/*.flac`）。
+`out/` は入っていないので、合成からやり直す。動画を作るのに要るのは 1〜3 で、4 は計測をやり直すときだけ。
+
+1. ふだんの回と同じもの（CLAUDE.md の「最低限そろえるもの」）：VOICEVOX ENGINE、フォント、`sh assets/fetch_bgm.sh`、Live2D モデルと `.venv-live2d`
+2. Irodori-TTS（6 台の声）。uv が要る
+   ```sh
+   git clone https://github.com/Aratako/Irodori-TTS.git voice/asr_bench/out/Irodori-TTS
+   git -C voice/asr_bench/out/Irodori-TTS checkout 671c62b
+   (cd voice/asr_bench/out/Irodori-TTS && uv sync --extra cu128)   # Python 3.12、torch 2.10.0+cu128
+   ```
+   モデル（Hugging Face の `Aratako/Irodori-TTS-v5-Small` と、音声の符号化の `Aratako/Semantic-DACVAE-Japanese-32dim`）は、初回に `~/.cache/huggingface/hub/` へ落ちてくる（この PC では合わせて 6GB ほど）。
+   モデルは bf16 で載せる（この PC の 12GB では、VOICEVOX の 5GB と並べると fp32 は足りなかった）。torchcodec が読めなくても soundfile で動く。
+   環境を別の場所に置いたときは `IRODORI_PY=<その .venv/bin/python>`
+3. 作る
+   ```sh
+   EPISODE=ep12 python3 voice/synth.py          # VOICEVOX 125 行＋Irodori 28 行、3 分ほど
+   EPISODE=ep12 python3 voice/check.py --kana   # 合成したあとの読みの確認（Irodori の 28 行は出ない。耳で聞く）
+   EPISODE=ep12 python3 video/render.py
+   EPISODE=ep12 python3 video/make_thumbnail.py
+   ```
+   ep12 はいちばん新しい回なので EPISODE は省いてもよいが、付けておくと取り違えない
+4. 計測のやり直し（任意）：`voice/asr_bench/notes.md` の「出場する 6 体」と「動かし方」。speech.cpp（Haas・Parakeet・Qwen3-ASR はモデルが初回に `~/.cache/speech.cpp/models/` へ落ちる）、
+   whisper.cpp と `ggml-large-v3.bin`、`.venv-asr`（Kanaria・Transcribe 2.0 Nano。Nano は Hugging Face の `CohereLabs/cohere-transcribe-2.0-nano`、
+   Kanaria は `hf download Parakeet-Inc/kanaria --revision v1.0`）。結果の数字は git に入っているので、動画を作るだけなら要らない
+
+残り：合成したあとの読みの確認（`check.py --kana`、Irodori の行は耳で）、動画を通して作る、英語字幕（`translate_srt.py`・`review_en.py`）、
+第11弾を公開したら `meta.py` の「これまでの回」に URL、`publish_check.py`、制作者が音だけで通して聞く（6 台の声が実在の人に似ていないかも）

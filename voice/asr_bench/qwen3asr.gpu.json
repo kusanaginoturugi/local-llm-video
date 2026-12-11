@@ -1,0 +1,13 @@
+{
+ "model": "qwen3asr",
+ "device": "gpu",
+ "prompt": false,
+ "lines": 1541,
+ "audio_sec": 7903.2,
+ "load_sec": 1.01,
+ "total_sec": 290.4,
+ "rtf": 0.0366,
+ "max_rss_mib": 499,
+ "max_vram_mib": 3144,
+ "date": "2026-12-11"
+}

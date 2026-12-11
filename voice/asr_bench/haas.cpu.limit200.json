@@ -1,0 +1,13 @@
+{
+ "model": "haas",
+ "device": "cpu",
+ "prompt": false,
+ "lines": 200,
+ "audio_sec": 1232.4,
+ "load_sec": 0.37,
+ "total_sec": 67.5,
+ "rtf": 0.0545,
+ "max_rss_mib": 886,
+ "max_vram_mib": 8,
+ "date": "2026-12-11"
+}

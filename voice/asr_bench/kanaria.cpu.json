@@ -1,0 +1,13 @@
+{
+ "model": "kanaria",
+ "device": "cpu",
+ "prompt": false,
+ "lines": 1541,
+ "audio_sec": 7903.2,
+ "load_sec": 0.67,
+ "total_sec": 197.7,
+ "rtf": 0.0249,
+ "max_rss_mib": 515,
+ "max_vram_mib": 0,
+ "date": "2026-12-11"
+}

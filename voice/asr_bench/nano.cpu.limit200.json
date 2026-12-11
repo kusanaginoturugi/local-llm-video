@@ -1,0 +1,13 @@
+{
+ "model": "nano",
+ "device": "cpu",
+ "prompt": false,
+ "lines": 200,
+ "audio_sec": 1232.4,
+ "load_sec": 6.06,
+ "total_sec": 747.2,
+ "rtf": 0.6014,
+ "max_rss_mib": 2191,
+ "max_vram_mib": 979,
+ "date": "2026-12-11"
+}

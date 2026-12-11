@@ -1,0 +1,13 @@
+{
+ "model": "parakeet",
+ "device": "gpu",
+ "prompt": false,
+ "lines": 1541,
+ "audio_sec": 7903.2,
+ "load_sec": 0.36,
+ "total_sec": 44.7,
+ "rtf": 0.0056,
+ "max_rss_mib": 363,
+ "max_vram_mib": 1174,
+ "date": "2026-12-11"
+}

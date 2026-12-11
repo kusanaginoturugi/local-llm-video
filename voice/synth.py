@@ -17,6 +17,10 @@
 行ごとの演出（スタイル・抑揚・速さ・前の間・動き）は direction.tsv で指定する。speed 列は VOICEVOX の speedScale で、
 空なら話者ごとの既定（SPEAKERS）。
 sound 列に wav（その回のフォルダからの場所）を書くと、その行は声を合成せず、その音を鳴らす（番外編のお囃子）。
+話者の設定に irodori があるもの（第12弾の音声認識 6 台）は、VOICEVOX ではなく Irodori-TTS で作る。
+文はその回の irodori.tsv（タグ付き。build_script.py が作る）から取り、なければ script.tsv の text。
+Irodori の環境（voice/asr_bench/notes.md の「Irodori」）の Python で voice/asr_bench/irodori_voices.py batch を呼び、
+まとめて 1 回で作る（モデルを読むのに時間がかかるため）。読みの辞書と yomi は使わない。口パクはしない。
 辞書ではどうしても区切りやアクセントが直らない行は、direction.tsv の kana 列に読みを AquesTalk 風の
 カナ（--kana の表示と同じ記法。' がアクセント、/ が区切り、_ が無声化）で書くと、その行だけ置き換える。
 """
@@ -57,7 +61,17 @@ SPEAKERS = {
     "オレ": {"slug": "ore", "id": 21, "speedScale": 1.15, "pan": 0.25},     # 剣崎雌雄。制作者本人役
     # 番外編の落語の出囃子・追い出し太鼓。声は合成せず、direction.tsv の sound 列の wav をそのまま鳴らす
     "お囃子": {"slug": "ohayashi", "id": None, "speedScale": 1.0, "pan": 0.0},
+    # 第12弾の音声認識 6 台。声は Irodori-TTS v5 Small（voice/asr_bench/irodori_voices.py の PICKS）。中央から鳴らす
+    "Haas": {"slug": "asr_haas", "id": None, "speedScale": 1.0, "pan": 0.0, "irodori": "haas"},
+    "Kanaria": {"slug": "asr_kanaria", "id": None, "speedScale": 1.0, "pan": 0.0, "irodori": "kanaria"},
+    "Nano": {"slug": "asr_nano", "id": None, "speedScale": 1.0, "pan": 0.0, "irodori": "nano"},
+    "Whisper": {"slug": "asr_whisper", "id": None, "speedScale": 1.0, "pan": 0.0, "irodori": "whisper"},
+    "Parakeet": {"slug": "asr_parakeet", "id": None, "speedScale": 1.0, "pan": 0.0, "irodori": "parakeet"},
+    "Qwen": {"slug": "asr_qwen", "id": None, "speedScale": 1.0, "pan": 0.0, "irodori": "qwen"},
 }
+# Irodori の声は VOICEVOX より 8 dB ほど大きい（ep12 で Irodori −16 LUFS 前後、VOICEVOX −24 前後）ので、行ごとにここへそろえる
+IRODORI_LUFS = -24.0
+IRODORI_PY = os.environ.get("IRODORI_PY", os.path.join(HERE, "asr_bench", "out", "Irodori-TTS", ".venv", "bin", "python"))
 VOICE_RATE = 24000  # VOICEVOX の出力（16bit モノラル）。sound 列の wav はこれに合わせて読み込む
 GAP_SEC = 0.35  # all.wav で行と行の間に入れる無音（direction.tsv の gap で上書き）
 
@@ -197,6 +211,36 @@ def sound_line(base, name):
         json.dump({"accent_phrases": [], "speedScale": 1.0, "prePhonemeLength": 0.0}, f)
 
 
+def integrated_lufs(path):
+    """ffmpeg の ebur128 で測った、ファイル全体のラウドネス（LUFS）"""
+    log = subprocess.run(["ffmpeg", "-nostats", "-i", path, "-af", "ebur128", "-f", "null", "-"],
+                         capture_output=True, text=True).stderr
+    return float(re.findall(r"I:\s+(-?[\d.]+) LUFS", log)[-1])
+
+
+def irodori_lines(jobs):
+    """Irodori で作る行をまとめて作る。jobs は (base, 話者の irodori キー, 文)。
+    48kHz で書かれるので、IRODORI_LUFS に音量をそろえ、sound_line と同じく 24kHz・16bit・モノラルに直し、口パクなしのクエリを置く。"""
+    if not jobs:
+        return
+    if not os.path.exists(IRODORI_PY):
+        raise SystemExit(f"Irodori の環境がありません: {IRODORI_PY}（voice/asr_bench/notes.md の「Irodori」。IRODORI_PY で変えられる）")
+    list_path = os.path.join(os.path.dirname(jobs[0][0]), "irodori_jobs.tsv")
+    with open(list_path, "w", encoding="utf-8") as f:
+        for base, key, text in jobs:
+            f.write(f"{base}.48k.wav\t{key}\t{text}\n")
+    subprocess.run([IRODORI_PY, os.path.join(HERE, "asr_bench", "irodori_voices.py"), "batch", list_path], check=True)
+    for base, key, text in jobs:
+        gain = IRODORI_LUFS - integrated_lufs(base + ".48k.wav")
+        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", base + ".48k.wav", "-af", f"volume={gain:.2f}dB",
+                        "-ar", str(VOICE_RATE), "-ac", "1", "-sample_fmt", "s16", base + ".wav.tmp.wav"], check=True)
+        os.replace(base + ".wav.tmp.wav", base + ".wav")
+        os.remove(base + ".48k.wav")
+        with open(base + ".json", "w") as f:
+            json.dump({"accent_phrases": [], "speedScale": 1.0, "prePhonemeLength": 0.0, "irodori": text}, f, ensure_ascii=False)
+    os.remove(list_path)
+
+
 def make_query(text, spk, kana=None):
     q = json.loads(post("/audio_query", {"speaker": spk["id"], "text": text}))
     if kana:
@@ -244,7 +288,7 @@ def main():
 
     if args.kana:
         for r in rows:
-            if direction.get(r["no"], {}).get("sound"):
+            if direction.get(r["no"], {}).get("sound") or SPEAKERS[r["speaker"]].get("irodori"):
                 continue
             if args.kana == "all" or any(c.isascii() and c.isalpha() for c in r["text"]):
                 q = make_query(apply_dict(r["text"], direction.get(r["no"], {}).get("yomi"), words, common),
@@ -252,12 +296,18 @@ def main():
                 print(f"{r['no']:>3} {r['text']}\n    {q['kana']}")
         return
 
+    tagged = ({t["no"]: t["text"] for t in load_tsv(episode.path("irodori.tsv"))}
+              if os.path.exists(episode.path("irodori.tsv")) else {})
+    jobs = []
     for r in rows:
         no, spk = int(r["no"]), SPEAKERS[r["speaker"]]
         base = os.path.join(out_dir, f"{no:03d}_{spk['slug']}")
         if only is not None and no not in only:
             continue
         if only is None and not args.force and os.path.exists(base + ".wav"):
+            continue
+        if spk.get("irodori"):
+            jobs.append((base, spk["irodori"], tagged.get(r["no"], r["text"])))
             continue
         spk = voice_for(r, direction, styles)
         if direction.get(r["no"], {}).get("sound"):
@@ -275,6 +325,7 @@ def main():
         with open(base + ".json", "w") as f:
             json.dump(q, f, ensure_ascii=False)
         print(f"{no:03d} {r['speaker']}: {r['text'][:30]}", file=sys.stderr)
+    irodori_lines(jobs)
 
     # 全行をつないだ all.wav と、各行の開始・終了時刻 timeline.tsv を作る
     params, chunks, timeline, t = None, [], [], 0.0

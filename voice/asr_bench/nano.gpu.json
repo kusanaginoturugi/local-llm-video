@@ -1,0 +1,13 @@
+{
+ "model": "nano",
+ "device": "gpu",
+ "prompt": false,
+ "lines": 1541,
+ "audio_sec": 7903.2,
+ "load_sec": 8.48,
+ "total_sec": 297.3,
+ "rtf": 0.0365,
+ "max_rss_mib": 2683,
+ "max_vram_mib": 1536,
+ "date": "2026-12-11"
+}

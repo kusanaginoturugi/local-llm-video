@@ -1,7 +1,7 @@
 # 手元の LLM に読みを確かめさせる実験（2026-11-30）
 
 公開してから読み違いに気づくことが続いたので、VOICEVOX の読み（カナ）を手元の LLM に確かめさせたら、どれくらい当たるかを測った。
-結論：読みの確認は Claude か Gemini に任せる（`AGENTS.md` の「合成したあと、公開する前に」）。手元の LLM は使わない。
+結論：読みの確認は Claude か Gemini に任せる（`CLAUDE.md` の「合成したあと、公開する前に」）。手元の LLM は使わない。
 
 ## 問題（`cases.tsv`、`kana_bench.py build`）
 
@@ -58,4 +58,4 @@ VOICEVOX は OpenJTalk の辞書で読むので、Sudachi（`sudachipy` + `sudac
 - **英字は Sudachi が読めない**：英字の読み違いは、行ごとに gemma に見せるほうがよく見つかる。
 
 使い分け：印を少なくしたいなら「英字は行ごと＋ read」（見つけた 78%、正しい行の印 3%）。見逃しを減らしたいなら「英字は行ごと＋ readall」（92%、12%）。
-どちらも最後は人か Claude・Gemini が印の付いた行を見る。読みの確認は、引き続き Claude か Gemini がやる（`AGENTS.md`）。
+どちらも最後は人か Claude・Gemini が印の付いた行を見る。読みの確認は、引き続き Claude か Gemini がやる（`CLAUDE.md`）。

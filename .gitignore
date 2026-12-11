@@ -31,3 +31,7 @@ episodes/*/demo/ndl/
 episodes/*/demo/ndlocr-lite/
 episodes/*/demo/.venv/
 episodes/*/demo/aozora/
+
+# 第12弾の音声認識の聞き比べ：16kHz にした wav とモデルの生の出力（voice/asr_bench.py で作り直せる）、Kanaria・Transcribe 2.0 Nano を動かす環境（Irodori は out/Irodori-TTS の中）
+voice/asr_bench/out/
+.venv-asr/

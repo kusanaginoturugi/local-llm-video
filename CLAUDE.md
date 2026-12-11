@@ -76,6 +76,7 @@ EPISODE=ep10 python3 video/render.py       # 前の回を作り直す
 | 使うところ | 既定 | 変え方 | ないとき |
 | --- | --- | --- | --- |
 | 合成（`synth.py`） | VOICEVOX ENGINE `http://localhost:50021` | `VOICEVOX_URL` | 必須 |
+| 第12弾の音声認識 6 台の声（`synth.py`） | Irodori-TTS v5 Small を uv で用意した `voice/asr_bench/out/Irodori-TTS/.venv/bin/python`（`voice/asr_bench/notes.md` の「Irodori」） | `IRODORI_PY` | 第12弾は必須 |
 | 文字起こし（`check.py` の比較） | whisper-server 互換 `http://127.0.0.1:7860/inference`（制作者の音声入力 Haas） | `ASR_URL` | 省く。読みは `--kana` で確かめられる |
 | 英訳（`translate_srt.py`） | llama-server `http://127.0.0.1:8080`、モデル `Hy-MT3-7B` | `LLM_URL` / `TRANSLATE_MODEL` | 英語字幕を省く |
 | 英訳の見直し（`review_en.py`） | `agy`（Antigravity の CLI）の `gemini-4-hydrogen-medium` | `REVIEW_MODEL` | エージェントが全行を見比べる |

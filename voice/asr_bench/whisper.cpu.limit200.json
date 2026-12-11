@@ -1,0 +1,13 @@
+{
+ "model": "whisper",
+ "device": "cpu",
+ "prompt": false,
+ "lines": 200,
+ "audio_sec": 1232.4,
+ "load_sec": 8.99,
+ "total_sec": 2056.7,
+ "rtf": 1.6616,
+ "max_rss_mib": 4276,
+ "max_vram_mib": 893,
+ "date": "2026-12-11"
+}
