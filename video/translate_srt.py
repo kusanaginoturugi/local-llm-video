@@ -135,8 +135,12 @@ def main():
     rows = load_tsv()
     if not args.srt:
         history, done = [], 0
+        # 台本に行を足して番号がずれても、同じ話し手・同じ日本語の行は前の訳（手で直した訳も）を使う
+        by_text = {(o["speaker"], o["ja"]): o for o in list(rows.values())}
         for r in timeline:
             old = rows.get(r["no"])
+            if not (old and old["ja"] == r["text"]) and (r["speaker"], r["text"]) in by_text:
+                old = rows[r["no"]] = {**by_text[(r["speaker"], r["text"])], "no": r["no"]}
             if not (old and old["ja"] == r["text"] and old["en"]):  # 日本語が変わった行と、まだ訳していない行だけ訳す
                 en = translate(r["text"], r["speaker"], history, glossary).replace("\t", " ").replace("\n", " ")
                 rows[r["no"]] = {"no": r["no"], "speaker": r["speaker"], "ja": r["text"], "en": en}
