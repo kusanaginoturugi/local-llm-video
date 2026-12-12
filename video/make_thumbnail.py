@@ -25,7 +25,7 @@
       "topic": "手元のLLMで英語字幕",          # 上の帯（何の話か）
       "hook": ("YouTubeに", "勝った!?"),       # 大きい 2 行。2 行目が強調色
       "accent": (230, 30, 60),                 # 強調色（1 色だけ）
-      "hero": ("zundamon", "exp_surprise2"),   # 大きく出すキャラ（Live2D）と表情
+      "hero": ("zundamon", "exp_surprise2"),   # 大きく出すキャラ（Live2D）と表情。("cast", "nano_mouth2") ならその回の cast/ の立ち絵
       "variants": {                            # 別案。out/video/thumbnail_<名前>.png に作る（「テストと比較」用）
           "metan": {"hero": ("metan", "exp_sad4")},
           "tsumugi": {"hero": ("tsumugi", "exp_surprise2"), "hero_shift": (100, 40)},
@@ -165,6 +165,30 @@ def gradient(color):
     return Image.fromarray(arr.astype("uint8"), "RGB").convert("RGBA")
 
 
+def cast_portrait(name, height):
+    """その回の cast/<name>.png（一色の背景の立ち絵、第14弾）を、背景を抜いて返す。
+
+    四隅と上辺の真ん中から背景の色を塗りつぶして、そこを透明にする（線画の縁で止まる）。
+    """
+    src = Image.open(episode.path(os.path.join("cast", name + ".png"))).convert("RGB")
+    key = (255, 0, 255)
+    work = src.copy()
+    w, h = work.size
+    for xy in ((0, 0), (w - 1, 0), (0, h // 2), (w - 1, h // 2), (w // 2, 0)):
+        if work.getpixel(xy) != key:
+            ImageDraw.floodfill(work, xy, key, thresh=40)
+    alpha = Image.new("L", work.size, 0)
+    px, out = work.load(), alpha.load()
+    for y in range(h):
+        for x in range(w):
+            out[x, y] = 0 if px[x, y] == key else 255
+    alpha = alpha.filter(ImageFilter.MinFilter(3)).filter(ImageFilter.GaussianBlur(1))
+    im = src.convert("RGBA")
+    im.putalpha(alpha)
+    im = im.crop(im.getbbox())
+    return im.resize((round(im.width * height / im.height), height), Image.LANCZOS)
+
+
 def bold(hero=None):
     """押しの強い型。主役は既定で、めたんは左、ずんだもん・つむぎは右。文字は反対側に寄せる。
 
@@ -182,7 +206,10 @@ def bold(hero=None):
     img = gradient(THUMB["color"])
     if side == "left":
         img = ImageOps.mirror(img)  # 明るい側を主役の後ろに
-    im = live2d_portraits([{"slug": hero_slug, "exp": hero_exp, "mouth": 0.6, "height": height}])[hero_slug]
+    if hero_slug == "cast":  # Live2D でない立ち絵（その回の cast/。第14弾）
+        im = cast_portrait(hero_exp, height)
+    else:
+        im = live2d_portraits([{"slug": hero_slug, "exp": hero_exp, "mouth": 0.6, "height": height}])[hero_slug]
     # つむぎは切り出しが横長（顔のアップ）なので、文字にかからない幅に収める
     if im.width > 560:
         im = im.resize((560, round(im.height * 560 / im.width)), Image.LANCZOS)

@@ -98,8 +98,16 @@ def current_kana(lines):
 
 
 def stale_lines():
-    """辞書や読みが合成したときと違う行の番号（video/publish_check.py から使う）。"""
-    return [r["no"] for r, q, now in current_kana(spoken_lines(None)) if now != q["kana"]]
+    """辞書や読みが合成したときと違う行の番号（video/publish_check.py から使う）。
+
+    Irodori の行（カナがない）は、合成したときの文と、いまの irodori.tsv の文（なければ台本）を比べる。VOICEVOX ENGINE は要らない。
+    """
+    lines = spoken_lines(None)
+    path = episode.path("irodori.tsv")
+    tagged = {t["no"]: t["text"] for t in synth.load_tsv(path)} if os.path.exists(path) else {}
+    stale = [r["no"] for r, q, _ in lines if q.get("irodori") and q["irodori"] != tagged.get(r["no"], r["text"])]
+    vv = [ln for ln in lines if not ln[1].get("irodori")]
+    return stale + [r["no"] for r, q, now in current_kana(vv) if now != q["kana"]]
 
 
 def show_kana(lines):

@@ -1,0 +1,109 @@
+no	speaker	ja	en
+1	Nano	『ローカル LLM で遊ぼう』第14弾っす！　今回は、いつもの 3 人はお休み。	Episode 14 of "Let's Play with Local LLMs"! This time, the usual three are taking a break.
+2	Nano	第12弾の音声認識ガチバトルに出てた、帰国子女の新人、Nano です。	I'm Nano, the rookie who grew up abroad. You saw me in the speech recognition showdown in Episode 12.
+3	伊達	どうも、伊達です。洋画が好きで、翻訳が好きでね。今日は、日本語のほうを担当します。	Hey, it's Date. I like Western movies, and I like translation. Today, I'll be handling the Japanese side.
+4	Nano	今回のお題は、ちょっと大人向けなんで、めたん先輩たちには見なかったことにしてもらうっす。	This time's theme is a bit for adults, so I'll have Metan-senpai and the others just pretend they didn't see it.
+5	伊達	それがいいね。	That's good.
+6	Nano	伊達さん、よろしくっす。英語の裏の意味は僕が拾うんで、日本語はお任せします。	Mr. Date, thanks a lot. I'll pick up the hidden meaning in English, so I'll leave the Japanese to you.
+7	伊達	はいはい。新人くん、頼りにしてるよ。	Alright, alright. Rookie, I'm counting on you.
+8	Nano	お題は、スカイリムの MOD の日本語化っす。MOD は、ファンが作った追加データのことっすね。	The topic is localizing Skyrim mods into Japanese. Mods are additional data created by fans, right?
+9	伊達	今回のは、ソフィアっていう女性の仲間、フォロワーを足すやつ。いっしょに旅をして、よくしゃべる。	This one is about adding a female companion named Sofia as a follower. They travel together and talk a lot.
+10	Nano	セリフが 1,464 行。全部英語っす。	There are 1,464 lines of dialogue. They're all in English.
+11	伊達	制作者は、これを 10 月に一度訳してるんだよ。xTranslator っていう翻訳の道具に、手元の LLM をつないでね。	The creator has already translated this once in October. They connected their local LLM to a translation tool called xTranslator.
+12	Nano	で、その訳を見てみると……。	So, if I take a look at that translation...
+13	伊達	「オーケー、でも次は私の荷物を持ってね」。これが原文の意味。	"Okay, but next time you carry my stuff." That's what the original means.
+14	Nano	前の訳は、「わかった、だが次は、俺の荷物を持ってくれ」。	The old translation: "Got it, but next time, carry ore's luggage" — ore being the rough, masculine "I."
+15	伊達	俺、ね。	Ore, huh.
+16	Nano	美人のお姉さんが、「俺」。	A beautiful woman calling herself "ore."
+17	伊達	数えたら、ソフィアのセリフの 179 行が、こういう男言葉になってた。	When I counted, 179 lines of Sofia's dialogue had turned into this kind of masculine speech.
+18	Nano	なんでこうなるんすか？	Why does this happen?
+19	伊達	翻訳の道具が LLM に送ってるのは、英語の文、それだけなの。誰のセリフかは送ってない。	What the translation tool is sending to the LLM is just the English sentence—nothing more. It's not sending who said the line.
+20	Nano	あー。英語だと、男も女も I だから、一行だけ渡されても、話してるのが男か女か、わかんないっすね。	Ah. In English, both men and women use "I," so even if only one line is provided, you can't tell whether the speaker is a man or a woman.
+21	伊達	それと、辞書。この道具は、本編の公式の訳を辞書にして、同じ英語があれば、その訳をそのまま使う。	Also, the dictionary. This tool uses the official translations from the main game as its dictionary, and if the same English text appears, it uses that translation verbatim.
+22	Nano	本編のセリフは、男の人のも多いっすよね。	Many of the lines in the main story are from male characters, right?
+23	伊達	そう。男の兵士のセリフと同じ英語なら、ソフィアにも兵士の口ぶりが入る。	Right. If it's the same English as a male soldier's line, Sofia will also adopt the soldier's tone of speech.
+24	Nano	吹き替えで言ったら、台本だけ渡されて、どの役者が言うのか知らされてない、みたいな？	If it's dubbing, it's like you're just handed the script and aren't told which actor is going to say what, right?
+25	伊達	それじゃ、吹き替えにならないね。	Then it wouldn't be dubbing, right?
+26	伊達	じゃあ、誰のセリフかを、どこから取ってくるか。	So, where are we going to get the line from, to determine whose it is?
+27	Nano	MOD のファイルっすね。ゲームは、このセリフを誰がしゃべるか知ってるはずなんで。	They're MOD files, right? The game should know who says this line, after all.
+28	伊達	そう。そのファイルを直接読むと、セリフごとに、言っていい条件が付いてる。	Right. If you read that file directly, each line has conditions attached for when it can be spoken.
+29	Nano	「この NPC が話すときだけ」とか、「女性のときだけ」とか、「この声の種類のときだけ」とか。	Like "only when this NPC speaks," "only when female," or "only for this voice type."
+30	伊達	そこから NPC を引けば、性別と声の種類がわかる。ここは LLM じゃなくて、ふつうのプログラム。	If you pull out the NPC from there, you'll know its gender and voice type. This is not an LLM, but a regular program.
+31	Nano	結果は、ソフィアの MOD のセリフ 1,464 行のうち、手がかりがなかったのは 4 行だけっす。	As a result, out of 1,464 lines of dialogue in Sofia's MOD, there were only 4 lines that lacked any clues.
+32	伊達	ほとんど全部、誰が言うかわかる。同じ話題の、前とあとのセリフもいっしょに取っておく。	For almost everything, we can figure out who said it. We also keep the lines before and after on the same topic together.
+33	Nano	で、これを LLM に渡すと？	So, what if you pass this to an LLM?
+34	伊達	プロンプトに、「これは女性の NPC、ソフィアの話し言葉。男言葉は使わない」と、前とあとのセリフを足すだけ。	Just add to the prompt, "This is the spoken language of the female NPC Sofia. Do not use masculine speech," along with the preceding and following lines.
+35	Nano	試しに、前の訳で男言葉だった行を中心に、217 行を訳し直したっす。モデルは、いつもの Gemma 12B。	Just for testing, I retranslated 217 lines, focusing on the ones that used masculine speech in the previous translation. The model is the usual Gemma 12B.
+36	伊達	何も足さないと、男言葉が 73 行。話し手を教えると、0 行。	If you don't add anything, there are 73 lines of masculine speech. If you specify the speaker, there are 0 lines.
+37	Nano	ゼロ！	Zero!
+38	伊達	「俺を見るな。責任は取らないぞ」が、「見ないで。責任は取らないわ」。	"Don't look at me. I won't take responsibility, pal" (masculine) became "Don't look. I won't take responsibility, dear" (feminine).
+39	Nano	ちゃんとお姉さんになったっす。	Now she really sounds like a grown woman.
+40	Nano	でも、女言葉ってだけだと、まだ誰でもいい感じっすよね。ソフィアっぽさがない。	But if it's just feminine speech, then it still feels like just anyone would do, right? It doesn't have that Sofia vibe.
+41	伊達	そこで、ソフィアがどんな人かを、LLM に調べさせた。	So, I had the LLM look up what kind of person Sofia is.
+42	Nano	ソフィアのセリフ 1,361 行、2 万語あまりを、Gemma に読ませたっす。一度には入らないので、5 回に分けて読ませて、最後にまとめさせました。	I had Gemma read 1,361 lines of Sofia's dialogue, totaling just over 20,000 words. Since it wouldn't fit all at once, I had it read in five batches, and then I had it summarize at the end.
+43	伊達	2 分半で、キャラの設定が一枚できた。	In two and a half minutes, a character profile was created in one go.
+44	Nano	自信家で、毒舌で、人をからかうのが好き。照れると強がる。一人称は「私」、主人公は「君」。	Confident, sarcastic, and enjoys teasing people. They act tough when flustered. The first-person pronoun is "I," and the protagonist is "you."
+45	伊達	当たってるね。これもプロンプトに足すと、「君」とか「わよ」が増えて、ソフィアらしくなる。	Spot on. Add this to the prompt too, and you get more "kimi" and "wa yo" — it sounds more like Sofia.
+46	Nano	ただ、足しすぎると、原文にないことまで言い出すんすよ。	However, if you add too much, it starts saying things that aren't even in the original text.
+47	伊達	だから設定は、口ぶりの参考だけ。中身は足さない、と書いておく。設定はファイルにしてあるから、人が直せる。	So the profile is only a reference for her tone. We write that it must not add content. It's a file, so a person can fix it.
+48	伊達	さて、ここからが本題。	Well, this is where we get to the main point.
+49	Nano	このソフィア、下ネタがすごいんすよ。それも、ほとんど掛詞（ダブルミーニング）。	Sofia's dirty jokes are something else. And almost all of them are double entendres.
+50	伊達	昔のハリウッドの脚本みたいなの。検閲があった時代は、はっきり言えないから、全部、掛詞に包んだ。	It's something like an old Hollywood script. In the era when censorship existed, since they couldn't say things outright, they wrapped everything in double entendre.
+51	Nano	たとえば、「なんで君を満足させるために、このガラクタを全部ハンプしなきゃいけないの？」	For example: "Why must I hump all these stupid objects just to please you?"
+52	伊達	ハンプ。	Hump.
+53	Nano	荷物を背負って運ぶ、って意味と、あっちの意味があるっす。で、すぐ「運ぶって意味よ、そっちじゃなくて」って自分で言い直す。	It means hauling stuff, and it also means... that. Then she immediately corrects herself: "I mean hump as in carrying stuff, not that kind."
+54	伊達	言い直すってことは、前の文が、両方に取れないといけない。	For the correction to work, the sentence before it has to be readable both ways.
+55	Nano	ふつうに「運ぶ」って訳すと、言い直しが意味不明になるんすよ。	Translate it plainly as "carry" (hakobu), and the correction makes no sense.
+56	伊達	こういう行を、まず Gemma に拾わせた。	First, we had Gemma flag lines like this.
+57	Nano	271 行に印が付いたっす。でも抜き出して見たら、本物は 6 割くらい。言葉遊びがないと成り立たない行に絞ると、108 行。	271 lines got flagged. But when we pulled them out, only about 60% were real. Narrowed down to lines that don't work without the wordplay: 108 lines.
+58	伊達	その 108 行に、訳の候補を 3 つずつ出させた。日本語の掛詞を使う案、含みを別の言葉に移す案、ほぼ直訳の案。	For those 108 lines, we had it write three candidates each: one using a Japanese double entendre, one that moves the innuendo to other words, and one that's nearly literal.
+59	Nano	で、結局、候補は人が選んだっす。制作者が最初の 16 行を選んで、残りはその温度感に合わせて、Claude に。	In the end, people chose. The creator picked the first 16 lines, and Claude picked the rest, matching that feel.
+60	伊達	コツはね、あからさますぎないほうが、エロいんだよ。	Here's the trick: it's sexier when it isn't too obvious.
+61	Nano	名言っすね。	Words to live by.
+62	伊達	いくつか見せようか。ハンプの行は、Gemma の候補に、抱える、と、抱く、で受ける案があった。	Let me show a few. For the hump line, Gemma suggested playing on kakaeru (to carry in your arms) and daku (to hold... or to sleep with).
+63	Nano	抱える、と、抱く！　同じ字が入ってるっす。	Kakaeru and daku! They share the same kanji!
+64	伊達	いい案。でも選んだのは、こっち。「なんで君のために、こんな荷物を全部運ばなきゃならないの？　……あ、運ぶって、ただの運搬のことよ。変な想像しないでね」。	Good idea. But what I chose was this one: "Why do I have to carry all this luggage for you? ...Ah, 'carry' just means transporting it. Don't get weird ideas."
+65	Nano	あれ、運ぶには裏の意味、ないっすよね。	Wait, hakobu (to carry) doesn't have a hidden meaning, does it?
+66	伊達	ないよ。言い直しのほうに、含みを移したの。「変な想像しないで」と言われたら、するでしょ。	Nope. I moved the innuendo into the correction. If someone tells you "don't get weird ideas," you will.
+67	Nano	しちゃうっす。	I totally do.
+68	Nano	次。神殿の中で、インセスト、近親相姦って言っちゃって、インセンス、お香の間違いだった、ってセリフ。	Next: in a temple she says "incest" when she meant "incense."
+69	伊達	英語は音が似てるけど、日本語だと全然似てない。だから、似た音の組を探す。	In English the two sound alike, but in Japanese the words are nothing alike. So I looked for a similar-sounding pair.
+70	伊達	「どうして神殿の中って、いつも、せいこうの匂いがするのかしら」。で、次の行で、「今、せいこうって言った？　せんこうよ、せんこう」。	"Why do temples always smell of seikou (sex)?" And in the next line: "Did I say seikou? I meant senkou — incense sticks."
+71	Nano	せいこうと、せんこう！	Seikou and senkou!
+72	伊達	アンダーカバー、潜入、と、アンダーザカバーズ、布団の中、の掛詞は、「私、潜り込むのって大好きなの。……お布団の中に、ね」。	For undercover (a secret mission) vs. under the covers (in bed): "I just love slipping in... under the covers, that is."
+73	Nano	潜入も、潜り込む。うまいっす。	Sen'nyuu (infiltration) and moguri-komu (slipping in). Nice one.
+74	伊達	こういうのはね、言葉をずらすんだよ。英語と同じ場所に掛詞がなくても、文のどこかに含みを持たせればいい。	The trick is to shift the words. Even if Japanese has no pun in the same spot as the English, put the innuendo somewhere in the sentence.
+75	Nano	LLM の候補でも、当たりはあったっす。「特権を全部取り上げる」を、「全部おあずけ」にしたのは、Gemma。	Some of the LLM's candidates were hits, too. Gemma turned "I will be stopping all privileges" into "zenbu oazuke" — "no treats for you."
+76	伊達	あれはいいね。英語の、分かるでしょ？　ってニュアンスが、おあずけの一言に入ってる。	That one's good. The English "if you know what I mean" is packed into that single word, oazuke.
+77	Nano	最後に、ソフィアの文字列を全部、1,564 件、訳し直したっす。	Finally, I retranslated all of Sofia's strings—1,564 entries in total.
+78	伊達	いつもの翻訳の道具と同じ形で、プロキシに流した。25 分ほど。人が選んだ掛詞の行は、そのまま返す。	We ran it through the proxy, the same way as the usual translation tool. About 25 minutes. The double-entendre lines that people chose are returned as-is.
+79	Nano	男言葉は、前の訳の 179 行から、4 行。	Masculine speech went from 179 lines in the previous translation to 4.
+80	伊達	4 行のうち 3 行は、話し手を調べるプログラムのバグだった。直して、0 行。	Three out of the four lines were bugs in the program that checks the speaker. Fixed, 0 lines.
+81	Nano	残りの 1 行は、何度やり直させても「貴様」が抜けなかったんで、人が直したっす。	The last one kept the rude "kisama" (you bastard) no matter how many retries, so a person fixed it.
+82	伊達	ただ、課題もある。「私は」を省けって言ってるのに、かえって増えた。86 行から 119 行。	There's a catch, though. We told it to drop "watashi wa" (I), and it used it more: from 86 lines to 119.
+83	Nano	日本語っぽくしろって言われても、ついつい主語を付けちゃう。真面目なんすね、Gemma。	Even when told to sound natural in Japanese, it can't help adding a subject. Gemma's such a diligent kid.
+84	伊達	それと、使うときの注意。翻訳の道具の側で、辞書の完全一致を先に当てると、男言葉の公式訳がそのまま入って、ここまで来ない。	Also, a warning: if the translation tool applies exact dictionary matches first, the masculine official translation goes straight in and never reaches the proxy.
+85	Nano	セリフの多い MOD では、辞書を当てずに、全部プロキシに回すっす。	In mods with lots of dialogue, I don't match against the dictionary—I route everything through the proxy.
+86	伊達	ところで新人くん。これ全部、クラウドの LLM でやったら、いくらかかるの？	By the way, rookie—how much would it cost if you did all this with a cloud-based LLM?
+87	Nano	数えてみたっす。Gemma に送った文と返ってきた文を、全部作り直して、トークンを数えました。	I counted them. I recreated all the sentences I sent to Gemma and those that came back, and then counted the tokens.
+88	Nano	送ったのが、225 万トークン。返ってきたのが、11 万トークン。	The amount sent was 2.25 million tokens. The amount returned was 110,000 tokens.
+89	伊達	送るほうが、ずっと多いんだね。	The amount sent is way higher, huh.
+90	Nano	訳すのは一行でも、用語集と例文と、前とあとのセリフを毎回付けるんで。訳し直しだと、1 回あたり 1,150 くらいっす。	Even if it's just one line to translate, I attach a glossary, example sentences, and the lines before and after each time. For retranslation, it's around 1,150 per instance.
+91	Nano	Claude の料金で計算すると、Opus 5.5 で 11 ドルちょっと。Sonnet 5.5 で 6 ドル弱。Haiku 5.5 なら 30 セント弱。	If calculated using Claude's rates, it's just over $11 for Opus 5.5, a little less than $6 for Sonnet 5.5, and a little less than 30 cents for Haiku 5.5.
+92	伊達	案外、安いね。	Surprisingly, it's cheap.
+93	Nano	ただ、トークンの数え方はモデルごとに違うんで、そのまま同じにはならないっす。うまくいくまでやり直した分も入ってないし。	However, the way tokens are counted varies from model to model, so it won't exactly match. It also doesn't include the reworkings done until it worked out.
+94	伊達	手元なら、何度やり直しても電気代だけ。気兼ねなく試せるのが、ローカルのいいところだね。	If I'm working on my own setup, no matter how many times I redo it, the only cost is the electricity bill. Being able to test without any worries is what's great about running locally, right?
+95	伊達	ただ、お金だけの話じゃないんだよ。翻訳は、速さも大事。	But it's not just a matter of money. Speed is also important when it comes to translation.
+96	Nano	ソフィアの文字列は、真ん中の長さで 76 文字。200 文字を超えるのは、1,564 件のうち 1 件だけっす。	Sofia's string is 76 characters in length at the midpoint. Only one out of 1,564 cases exceeds 200 characters.
+97	伊達	翻訳の道具は、こういう短い文を一つずつ送って、返ってくるのを待つ。その行ったり来たりが、ソフィアだけで千四百回くらいある。	The translation tool sends such short sentences one by one and waits for the responses. That back-and-forth happens about 1,400 times just with Sofia.
+98	Nano	短い文だと、ローカルのほうが速いんすよ。制作者が前に測ったら、100 文字以内の 50 件で、この PC の RTX 4070 は 1 件 0.3 秒。	With short sentences, the local setup is faster. When the creator measured earlier, for 50 cases with 100 characters or fewer, this PC's RTX 4070 took 0.3 seconds per case.
+99	Nano	クラウドは、Cloudflare で 1.0 秒、Gemini 3.5 Flash-Lite で 1.2 秒。どっちも、モデルは Gemma 12B とは違うっすけど。	Cloud is 1.0 second with Cloudflare, and 1.2 seconds with Gemini 3.5 Flash-Lite. With either one, though, the model is different from Gemma 12B.
+100	伊達	一往復ごとの待ち時間が、積み重なるんだね。	The waiting time for each round trip just keeps piling up, huh.
+101	Nano	逆に、2,700 文字くらいの長い文だと、Flash-Lite が 4 秒、ローカルは 8 秒。長いのはクラウドのほうが速いっす。	Conversely, for a long text of around 2,700 characters, Flash-Lite takes 4 seconds and the local setup takes 8 seconds. For longer texts, the cloud is faster.
+102	伊達	短いセリフは手元で、長い文はクラウドで。使い分けだね。	Short lines on local hardware, long texts on the cloud. It's about knowing when to use which.
+103	伊達	まとめ。誰のセリフかは、プログラムで調べる。LLM に推測させない。	Summary: We check which character's lines they are using a program. We don't let the LLM make guesses.
+104	Nano	話し手がわかれば、口ぶりは LLM が合わせてくれる。女性なのに俺、は、ゼロになったっす。	If you know who's speaking, the LLM will match the tone of voice. Even though it's a woman, "ore" has dropped to zero.
+105	伊達	掛詞は、人が決める。LLM は、拾うのと、候補を出すのまで。	The double entendre is decided by humans. The LLM only handles picking it up and generating candidates.
+106	Nano	伊達さんの仕事は、まだなくならないっすね。	Mr. Date's work still won't disappear, huh.
+107	伊達	そうだといいけどね。	I hope so.
+108	Nano	動画はここまでっす。それじゃ、また次回！	That's all for this video. See you next time!
