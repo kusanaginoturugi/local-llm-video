@@ -88,4 +88,11 @@
   - 音声認識 6 台の計測とラリーの組み立ては `voice/asr_bench/notes.md`・`voice/asr_bench/rally.md`。6 台の声は Irodori-TTS v5 Small で作った
   - サムネイルは YouTube の A/B テストで 3 枚（めたん・つむぎ・前の型）を比べている
 
+- 第13弾：OCR 頂上決戦・国会図書館 vs 0.8B の新星（`episodes/ep13/`）
+  - 動画: https://youtu.be/B6GuSOY0q80
+  - 台本: https://claude.ai/artifact/6LKAoHfiqPA7AmAPsA53zU
+  - NDLOCR-Lite 2.0 と Stockmark-OCR の 3 試合（一寸法師・自炊本・情報通信白書）の計測と判断は `episodes/ep13/notes.md`。採点は `episodes/ep13/demo/score.py`
+  - Stockmark-OCR は bookscan-epub のパ／バの判定に 3 人目の読み手として入れた
+  - サムネイルは YouTube の A/B テストで 3 枚（めたん・つむぎ・前の型）を比べている
+
 第1〜3弾の制作には Claude Code、画面の撮影には Claude in Chrome を使用しました。第4弾の台本・記事・検証・動画の組み立てには Codex GPT-6-Sol、第5・6弾には Claude Code（Claude Opus 5.5）、第8弾の環境構築・Web デモ・台本・演出・動画の組み立てには Gemini（Antigravity）を使用しました。
