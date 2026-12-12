@@ -3,9 +3,9 @@ no	speaker	style	intonation	speed	gap	motion	react	sound	yomi	kana	memo
 2	つむぎ						exp_1				
 3	めたん				0.3	jump	exp_laugh2+mtnBody_point				
 4	ずんだもん						pose_Jaw+mtnBody_think				
-5	めたん						exp_1+mtnBody_point				
+5	めたん						exp_1+mtnBody_point			ソオ'、ダ'イ/ゴ'ダンカラ、セエサ_クシャノ'/ホ'ンワ/ズット'、コッカイトショ'カンノ/エヌディイエ'ル/オオシイア'アル/ラ'イトデ/ヨンデ'ル、イッテ'/ミ'レバ、オ'オジャネ	
 6	めたん						exp_laugh+mtnBody_point		日本の=にほんの		
-7	めたん						exp_laugh2+mtnBody_point				
+7	めたん						exp_laugh2+mtnBody_point			セン_シュショ'オカイ、アカコ'オナア、オ'オジャ/エヌディイエ'ル/オオシイア'アル/ラ'イト、キョ'オワ/サイシンノ'/ニ'イテン/ゼ'ロデ/デテ'/モラウ'ワ	
 8	めたん						exp_1		行を=ぎょうを		
 9	つむぎ						exp_laugh				
 10	めたん						exp_sad				
@@ -21,27 +21,27 @@ no	speaker	style	intonation	speed	gap	motion	react	sound	yomi	kana	memo
 20	ずんだもん						pose_cross				
 21	めたん						exp_1				
 22	めたん						exp_1				
-23	めたん						exp_1+mtnBody_point				
+23	めたん						exp_1+mtnBody_point			ケッカ'、アオゾラブ'ンコト/チガウ'/トコロワ'、エヌディイエ'ル/オオシイア'アルガ/ゴヒャク'/キュ'ウジュウ/ナナカ'ショ、ス'トックマアクワ/キュ'ウヒャク/ゴジュウ'/ニカ'ショ	
 24	つむぎ				0.2		exp_surprise				
 25	めたん						exp_angry				
 26	めたん						exp_1+mtnBody_point				
 27	ずんだもん				0.2	shake	exp_surprise2+mtnBody_tremble				
 28	つむぎ				0.2		exp_laugh2				
-29	めたん						exp_1+mtnBody_point		樣=さま		
+29	めたん						exp_1+mtnBody_point		樣=さま	ソレカラ'、キュウ'ジ、ゲ'ンポンノ、キ'、ヤ'、サマ'、ミ'タイナ/キュウ'ジノ/カンジオ'、エヌディイエ'ル/オオシイア'アルワ/キュ'ウジュウ/キュウパアセ'ント/ソノ'/ママ'/カ'イタ	
 30	めたん						exp_sad				
 31	つむぎ						exp_angry2				
 32	めたん						exp_sad3+mtnFace_sad				
 33	ずんだもん						exp_surprise2				
-34	めたん				0.4	jump	exp_laugh2+mtnBody_laugh				
+34	めたん				0.4	jump	exp_laugh2+mtnBody_laugh			ダイイ_チシ'アイワ、エヌディイエ'ル/オオシイア'アルノ/アッショオ'、オ'オジャ、ホ'オムデ/カンロクノ'/ボオエエ'	
 35	めたん				0.4		exp_1+mtnBody_point				
 36	めたん						exp_1				
 37	めたん						exp_1				
 38	つむぎ						exp_1				
-39	めたん						exp_1+mtnBody_point				
+39	めたん						exp_1+mtnBody_point			ケッカ'、ズレ'タ/ジ'ワ、エヌディイエ'ル/オオシイア'アルガ/サ'ンジュウ/ヨン'ジ、ス'トックマアクガ/ニ'ジュウ/イチ'ジ	
 40	ずんだもん						exp_laugh+mtnBody_laugh				
 41	めたん						exp_1		行は=ぎょうは		
 42	つむぎ				0.2		exp_surprise				
-43	めたん						exp_1+mtnBody_point				
+43	めたん						exp_1+mtnBody_point			_シカ'モ、アヤマリ'ノ/ナカ'ミガ/ゼンゼン'/チガウ'、エヌディイエ'ル/オオシイア'アルワ、ミ'/マチガ'イ、コオザ'、ノ'、_クチ'、オ'/カタカ'ナノ、ロ'、ニ'/_シタ'リ、ラ'ンプ、オ'、ラ'ンブ、ニ'/_シタ'リ	
 44	ずんだもん						exp_sad2				
 45	めたん						exp_1+mtnBody_point				
 46	つむぎ						exp_1				
@@ -55,9 +55,9 @@ no	speaker	style	intonation	speed	gap	motion	react	sound	yomi	kana	memo
 54	めたん						exp_1				
 55	めたん						exp_laugh				
 56	ずんだもん						exp_laugh				
-57	めたん						exp_1+mtnBody_point				
+57	めたん						exp_1+mtnBody_point			ケッカ'、ニマ'ン/ゴセン'ジノ/ウチ'、エヌディイエ'ル/オオシイア'アルワ/サ'ンビャク/ニ'ジュウ/ゴ'ジ/ズレ'タ、ス'トックマアクワ、ニ'ジュウ/ナナ'ジ	
 58	つむぎ				0.2	shake	exp_surprise2				
-59	めたん						exp_sad				
+59	めたん						exp_sad			エヌディイエ'ル/オオシイア'アルワ、エエジガ'/ニガテ'、アイオオ'ティイ、ノ'/チイサ'イ/オ'オ/オ'/オオキ'イ/オ'オ/ニ'/_シタ'リ、ユウアアルエ'ルオ/クズ_シタ'リ	
 60	ずんだもん						exp_laugh2		wwww=だぶりゅーよっつ		
 61	めたん						exp_laugh+mtnBody_point		関議=かんぎ		
 62	めたん						exp_1				
@@ -75,31 +75,31 @@ no	speaker	style	intonation	speed	gap	motion	react	sound	yomi	kana	memo
 74	ずんだもん						exp_smile				
 75	つむぎ						exp_laugh3				
 76	めたん				0.4		exp_laugh2+mtnBody_laugh				
-77	めたん				0.5		exp_1+mtnBody_point				
+77	めたん				0.5		exp_1+mtnBody_point			ハンテエ'、ダイイ_チシ'アイワ/エヌディイエ'ル/オオシイア'アル、ダイニシ'アイト/ダイサンシ'アイワ/ス'トックマアク	
 78	めたん				0.3	jump	exp_laugh2+mtnBody_point				
 79	ずんだもん					jump	exp_laugh+mtnBody_laugh				
 80	つむぎ						exp_1				
 81	めたん				0.6		exp_sad3				
 82	ずんだもん				0.2		exp_surprise		勝った=かった		
 83	めたん						exp_1		行に=ぎょうに		
-84	めたん						exp_1+mtnBody_point				
+84	めたん						exp_1+mtnBody_point			ダ'カラ、イチギョウゴトノ'/ザヒョオガ'/イル'、エヌディイエ'ル/オオシイア'アルワ/イチギョウズ'ツ/ダ'_スケド、ス'トックマアクガ/ダ'ス/ノワ'、ダンラクノ'/ワクダケ'	
 85	つむぎ						exp_1		行に=ぎょうに		
 86	めたん						exp_1				
 87	めたん				0.3		exp_wink				
 88	ずんだもん				0.4		exp_sad3				
 89	つむぎ						exp_laugh2				
-90	めたん				0.5		exp_laugh+mtnBody_point				
+90	めたん				0.5		exp_laugh+mtnBody_point			デ'モ、_ツカイミチワ'/ア'ルノ、エヌディイエ'ル/オオシイア'アルノ/ジャ_クテ'ン、オボエテ'ル？	
 91	ずんだもん						exp_laugh				
-92	めたん						exp_1				
+92	めたん						exp_1			ソオ'、セエサ_クシャノ'/パイプラ'インワ、エヌディイエ'ル/オオシイア'アルト、モ'オ/_ヒト'ツノ/オオシイア'アルノ/ヨ'ミトクデ/ヨ'ンデ、パ'ト/バ'ガ/アヤシイ'/トコロオ'、エ'ル/エルエ'ムニ/ハンテエ'/サセテ'ル	
 93	めたん						exp_1+mtnBody_point				
-94	めたん						exp_1				
+94	めたん						exp_1			キメル'/ノワ'、ス'トックマアクジャナイ、エヌディイエ'ル/オオシイア'アルガ/ガゾオオ'/コマカ'_クキッテ/ヨミナオ'_シテ、ソレデ'モ/キマラナケレ'バ/エ'ル/エルエ'ム、サ'イゴワ/_ヒト'	
 95	つむぎ						exp_laugh				
 96	めたん						exp_laugh2+mtnBody_point				
 97	めたん						exp_1				
 98	ずんだもん				0.2	shake	exp_laugh2				
 99	めたん						exp_laugh				
 100	つむぎ						exp_laugh3				
-101	めたん						exp_1				
+101	めたん						exp_1			チナミニ'、エヌディイエ'ル/オオシイア'アルガ/パ'ト/バ'オ/ミオトス'/リユウモ'、ダイタイ'/ワカ'ッタノ	
 102	めたん						exp_1+mtnBody_point				
 103	めたん						exp_laugh				
 104	ずんだもん						pose_cross				
@@ -107,8 +107,8 @@ no	speaker	style	intonation	speed	gap	motion	react	sound	yomi	kana	memo
 106	めたん				0.5		exp_1+mtnBody_point				
 107	めたん						exp_1				
 108	つむぎ						exp_1				
-109	めたん						exp_1				
-110	めたん						exp_laugh+mtnBody_point				
+109	めたん						exp_1			エヌディイエ'ル/オオシイア'アル/ラ'イトワ、ジ'ノ/カタチ'ドオリニ/ヨ'ンデ、ザヒョオモ'/ダ'ス、パ'ト/バダケワ'、タ_スケ'ガ/イル'	
+110	めたん						exp_laugh+mtnBody_point			ド'ッチガ/イ'イカワ、ナ'ニオ/ヨ'ムカ/シダイ'、カイシャノ'/ショルイオ'/ピイディイエフゴト'/エ'ル/エルエ'ムニ/ヨマセ'ルナラ、ダンラクモ'/ズモ'/セ'エリ/_シテ'/カエシ'テ/クレル'/ス'トックマアク、コマカ'イ/ジ'ノ/チガイモ'、ソコデワ'/コマラ'ナイ、ゲンポン'ドオリノ/ジ'デ/ホ'ンオ/ノコ_シタ'イナラ、エヌディイエ'ル/オオシイア'アル	
 111	ずんだもん				0.6		exp_laugh+mtnBody_laugh				
 112	つむぎ						exp_laugh3				
 113	ずんだもん				0.4		exp_sad3				
