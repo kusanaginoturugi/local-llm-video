@@ -32,7 +32,7 @@ CHARAS = {1: ("haas", "🏮"), 2: ("kanaria", "🧮"), 3: ("nano", "🔰"), 4: (
           7: ("date", "🎬")}  # 7 は第14弾の吹替翻訳家（ASR ではない）
 
 
-PICKS = {"haas": 2, "kanaria": 4, "nano": 4, "whisper": 2, "parakeet": 3, "qwen": 1}  # 制作者が選んだ声の候補（2026-12-11）
+PICKS = {"haas": 2, "kanaria": 4, "nano": 4, "whisper": 2, "parakeet": 3, "qwen": 1, "date": 2}  # 制作者が選んだ声の候補（2026-12-11）
 
 
 def ref_wav(key):
