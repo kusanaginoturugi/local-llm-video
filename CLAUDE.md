@@ -68,6 +68,7 @@ python3 video/make_thumbnail.py
 python3 video/translate_srt.py             # 英訳（LLM_URL の llama-server）。--srt で TSV から SRT だけ
 python3 video/review_en.py                 # 英訳の怪しい行を挙げさせる（agy）
 python3 video/publish_check.py             # NG が残っていたら公開しない
+sh video/check_captions.sh                 # 公開した全回の再生ページに、手で入れた字幕（日本語・英語）が出ているか
 EPISODE=ep10 python3 video/render.py       # 前の回を作り直す
 ```
 
@@ -170,6 +171,8 @@ YouTube は大きい動画を下げるが、小さい動画は上げない。第
   タイトルと概要欄は `ytcp-uploads-dialog #textbox[contenteditable]` の 1 つ目・2 つ目に ClipboardEvent の paste で入れる（概要欄は末尾に改行が 1 つ増えるだけで、ほかは同じになる）。
   サムネイルの A/B テストは「サムネイル」の「A/B テスト」で 3 枠に file_upload →「テストを設定」。日本語字幕は「動画の要素」の「字幕」から（言語は動画の言語の日本語）、
   英語字幕は別のタブで `/video/<ID>/translations` から上と同じ手順で入れる（下書きのうちでも入る）。
+- 字幕はファイルを入れただけだと下書きのまま。字幕の編集画面の「公開」まで押す。動画を公開したあと `sh video/check_captions.sh` で、再生ページに `.ja`（と `.en` か `.en-US`）が出ているかを見る。
+  第11弾は日本語字幕の入れ忘れに 2026-12-13 まで気づかなかった。
 
 ## 落とし穴
 
