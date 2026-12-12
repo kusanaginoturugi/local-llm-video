@@ -1,1 +1,5 @@
-surface	reading
+surface	reading	annotate
+MOD	モッド	yes
+xTranslator	エックストランスレーター	yes
+Claude	クロード	yes
+Opus	オーパス	yes
