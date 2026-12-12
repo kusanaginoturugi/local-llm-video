@@ -15,6 +15,7 @@ COMMON = 'Anime illustration, character portrait for a video, upper body, facing
 STYLE = ' Clean line art, soft cel shading.'
 # 1 回目（2026-12-12）は Nano が「清潔感はあるが整いすぎ」、伊達さんが「伊達男すぎる、裏方にしてはかっこよすぎる」（制作者）。
 # Nano は普通の新人らしく少し崩し、伊達さんは翻訳の裏方らしく地味にした。
+# 耳にかけた鉛筆は外した（眼鏡の人はやらない、制作者）。決めた絵（3 回目の seed 3）の鉛筆は make_cast.py で消している。
 # 2 回目は伊達さんが 4 枚ともウインク（sly knowing smile のせい）で、髪も若く見えたので、両目を開けて白髪を増やした
 PROMPTS = {
     'nano': 'An ordinary, friendly young Japanese man in his early twenties, a new office employee who grew up abroad. '
@@ -24,7 +25,7 @@ PROMPTS = {
     'date': 'A modest, good-humored Japanese man in his late fifties, a behind-the-scenes translator who has written Japanese dubbing scripts '
             'for old Hollywood films for decades. Short, slightly unkempt hair that is mostly white with some gray, a little stubble, reading glasses pushed up on his forehead, '
             'both eyes open, a calm, slight smile with closed mouth, laugh lines around the eyes. A worn beige cardigan over a plain collared shirt, '
-            'no tie, a pencil behind his ear, holding a thick dog-eared script.',
+            'no tie, holding a thick dog-eared script.',
 }
 
 ap = argparse.ArgumentParser()

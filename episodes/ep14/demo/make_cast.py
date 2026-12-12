@@ -17,7 +17,9 @@ SETUP = {
     # 伊達さんの口は out/faces2/（年配の男性の口として作り直した、faces.py の MAN_MOUTH）の seed 3。
     # ひげの濃さを 3 つの口でそろえるため、閉じた口（mouth0）も差分から貼る。元の絵の口は使わない
     'date': {'dir': 'faces2', 'mouth0': 'closed_s3', 'mouth1': 'half_s3', 'mouth2': 'open_s3', 'blink': 'blink_s1',
-             'mouth': (420, 560, 260, 190), 'eyes': (420, 400, 330, 130), 'face': (250, 250, 580, 600)},
+             'mouth': (420, 560, 260, 190),
+             # 耳にかけた鉛筆は要らない（眼鏡の人はやらない、制作者 2026-12-12）。klein で消した絵（faces2/date_nopencil_s1）の耳のまわりを貼る
+             'fix': [('nopencil_s1', (615, 390, 140, 180))], 'eyes': (420, 400, 330, 130), 'face': (250, 250, 580, 600)},
     'nano': {'mouth1': 'half_s1', 'mouth2': 'open_s1', 'blink': 'blink_s1',
              'mouth': (415, 412, 140, 90), 'eyes': (412, 305, 340, 150), 'face': (270, 150, 560, 480)},
 }
@@ -49,6 +51,10 @@ def patch(base, var, face, region):
 
 for who, s in SETUP.items():
     base = Image.open(os.path.join(CAST, f'{who}.png')).convert('RGB')
+    for name, region in s.get('fix', []):  # 元の絵の直し（伊達さんの耳の鉛筆を消す）
+        var = Image.open(os.path.join(HERE, 'out', s['dir'], f'{who}_{name}.png')).convert('RGB').resize(base.size)
+        base, shift = patch(base, var, s['face'], region)
+        print(who, 'fix', name, 'shift', shift)
     keys = [('mouth1', 'mouth'), ('mouth2', 'mouth'), ('blink', 'eyes')]
     if 'mouth0' in s:  # 閉じた口も差分に替え、それをほかの絵の土台にする
         var = Image.open(os.path.join(HERE, 'out', s['dir'], f"{who}_{s['mouth0']}.png")).convert('RGB').resize(base.size)
