@@ -1,5 +1,5 @@
 no	speaker	ja	en
-1	めたん	『ローカル LLM で遊ぼう』第13弾。始めるよ。	"Episode 13 of ""Let's Play with Local LLMs"". Let's get started."
+1	めたん	『ローカル LLM で遊ぼう』第13弾。始めるよ。	Episode 13 of "Let's Play with Local LLMs". Let's get started.
 2	つむぎ	めたん先輩、今日なんか気合い入ってない？	Metan-senpai, aren't you feeling all fired up today or something?
 3	めたん	今日は試合なの。題して、OCR 頂上決戦。	Today is a match. Titled: OCR Title Match.
 4	ずんだもん	OCR って、第5弾の、本の写真から文字を読むやつなのだ。	OCR is the thing from Episode 5 that reads characters from book photos.
@@ -16,7 +16,7 @@ no	speaker	ja	en
 15	めたん	ただ、LLM だから、ときどき作文するの。見たまんまじゃなくて、もっともらしい文に直して書いちゃう。	But since it's an LLM, it sometimes makes things up. Instead of writing exactly what it sees, it rewrites things into plausible sentences.
 16	つむぎ	OCR が作文したら、だめじゃん。	If OCR makes things up, that's not cool, right?
 17	めたん	そこが今日の見どころ。試合は 3 つ。王者のホーム、中立の土俵、挑戦者のホーム。	That's what makes today's show worth watching. There are three matches: the champion's home venue, a neutral ring, and the challenger's home venue.
-18	めたん	第1試合は、王者のホーム。第5弾の、江戸川乱歩『一寸法師』。昭和10年の本。	"The first match is at the champion's home: Edogawa Rampo's ""Issun-boshi"" from Episode 5. A book from 1935."
+18	めたん	第1試合は、王者のホーム。第5弾の、江戸川乱歩『一寸法師』。昭和10年の本。	The first match is at the champion's home: Edogawa Rampo's "Issun-boshi" from Episode 5. A book from 1935.
 19	めたん	国会図書館の写真で、字は旧字に旧かな。国会図書館の OCR からすれば、毎日読んでるような本ね。	In a photo from the National Diet Library, the characters use old-style kanji and old kana spelling. From the perspective of the National Diet Library's OCR, this is a book you'd read every day.
 20	ずんだもん	いきなり王者に有利なのだ。	It suddenly becomes advantageous for the champion.
 21	めたん	答え合わせは、第5弾と同じ。青空文庫と一字ずつ並べて、違うところを数える。	We check the answers the same way as in Episode 5: line it up with Aozora Bunko character by character, and count the differences.
@@ -24,10 +24,10 @@ no	speaker	ja	en
 23	めたん	結果。青空文庫と違うところは、NDLOCR が 597 か所。Stockmark は 952 か所。	Result. The number of differences from Aozora Bunko is 597 for NDLOCR, and 952 for Stockmark.
 24	つむぎ	得する比べ方で、負けてんの？	You're losing with this advantageous way of comparing?
 25	めたん	そう。中を見ると、Stockmark は、原本にない文を、あちこちに足してたの。いちばんひどいのは、これ。	Right. When I looked inside, Stockmark had added sentences that weren't in the original text here and there. The worst one is this.
-26	めたん	ページの上の、ページ番号の「15」。Stockmark は、ここに「第百五章」って書いた。	"At the top of the page, the page number ""15"". Stockmark wrote ""Chapter One Hundred and Five"" here."
+26	めたん	ページの上の、ページ番号の「15」。Stockmark は、ここに「第百五章」って書いた。	At the top of the page, the page number "15". Stockmark wrote "Chapter One Hundred and Five" here.
 27	ずんだもん	十五ページが、百五章になったのだ！	Page 15 has become Chapter 105!
 28	つむぎ	百五章って、盛りすぎ。	Chapter 105? That's way overdoing it.
-29	めたん	それから、旧字。原本の「氣」や「樣」みたいな旧字の漢字を、NDLOCR は 99% そのまま書いた。	"Then, old-style kanji. NDLOCR wrote 99% of the old-style kanji characters like ""ki"" and ""sama"" from the original text exactly as they were."
+29	めたん	それから、旧字。原本の「氣」や「樣」みたいな旧字の漢字を、NDLOCR は 99% そのまま書いた。	Then, old-style kanji. NDLOCR wrote 99% of the old-style kanji characters like "ki" and "sama" from the original text exactly as they were.
 30	めたん	Stockmark は、9 割を新しい字に書き換えたの。	Stockmark replaced 90% of the characters with new-style kanji.
 31	つむぎ	頼んでないのに、現代語訳してるじゃん。	You're translating it into modern Japanese without me asking, aren't you?
 32	めたん	あと 2 ページで、同じ字をずーっと書き続けて、止まらなくなった。そのページの本文は、ほとんど消えたわ。	And on two other pages, it kept writing the same character over and over and couldn't stop. Most of the text on those pages vanished.
@@ -41,11 +41,11 @@ no	speaker	ja	en
 40	ずんだもん	Stockmark が勝ったのだ。	Stockmark won.
 41	めたん	でも、一字も間違えなかった行は、どっちも 200 行中 186 行。同点なの。	But for the lines where not a single character was wrong, both had 186 out of 200 lines. They're tied.
 42	つむぎ	え、接戦じゃん。	Huh, it's a close race, right?
-43	めたん	しかも、誤りの中身が全然違う。NDLOCR は、見間違い。「口座」の「口」をカタカナの「ロ」にしたり、「ランプ」を「ランブ」にしたり。	"What's more, the errors are completely different. NDLOCR misreads: it turns the kanji 口 in 口座 (bank account) into the katakana ロ, or ""ranpu"" (lamp) into ""ranbu."""
+43	めたん	しかも、誤りの中身が全然違う。NDLOCR は、見間違い。「口座」の「口」をカタカナの「ロ」にしたり、「ランプ」を「ランブ」にしたり。	What's more, the errors are completely different. NDLOCR misreads: it turns the kanji 口 in 口座 (bank account) into the katakana ロ, or "ranpu" (lamp) into "ranbu."
 44	ずんだもん	パとバ、また出たのだ。	pa and ba have appeared again.
-45	めたん	Stockmark は、10 字のうち 6 か所が書き換え。「情況」を「状況」、「素晴しい」を「素晴らしい」。	"In Stockmark, six out of ten characters have been rewritten: ""情況"" to ""状況"", and ""素晴しい"" to ""素晴らしい""."
+45	めたん	Stockmark は、10 字のうち 6 か所が書き換え。「情況」を「状況」、「素晴しい」を「素晴らしい」。	In Stockmark, six out of ten characters have been rewritten: "情況" to "状況", and "素晴しい" to "素晴らしい".
 46	つむぎ	それ、合ってるっぽくない？	Isn't that kind of right, though?
-47	めたん	合ってるっぽいのが、こわいの。原本は「情況」なのに、読んだ人は誰も気づかない。	"What's scary is that it *seems* to be correct. The original text says ""情況,"" yet not a single person who reads it notices."
+47	めたん	合ってるっぽいのが、こわいの。原本は「情況」なのに、読んだ人は誰も気づかない。	What's scary is that it *seems* to be correct. The original text says "情況," yet not a single person who reads it notices.
 48	めたん	「ロ座」なら、見ればすぐ変だってわかる。でも「状況」は、どこもおかしくない。	With ロ座, you can tell it's off at a glance. But 状況 looks perfectly normal.
 49	ずんだもん	間違いが、自然すぎるのだ。	The mistake is just too natural.
 50	めたん	判定は、字の数で Stockmark。ただし、作文の反則つき。	By the character count, the match goes to Stockmark. But with a penalty for making things up.
@@ -57,18 +57,18 @@ no	speaker	ja	en
 56	ずんだもん	完ぺきな答えがあるのだ。	There is a perfect answer.
 57	めたん	結果。2 万 5 千字のうち、NDLOCR は 325 字ずれた。Stockmark は、27 字。	Result. Out of 25,000 characters, NDLOCR was off by 325 characters. Stockmark was off by 27 characters.
 58	つむぎ	桁が違うじゃん！	That's a whole order of magnitude difference, right!
-59	めたん	NDLOCR は、英字が苦手。「IoT」の小さい o を大きい O にしたり、URL を崩したり。	"NDLOCR struggles with English characters. It turns the small ""o"" in ""IoT"" into a capital ""O,"" or messes up URLs."
+59	めたん	NDLOCR は、英字が苦手。「IoT」の小さい o を大きい O にしたり、URL を崩したり。	NDLOCR struggles with English characters. It turns the small "o" in "IoT" into a capital "O," or messes up URLs.
 60	ずんだもん	ホームページのアドレスが、wwww になってるのだ。	The web page address has become wwww.
 61	めたん	Stockmark は、ほぼ完ぺき。間違いは「閣議」を「関議」にしたのが 1 つと、URL の 1 字くらい。	Stockmark is almost perfect. Its only mistakes: turning 閣議 (Cabinet meeting) into 関議 once, and about one character in a URL.
 62	めたん	新しい文書には、直すところがないから、作文もしないの。	There's nothing to correct in a new document, so it doesn't make things up either.
 63	めたん	でも、Stockmark のいいところは、字の正確さだけじゃないの。	But the good thing about Stockmark isn't just the accuracy of the characters.
 64	めたん	この白書、PDF の中に本当の文字が入ってるって言ったでしょ。字は正しいんだけど、ふつうのツールでページごと抜き出すと、こうなる。	I told you that this White Paper has the actual characters inside the PDF, right? The characters are correct, but when you extract each page with a regular tool, this is what happens.
-65	つむぎ	え、「総総総総」って何？	"Huh, what's ""so-so-so-so""?"
-66	めたん	ページの横の、縦書きの飾り。「総務省における ICT 政策の取組状況」が崩れて、文の途中に割り込んでるの。	"The decorative vertical text on the side of the page. ""Status of ICT Policy Initiatives at the Ministry of Internal Affairs and Communications"" has gotten messed up and is cutting into the middle of the sentence."
-67	めたん	「第2章」も文の真ん中に入ってるし、図の中の「Aさん」「Bさん」も、本文にばらばらに散らばる。	"Chapter 2 is also inserted right in the middle of sentences, and ""Person A"" and ""Person B"" in the diagram are also scattered throughout the main text."
+65	つむぎ	え、「総総総総」って何？	Huh, what's "so-so-so-so"?
+66	めたん	ページの横の、縦書きの飾り。「総務省における ICT 政策の取組状況」が崩れて、文の途中に割り込んでるの。	The decorative vertical text on the side of the page. "Status of ICT Policy Initiatives at the Ministry of Internal Affairs and Communications" has gotten messed up and is cutting into the middle of the sentence.
+67	めたん	「第2章」も文の真ん中に入ってるし、図の中の「Aさん」「Bさん」も、本文にばらばらに散らばる。	Chapter 2 is also inserted right in the middle of sentences, and "Person A" and "Person B" in the diagram are also scattered throughout the main text.
 68	ずんだもん	本物の文字なのに、ぐちゃぐちゃなのだ。	Even though they're real characters, they're all messy.
 69	めたん	Stockmark は、同じページを、見出し、本文、図、ページ番号って、ブロックに分けて、読む順に並べて返すの。	Stockmark divides the same page into blocks—headings, body text, figures, and page numbers—and returns them arranged in the order of reading.
-70	めたん	段落は一続きのまま。横の飾りも、ちゃんと「総務省における ICT 政策の取組状況」って読んでた。	"The paragraphs stay in one piece. It even read the decorative text on the side correctly: ""Status of ICT Policy Initiatives at the Ministry of Internal Affairs and Communications."""
+70	めたん	段落は一続きのまま。横の飾りも、ちゃんと「総務省における ICT 政策の取組状況」って読んでた。	The paragraphs stay in one piece. It even read the decorative text on the side correctly: "Status of ICT Policy Initiatives at the Ministry of Internal Affairs and Communications."
 71	つむぎ	整理整頓までしてくれるんだ。	It even goes so far as to organize and tidy things up for me.
 72	めたん	会社には、PDF でしか残ってない書類が山ほどあるの。それを LLM に読ませて、検索したり質問に答えさせたりするとき、いちばん大事なのが、この下ごしらえ。	Companies have mountains of documents that only exist as PDFs. When you have an LLM read them to search them or answer questions, this preparation is the most important part.
 73	めたん	Stockmark は、まさにそこを狙ったモデルなのね。	So Stockmark is a model that's precisely targeting that aspect, huh.
@@ -95,7 +95,7 @@ no	speaker	ja	en
 94	めたん	決めるのは、Stockmark じゃない。NDLOCR が画像を細かく切って読み直して、それでも決まらなければ LLM。最後は人。	It's not Stockmark that makes the decision. NDLOCR splits the image into smaller parts and reads it again; if that still can't determine the result, then the LLM. In the end, it's a person.
 95	つむぎ	作文する子には、意見だけ言わせるってことね。	So the one that makes things up only gets to give its opinion, huh?
 96	めたん	これで、もう完成してた本から、パとバの間違いが 32 か所見つかったの。	So, we've found 32 instances of pa and ba errors in books that were already complete.
-97	めたん	「ぽつん」が「ぼつん」、「バター」が「パター」、「ぱらぱら」が「ばらばら」。	"potsun becomes ""botsun,"" ""butter"" becomes ""patā,"" and ""parapara"" becomes ""barabara."""
+97	めたん	「ぽつん」が「ぼつん」、「バター」が「パター」、「ぱらぱら」が「ばらばら」。	potsun becomes "botsun," "butter" becomes "patā," and "parapara" becomes "barabara."
 98	ずんだもん	ゴルフになってるのだ。	It has turned into golf.
 99	めたん	今は、この新しい流れで、制作者の本を全部、作り直してるところ。	Right now, with this new approach, I'm in the process of redoing all of the creator's books.
 100	つむぎ	王者と挑戦者のタッグってわけ。	So, it's a tag team of the champion and the challenger.
