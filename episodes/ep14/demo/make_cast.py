@@ -4,7 +4,7 @@
 元の立ち絵（cast/<who>.png、Z-Image-Turbo）に、FLUX.2 klein で作った差分（out/faces/）の口のまわりと目のまわりだけを貼る。
 差分は顔の位置が数ピクセルずれるので、貼る前に顔の部分で位置を合わせる。差分を丸ごと使うと顔が揺れて見える。
 
-  python3 episodes/ep14/demo/make_cast.py   # → cast/<who>_mouth0.png（閉じ。差分から貼るときだけ）・_mouth1.png（半開き）・_mouth2.png（開き）・_blink.png、out/faces/<who>_cast.png（確認用）
+  python3 episodes/ep14/demo/make_cast.py   # → cast/<who>_mouth0.png（閉じ。差分から貼るときだけ）・_mouth1.png（半開き）・_mouth2.png（開き）・_blink.png・_mouth1_blink.png・_mouth2_blink.png、out/faces/<who>_cast.png（確認用）
 """
 import os
 import numpy as np
@@ -69,6 +69,12 @@ for who, s in SETUP.items():
         im.save(os.path.join(CAST, f'{who}_{key}.png'))
         made.append(im)
         print(who, key, s[key], 'shift', shift)
+    # しゃべりながらのまばたき用に、半開き・開きの口に、目を閉じた目を貼った絵も作る（_mouth1_blink・_mouth2_blink）
+    var = Image.open(os.path.join(FACES, f"{who}_{s['blink']}.png")).convert('RGB').resize(base.size)
+    for i in (1, 2):
+        im, _ = patch(made[i], var, s['face'], s['eyes'])
+        im.save(os.path.join(CAST, f'{who}_mouth{i}_blink.png'))
+        made.append(im)
     x0, y0, x1, y1 = s['face']
     crops = [m.crop((x0 - 40, y0 - 40, x1 + 40, y1 + 40)) for m in made]
     w, h = crops[0].size

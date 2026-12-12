@@ -44,11 +44,16 @@ SUB_BOX = (SIDE, 828, W - SIDE, 1052)  # 字幕
 TSUMUGI_W = 210                     # 第5弾から：字幕の右に、つむぎの立つ場所を空ける
 # つむぎは第5弾から本編のレギュラー。番外編（episode.NUMBER が None）も今のシリーズと同じ
 TSUMUGI_REGULAR = episode.NUMBER is None or episode.NUMBER >= 5
+# 第14弾から：回のフォルダに cast.py があれば、いつもの 3 人の代わりに、その出演者を 1 枚の立ち絵で出す（口パクとまばたきだけ）
+CAST = episode.module("cast").CAST if os.path.exists(episode.path("cast.py")) else {}
+CAST_DIR = episode.path("cast")
+if CAST:
+    TSUMUGI_REGULAR = False
 if TSUMUGI_REGULAR:
     SUB_BOX = (SIDE, 828, W - SIDE - TSUMUGI_W, 1052)
 # 第7弾から、めたんとずんだもんは Live2D（公式ショップの坂本アヒル式）で動かす。つむぎは SD 絵のまま。
 # direction.tsv の react には、SD 絵の名前の代わりに Live2D の表情・モーションの名前を + でつないで書く（例 exp_sad+mtnFace_sad）
-LIVE2D = episode.NUMBER is None or episode.NUMBER >= 7
+LIVE2D = (episode.NUMBER is None or episode.NUMBER >= 7) and not CAST
 LIVE2D_PY = os.path.join(ROOT, ".venv-live2d", "bin", "python")
 BG = (24, 26, 33)
 PANEL = (40, 43, 54)
@@ -62,7 +67,8 @@ COLOR = {"めたん": (234, 96, 160), "ずんだもん": (110, 190, 70),
          "ケンジ": (120, 200, 140), "オレ": (180, 190, 215),
          # 第12弾の音声認識 6 台（Irodori-TTS の声）
          "Haas": (235, 120, 70), "Kanaria": (205, 170, 95), "Nano": (80, 200, 225),
-         "Whisper": (225, 85, 120), "Parakeet": (190, 220, 80), "Qwen": (175, 135, 215)}
+         "Whisper": (225, 85, 120), "Parakeet": (190, 220, 80), "Qwen": (175, 135, 215),
+         "伊達": (200, 160, 110)}  # 第14弾の吹替翻訳家
 SLUG = {"めたん": "metan", "ずんだもん": "zundamon"}
 # Live2D で動かすキャラ（第7弾と番外編から）。つむぎも坂本アヒル式の Live2D にした
 L2D_SLUG = {**SLUG, "つむぎ": "tsumugi"}
@@ -70,7 +76,8 @@ L2D_SLUG = {**SLUG, "つむぎ": "tsumugi"}
 VOICE_SLUG = {**SLUG, "パソコンのめたん": "pc_metan", "パソコンのずんだもん": "pc_zundamon",
               "ひまり": "himari", "つむぎ": "tsumugi", "お囃子": "ohayashi",
               "ミオ": "mio", "ユカ": "yuka", "ケンジ": "kenji", "オレ": "ore",
-              **{k: "asr_" + k.lower() for k in ("Haas", "Kanaria", "Nano", "Whisper", "Parakeet", "Qwen")}}
+              **{k: "asr_" + k.lower() for k in ("Haas", "Kanaria", "Nano", "Whisper", "Parakeet", "Qwen")},
+              "伊達": "date"}
 FADE = 0.4  # 章の変わり目で、見出しの前後をフェードでつなぐ秒数
 ANNOTATE_ONCE = True  # False にすると、用語が出るたびに毎回読みを添える
 BGM = os.path.join(ROOT, "assets", "bgm", "maou_loop_bgm_acoustic51.mp3")  # 魔王魂「アコースティック51」ループ版
@@ -431,6 +438,93 @@ def mouth_track(query, start):
     return track
 
 
+def amp_track(wav, start):
+    """声の大きさから、(開始秒, 終了秒, 口の開き 0-2) の列を作る（1 コマ 1 区間）。
+    Irodori の声には音素の長さがないので、Live2D と同じく音量で口を動かす（第14弾から）。
+    大きさは行の中のいちばん大きいあたり（95 パーセンタイル）からの差で決め、閉じるときだけ 1 コマ遅らせてちらつきを抑える。"""
+    import numpy as np
+    import wave
+    with wave.open(wav, "rb") as w:
+        rate = w.getframerate()
+        x = np.frombuffer(w.readframes(w.getnframes()), dtype=np.int16).astype(float)
+    hop = rate // FPS
+    n = len(x) // hop
+    if n == 0:
+        return []
+    rms = np.sqrt((x[:n * hop].reshape(n, hop) ** 2).mean(axis=1)) + 1e-6
+    db = 20 * np.log10(rms / np.percentile(rms, 95))
+    levels = [2 if d > -3 else 1 if d > -14 else 0 for d in db]  # 開き 3 割・半開き 3 割・閉じ 4 割ほど（ep14 の全行）
+    held = [max(levels[i], levels[i - 1] if i else 0) for i in range(n)]
+    return [(start + i / FPS, start + (i + 1) / FPS, lv) for i, lv in enumerate(held)]
+
+
+BLINK_SEC = 0.12  # まばたきで目を閉じている長さ
+
+
+@lru_cache(maxsize=None)
+def blink_times(name, until):
+    """まばたきの時刻。2.5〜6 秒おきに、キャラごとに決まった乱数で（作り直しても同じになる）。"""
+    import random
+    rng = random.Random(name)
+    t, out = rng.uniform(0.5, 3.0), []
+    while t < until:
+        out.append(t)
+        t += rng.uniform(2.5, 6.0)
+    return tuple(out)
+
+
+def blinking(name, t):
+    import bisect
+    times = blink_times(name, 36000.0)
+    i = bisect.bisect_right(times, t) - 1
+    return i >= 0 and t - times[i] < BLINK_SEC
+
+
+def cast_card(path, c, color):
+    """立ち絵を胸から上で切り、角を丸めた枠に入れる（絵に背景があるので、切り抜かずに窓にする）。"""
+    from PIL import ImageOps
+    im = Image.open(path).convert("RGB").crop(c.get("crop", (16, 60, 816, 860)))
+    size = SIDE - 24
+    im = im.resize((size, round(im.height * size / im.width)), Image.LANCZOS)
+    mask = Image.new("L", im.size, 0)
+    ImageDraw.Draw(mask).rounded_rectangle((0, 0, im.width - 1, im.height + 40), 28, fill=255)
+    out = Image.new("RGBA", im.size, (0, 0, 0, 0))
+    out.paste(im, (0, 0), mask)
+    ImageDraw.Draw(out).rounded_rectangle((1, 1, im.width - 2, im.height + 40), 28, outline=color + (255,), width=5)
+    return out
+
+
+def load_cast():
+    """{名前: {"frames": [閉じ, 半開き, 開き], "blink": [同じ 3 つの目を閉じた絵], "dim": [...], "dim_blink": [...]}}"""
+    chars = {}
+    for name, c in CAST.items():
+        slug = c.get("slug", c["base"])
+        paths = [os.path.join(CAST_DIR, c["base"] + ".png")] + [os.path.join(CAST_DIR, f"{slug}_mouth{i}.png") for i in (1, 2)]
+        frames = [cast_card(p, c, COLOR[name]) for p in paths]
+        # 目を閉じた絵も口の開きごとに（_blink・_mouth1_blink・_mouth2_blink）。しゃべりながらでもまばたきする
+        blink = [cast_card(os.path.join(CAST_DIR, f"{slug}_{k}blink.png"), c, COLOR[name]) for k in ("", "mouth1_", "mouth2_")]
+        chars[name] = {"frames": frames, "blink": blink, "dim": [dimmed(f) for f in frames], "dim_blink": [dimmed(f) for f in blink]}
+    return chars
+
+
+def cast_blinks(t):
+    """立ち絵の回で、いま目を閉じているキャラ（コマを使い回してよいかの判定に使う）。"""
+    return tuple(n for n in CAST if blinking(n, t))
+
+
+def draw_cast(img, line, t, chars, talking, state):
+    for name, c in CAST.items():
+        ch = chars[name]
+        speaking = talking and name == line["speaker"]
+        level = (state or speaker_state(line, t))[0] if speaking else 0
+        closed = blinking(name, t)
+        dim = talking and not speaking
+        im = ch[("dim_" if dim else "") + "blink" if closed else "dim" if dim else "frames"][level]
+        x = 12 if c["side"] == "left" else W - SIDE + 12
+        img.paste(im, (x, H - im.height), im)
+    return img
+
+
 def parse_react(speaker, react):
     """react 列を話者自身の指定と他キャラの指定（例: ずんだもん:exp_sleep）に分ける。"""
     own, extras = "", []
@@ -609,7 +703,8 @@ def load_lines():
             "tsumugi": mood,
             # 歌の行と、番外編のお囃子の行（sound 列）は、BGM を絞る
             "sing": bool(direction.get(r["no"], {}).get("sing") or direction.get(r["no"], {}).get("sound")),
-            "track": mouth_track(q, float(r["start"])),
+            "track": (amp_track(os.path.join(VOICE, f"{no:03d}_{VOICE_SLUG[r['speaker']]}.wav"), float(r["start"]))
+                      if r["speaker"] in CAST else mouth_track(q, float(r["start"]))),
         })
     annotate(lines)
     return lines
@@ -709,6 +804,8 @@ def speaker_state(line, t):
 
 def frame_at(base, line, t, chars, talking=True, state=None, l2d=None):
     img = base.copy()
+    if CAST:
+        return draw_cast(img, line, t, chars, talking, state)
     for name in ("めたん", "ずんだもん"):
         if l2d:
             # Live2D：表情と口は live2d_frames.py が動かしている。ここでは位置のずれと暗くするだけ
@@ -912,7 +1009,7 @@ def main():
         return
 
     lines = load_lines()
-    chars = load_chars()
+    chars = load_cast() if CAST else load_chars()
 
     if args.srt:
         print(write_srt(lines))
@@ -1008,13 +1105,13 @@ def main():
                 bg = Image.blend(next_base, card, max(0.0, a))
             else:
                 a, bg = 1.0, card
-            key = ("card", card_for, a, t > c1 - FADE, i if stream else 0)
+            key = ("card", card_for, a, t > c1 - FADE, i if stream else 0, cast_blinks(t))
             if key != prev_key:
                 prev_bytes = frame_at(bg, lines[li], t, chars, talking=False, l2d=l2d).tobytes()
         else:
             state = speaker_state(lines[li], t)
             # Live2D の回は、呼吸やまばたきで毎コマ絵が変わるので使い回さない
-            key = (li, state, i if lines[li]["spec"][0] == "screencam" or stream else 0)
+            key = (li, state, i if lines[li]["spec"][0] == "screencam" or stream else 0, cast_blinks(t))
             # 口の開き・位置・拡大率が前のコマと同じなら、組み立て直さずに使い回す
             if key != prev_key:
                 prev_bytes = frame_at(base, lines[li], t, chars, state=state, l2d=l2d).tobytes()

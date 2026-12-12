@@ -68,6 +68,8 @@ SPEAKERS = {
     "Whisper": {"slug": "asr_whisper", "id": None, "speedScale": 1.0, "pan": 0.0, "irodori": "whisper"},
     "Parakeet": {"slug": "asr_parakeet", "id": None, "speedScale": 1.0, "pan": 0.0, "irodori": "parakeet"},
     "Qwen": {"slug": "asr_qwen", "id": None, "speedScale": 1.0, "pan": 0.0, "irodori": "qwen"},
+    # 第14弾の吹替翻訳家（voice/asr_bench/characters.md の 7）
+    "伊達": {"slug": "date", "id": None, "speedScale": 1.0, "pan": 0.0, "irodori": "date"},
 }
 # Irodori の声は VOICEVOX より 8 dB ほど大きい（ep12 で Irodori −16 LUFS 前後、VOICEVOX −24 前後）ので、行ごとにここへそろえる
 IRODORI_LUFS = -24.0
@@ -278,6 +280,10 @@ def main():
     args = ap.parse_args()
 
     rows = load_tsv(episode.path("script.tsv"))
+    # 立ち絵 1 枚で出る回（第14弾から、cast.py）は、立ち位置に合わせて左右に振る
+    if os.path.exists(episode.path("cast.py")):
+        for name, c in episode.module("cast").CAST.items():
+            SPEAKERS[name] = {**SPEAKERS[name], "pan": c["pan"]}
     words = [(w["surface"], w["reading"]) for w in load_tsv(episode.path("dict.tsv"))]
     common = [(w["surface"], w["reading"]) for w in load_tsv(os.path.join(HERE, "dict_common.tsv"))]
     direction = {d["no"]: d for d in load_tsv(episode.path("direction.tsv"))}
