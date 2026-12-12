@@ -1,0 +1,115 @@
+no	speaker	ja	en
+1	めたん	『ローカル LLM で遊ぼう』第13弾。始めるよ。	"Episode 13 of ""Let's Play with Local LLMs"". Let's get started."
+2	つむぎ	めたん先輩、今日なんか気合い入ってない？	Metan-senpai, aren't you feeling all fired up today or something?
+3	めたん	今日は試合なの。題して、OCR 頂上決戦。	Today is a match. Titled: OCR Title Match.
+4	ずんだもん	OCR って、第5弾の、本の写真から文字を読むやつなのだ。	OCR is the thing from Episode 5 that reads characters from book photos.
+5	めたん	そう。第5弾から、制作者の本はずっと、国会図書館の NDLOCR-Lite で読んでる。言ってみれば、王者ね。	Right. Since Episode 5, the creator's books have all been read with NDLOCR-Lite from the National Diet Library. You could call it the champion.
+6	めたん	そこに、新しい挑戦者が来たの。Stockmark-OCR。日本の会社のストックマークが、12 月に出したばかりのモデル。	A new challenger has arrived there. Stockmark-OCR. A model just released in December by Stockmark, a Japanese company.
+7	めたん	選手紹介。赤コーナー、王者 NDLOCR-Lite。今日は最新の 2.0 で出てもらうわ。	Player introductions. In the red corner, the champion NDLOCR-Lite. Today, we'll have it run with the latest version 2.0.
+8	めたん	ページから行を見つけて、一行ずつ読む。一行ごとに、どこに書いてあったかの座標も出す。GPU なしでも動く。	Find lines from the page and read them one line at a time. For each line, it also outputs the coordinates indicating where it was written. It runs even without a GPU.
+9	つむぎ	地味だけど、職人って感じ。	It's unassuming, but it has that craftsman vibe.
+10	めたん	弱点は、パとバ。半濁点の丸を、よく見落とすの。	Its weak spot is pa and ba. It often misses the little circle of the handakuten.
+11	ずんだもん	第9弾でも、パとバで苦労してたのだ。	It struggled with pa and ba in Episode 9, too.
+12	めたん	青コーナー、挑戦者 Stockmark-OCR。0.8B の、画像も読める小さな LLM。ページの写真を丸ごと見て、中身を文章で書き出すの。	Blue corner, challenger Stockmark-OCR. A small 0.8B LLM that can also read images. It looks at the entire page photo and outputs its contents as text.
+13	つむぎ	LLM なんだ。じゃ、ずんだもん先輩の仲間じゃん。	So it's an LLM. Then, it's a comrade of Zundamon-senpai, right?
+14	ずんだもん	仲間が、リングに上がったのだ！	A comrade has stepped onto the ring!
+15	めたん	ただ、LLM だから、ときどき作文するの。見たまんまじゃなくて、もっともらしい文に直して書いちゃう。	But since it's an LLM, it sometimes makes things up. Instead of writing exactly what it sees, it rewrites things into plausible sentences.
+16	つむぎ	OCR が作文したら、だめじゃん。	If OCR makes things up, that's not cool, right?
+17	めたん	そこが今日の見どころ。試合は 3 つ。王者のホーム、中立の土俵、挑戦者のホーム。	That's what makes today's show worth watching. There are three matches: the champion's home venue, a neutral ring, and the challenger's home venue.
+18	めたん	第1試合は、王者のホーム。第5弾の、江戸川乱歩『一寸法師』。昭和10年の本。	"The first match is at the champion's home: Edogawa Rampo's ""Issun-boshi"" from Episode 5. A book from 1935."
+19	めたん	国会図書館の写真で、字は旧字に旧かな。国会図書館の OCR からすれば、毎日読んでるような本ね。	In a photo from the National Diet Library, the characters use old-style kanji and old kana spelling. From the perspective of the National Diet Library's OCR, this is a book you'd read every day.
+20	ずんだもん	いきなり王者に有利なのだ。	It suddenly becomes advantageous for the champion.
+21	めたん	答え合わせは、第5弾と同じ。青空文庫と一字ずつ並べて、違うところを数える。	We check the answers the same way as in Episode 5: line it up with Aozora Bunko character by character, and count the differences.
+22	めたん	青空文庫は、新しい字と新しいかなで書いてある。だから、勝手に新しい字に直すと、むしろ得をする比べ方なんだけど……。	Aozora Bunko is written in new-style kanji and new kana spelling. So, if you arbitrarily convert it to new-style kanji, it's actually a way of comparing that gives you an advantage...
+23	めたん	結果。青空文庫と違うところは、NDLOCR が 597 か所。Stockmark は 952 か所。	Result. The number of differences from Aozora Bunko is 597 for NDLOCR, and 952 for Stockmark.
+24	つむぎ	得する比べ方で、負けてんの？	You're losing with this advantageous way of comparing?
+25	めたん	そう。中を見ると、Stockmark は、原本にない文を、あちこちに足してたの。いちばんひどいのは、これ。	Right. When I looked inside, Stockmark had added sentences that weren't in the original text here and there. The worst one is this.
+26	めたん	ページの上の、ページ番号の「15」。Stockmark は、ここに「第百五章」って書いた。	"At the top of the page, the page number ""15"". Stockmark wrote ""Chapter One Hundred and Five"" here."
+27	ずんだもん	十五ページが、百五章になったのだ！	Page 15 has become Chapter 105!
+28	つむぎ	百五章って、盛りすぎ。	Chapter 105? That's way overdoing it.
+29	めたん	それから、旧字。原本の「氣」や「樣」みたいな旧字の漢字を、NDLOCR は 99% そのまま書いた。	"Then, old-style kanji. NDLOCR wrote 99% of the old-style kanji characters like ""ki"" and ""sama"" from the original text exactly as they were."
+30	めたん	Stockmark は、9 割を新しい字に書き換えたの。	Stockmark replaced 90% of the characters with new-style kanji.
+31	つむぎ	頼んでないのに、現代語訳してるじゃん。	You're translating it into modern Japanese without me asking, aren't you?
+32	めたん	あと 2 ページで、同じ字をずーっと書き続けて、止まらなくなった。そのページの本文は、ほとんど消えたわ。	And on two other pages, it kept writing the same character over and over and couldn't stop. Most of the text on those pages vanished.
+33	ずんだもん	LLM の、無限ループなのだ……。	It's an infinite loop of the LLM...
+34	めたん	第1試合は、NDLOCR の圧勝。王者、ホームで貫禄の防衛。	The first match was a crushing victory for NDLOCR. The champion made a commanding defense at home.
+35	めたん	第2試合は、中立の土俵。制作者が自炊した文庫本の、『星を継ぐもの』。	The second match is on neutral ground: Inherit the Stars, a paperback the creator scanned themselves.
+36	めたん	本文は著作権があるから、画面には出せない。数字だけね。	The main text is protected by copyright, so I can't display it on the screen. Just the numbers.
+37	めたん	第9弾のパイプラインで、人が一行ずつ確かめた正解が 200 行ある。7,545 字。これで採点する。	From the Episode 9 pipeline, we have 200 lines that a person checked one by one. 7,545 characters. We grade with those.
+38	つむぎ	今度は、ふつうの文庫本ってことね。	So this time, it's a regular paperback, huh.
+39	めたん	結果。ずれた字は、NDLOCR が 34 字、Stockmark が 21 字。	Results. For misaligned characters, NDLOCR has 34 and Stockmark has 21.
+40	ずんだもん	Stockmark が勝ったのだ。	Stockmark won.
+41	めたん	でも、一字も間違えなかった行は、どっちも 200 行中 186 行。同点なの。	But for the lines where not a single character was wrong, both had 186 out of 200 lines. They're tied.
+42	つむぎ	え、接戦じゃん。	Huh, it's a close race, right?
+43	めたん	しかも、誤りの中身が全然違う。NDLOCR は、見間違い。「口座」の「口」をカタカナの「ロ」にしたり、「ランプ」を「ランブ」にしたり。	"What's more, the errors are completely different. NDLOCR misreads: it turns the kanji 口 in 口座 (bank account) into the katakana ロ, or ""ranpu"" (lamp) into ""ranbu."""
+44	ずんだもん	パとバ、また出たのだ。	pa and ba have appeared again.
+45	めたん	Stockmark は、10 字のうち 6 か所が書き換え。「情況」を「状況」、「素晴しい」を「素晴らしい」。	"In Stockmark, six out of ten characters have been rewritten: ""情況"" to ""状況"", and ""素晴しい"" to ""素晴らしい""."
+46	つむぎ	それ、合ってるっぽくない？	Isn't that kind of right, though?
+47	めたん	合ってるっぽいのが、こわいの。原本は「情況」なのに、読んだ人は誰も気づかない。	"What's scary is that it *seems* to be correct. The original text says ""情況,"" yet not a single person who reads it notices."
+48	めたん	「ロ座」なら、見ればすぐ変だってわかる。でも「状況」は、どこもおかしくない。	With ロ座, you can tell it's off at a glance. But 状況 looks perfectly normal.
+49	ずんだもん	間違いが、自然すぎるのだ。	The mistake is just too natural.
+50	めたん	判定は、字の数で Stockmark。ただし、作文の反則つき。	By the character count, the match goes to Stockmark. But with a penalty for making things up.
+51	めたん	第3試合は、挑戦者のホーム。印刷された、お役所の文書。	Match 3 is the challenger's home turf: a printed government document.
+52	めたん	総務省の『情報通信白書』、令和7年版。サイバーセキュリティと、ICT の技術政策の節で、18 ページ。	the Ministry of Internal Affairs and Communications' 'White Paper on Information and Communications', 2025 edition. In the sections on cybersecurity and ICT technology policy, page 18.
+53	つむぎ	白書って、使っていいの？	Can we actually use the White Paper?
+54	めたん	この白書は、出典を書けば自由に使っていい、っていうライセンスなの。ただし、ほかの会社の図表は別だから、画面には出さないわ。	This White Paper has a license that allows you to use it freely as long as you cite the source. However, since the charts from other companies are separate, I won't include them on the screen.
+55	めたん	しかも、元が PDF だから、本当の文字が中に入ってる。それが正解。人が確かめる必要もない。	Moreover, since it's originally a PDF, the actual text is contained inside. That's the correct answer. There's no need for anyone to verify it.
+56	ずんだもん	完ぺきな答えがあるのだ。	There is a perfect answer.
+57	めたん	結果。2 万 5 千字のうち、NDLOCR は 325 字ずれた。Stockmark は、27 字。	Result. Out of 25,000 characters, NDLOCR was off by 325 characters. Stockmark was off by 27 characters.
+58	つむぎ	桁が違うじゃん！	That's a whole order of magnitude difference, right!
+59	めたん	NDLOCR は、英字が苦手。「IoT」の小さい o を大きい O にしたり、URL を崩したり。	"NDLOCR struggles with English characters. It turns the small ""o"" in ""IoT"" into a capital ""O,"" or messes up URLs."
+60	ずんだもん	ホームページのアドレスが、wwww になってるのだ。	The web page address has become wwww.
+61	めたん	Stockmark は、ほぼ完ぺき。間違いは「閣議」を「関議」にしたのが 1 つと、URL の 1 字くらい。	Stockmark is almost perfect. Its only mistakes: turning 閣議 (Cabinet meeting) into 関議 once, and about one character in a URL.
+62	めたん	新しい文書には、直すところがないから、作文もしないの。	There's nothing to correct in a new document, so it doesn't make things up either.
+63	めたん	でも、Stockmark のいいところは、字の正確さだけじゃないの。	But the good thing about Stockmark isn't just the accuracy of the characters.
+64	めたん	この白書、PDF の中に本当の文字が入ってるって言ったでしょ。字は正しいんだけど、ふつうのツールでページごと抜き出すと、こうなる。	I told you that this White Paper has the actual characters inside the PDF, right? The characters are correct, but when you extract each page with a regular tool, this is what happens.
+65	つむぎ	え、「総総総総」って何？	"Huh, what's ""so-so-so-so""?"
+66	めたん	ページの横の、縦書きの飾り。「総務省における ICT 政策の取組状況」が崩れて、文の途中に割り込んでるの。	"The decorative vertical text on the side of the page. ""Status of ICT Policy Initiatives at the Ministry of Internal Affairs and Communications"" has gotten messed up and is cutting into the middle of the sentence."
+67	めたん	「第2章」も文の真ん中に入ってるし、図の中の「Aさん」「Bさん」も、本文にばらばらに散らばる。	"Chapter 2 is also inserted right in the middle of sentences, and ""Person A"" and ""Person B"" in the diagram are also scattered throughout the main text."
+68	ずんだもん	本物の文字なのに、ぐちゃぐちゃなのだ。	Even though they're real characters, they're all messy.
+69	めたん	Stockmark は、同じページを、見出し、本文、図、ページ番号って、ブロックに分けて、読む順に並べて返すの。	Stockmark divides the same page into blocks—headings, body text, figures, and page numbers—and returns them arranged in the order of reading.
+70	めたん	段落は一続きのまま。横の飾りも、ちゃんと「総務省における ICT 政策の取組状況」って読んでた。	"The paragraphs stay in one piece. It even read the decorative text on the side correctly: ""Status of ICT Policy Initiatives at the Ministry of Internal Affairs and Communications."""
+71	つむぎ	整理整頓までしてくれるんだ。	It even goes so far as to organize and tidy things up for me.
+72	めたん	会社には、PDF でしか残ってない書類が山ほどあるの。それを LLM に読ませて、検索したり質問に答えさせたりするとき、いちばん大事なのが、この下ごしらえ。	Companies have mountains of documents that only exist as PDFs. When you have an LLM read them to search them or answer questions, this preparation is the most important part.
+73	めたん	Stockmark は、まさにそこを狙ったモデルなのね。	So Stockmark is a model that's precisely targeting that aspect, huh.
+74	ずんだもん	紙の文字を読むだけじゃ、ないのだ。	It's not just about reading text on paper.
+75	つむぎ	ホームだと、めっちゃいい子じゃん。	On its home turf, it's a really good kid, huh?
+76	めたん	第3試合は、Stockmark の圧勝。	The third match was a crushing victory for Stockmark.
+77	めたん	判定。第1試合は NDLOCR、第2試合と第3試合は Stockmark。	Judgment. NDLOCR for Match 1, and Stockmark for Matches 2 and 3.
+78	めたん	2 勝 1 敗で、勝者、Stockmark-OCR！	Two wins and one loss, so the winner is Stockmark-OCR!
+79	ずんだもん	新チャンピオンなのだ！	He is the new champion!
+80	つむぎ	じゃあ、制作者の本も、これから Stockmark で読むってこと？	So, you're going to read the creator's book with Stockmark from now on too?
+81	めたん	……それが、できないの。	...I just can't do that.
+82	ずんだもん	勝ったのに、なのだ？	Even though it won?
+83	めたん	制作者が作ってるのは、検索できる PDF。読んだ文字を、透明にして、ページの写真のちょうどその行に重ねるの。	What the creator is making is a searchable PDF. They make the text that has been read transparent and overlay it exactly on that line of the page photo.
+84	めたん	だから、一行ごとの座標が要る。NDLOCR は一行ずつ出すけど、Stockmark が出すのは、段落の枠だけ。	So, coordinates for each line are needed. NDLOCR outputs one line at a time, but what Stockmark outputs is only the paragraph box.
+85	つむぎ	どの行に貼ればいいか、わかんないんだ。	I don't know which line I should paste on.
+86	めたん	それに、原本どおりの字で残したいの。旧字を新しい字にしたり、言い回しを直したりする OCR は、本線には置けない。	Also, I want to keep the characters as they are in the original. OCR that converts old-style kanji into new-style kanji or rewrites phrasing can't be used for the main pipeline.
+87	めたん	Stockmark が悪いんじゃないの。古い本を、一字一句そのまま残したい。制作者の注文のほうが、ちょっと特殊なのよ。	It's not Stockmark's fault. Keeping old books exactly as written, word for word: it's the creator's request that's a bit unusual.
+88	ずんだもん	試合には勝ったけど、仕事はもらえないのだ……。	I won the match, but I won't get the job...
+89	つむぎ	それ、ずんだもん先輩の持ちネタじゃん。	That's Zundamon-senpai's signature bit, right?
+90	めたん	でも、使い道はあるの。NDLOCR の弱点、覚えてる？	But it does have some uses. Do you remember NDLOCR's weakness?
+91	ずんだもん	パとバなのだ。	It's pa and ba.
+92	めたん	そう。制作者のパイプラインは、NDLOCR と、もう一つの OCR の YomiToku で読んで、パとバが怪しいところを、LLM に判定させてる。	Right. The creator's pipeline reads using NDLOCR and another OCR tool, YomiToku, and then has the LLM determine where pa and ba are suspicious.
+93	めたん	そこに、Stockmark を三人目の読み手として入れたの。Stockmark が違う読み方をしたところだけ、候補に足す。	I added Stockmark as the third reader there. I only add the parts where Stockmark read them differently to the candidates.
+94	めたん	決めるのは、Stockmark じゃない。NDLOCR が画像を細かく切って読み直して、それでも決まらなければ LLM。最後は人。	It's not Stockmark that makes the decision. NDLOCR splits the image into smaller parts and reads it again; if that still can't determine the result, then the LLM. In the end, it's a person.
+95	つむぎ	作文する子には、意見だけ言わせるってことね。	So the one that makes things up only gets to give its opinion, huh?
+96	めたん	これで、もう完成してた本から、パとバの間違いが 32 か所見つかったの。	So, we've found 32 instances of pa and ba errors in books that were already complete.
+97	めたん	「ぽつん」が「ぼつん」、「バター」が「パター」、「ぱらぱら」が「ばらばら」。	"potsun becomes ""botsun,"" ""butter"" becomes ""patā,"" and ""parapara"" becomes ""barabara."""
+98	ずんだもん	ゴルフになってるのだ。	It has turned into golf.
+99	めたん	今は、この新しい流れで、制作者の本を全部、作り直してるところ。	Right now, with this new approach, I'm in the process of redoing all of the creator's books.
+100	つむぎ	王者と挑戦者のタッグってわけ。	So, it's a tag team of the champion and the challenger.
+101	めたん	ちなみに、NDLOCR がパとバを見落とす理由も、だいたいわかったの。	By the way, I've more or less figured out why NDLOCR misses pa and ba as well.
+102	めたん	一行を、高さ 24 ピクセルの細長い画像に縮めて読んでるのね。すると、一字が 8 ピクセルくらいの幅になって、小さい丸がつぶれる。	So, it's reading a line by shrinking it into an elongated image with a height of 24 pixels. As a result, each character becomes about 8 pixels wide, and the small circle gets squashed.
+103	めたん	試しに 5 字くらいだけ切り出して読ませたら、32 か所のうち 25 か所で、ちゃんとパと読めた。国会図書館の issue にも書いておいたわ。	When I tried extracting just about five characters and having it read, at 25 out of 32 locations, it correctly read them as pa. I also wrote that in the issue from the National Diet Library.
+104	ずんだもん	原因がわかったなら、直してほしいのだ。	If the cause has been figured out, I'd like it to be fixed.
+105	めたん	それは、国会図書館しだいね。	That depends on the National Diet Library.
+106	めたん	まとめ。Stockmark-OCR は、新しい印刷物ならすごく正確。0.8B なのに、白書の誤りは 1 万字に 11 字。	Summary. Stockmark-OCR is extremely accurate for new printed materials. Even though it's a 0.8B model, the White Paper error rate is just 11 characters per 10,000 characters.
+107	めたん	ただ、古い本だと作文する。旧字を直して、ページ番号を章にする。	But with old books, it makes things up. It modernizes old-style kanji and turns page numbers into chapters.
+108	つむぎ	得意な土俵が、違うってことか。	So, the arena where they excel is different, huh?
+109	めたん	NDLOCR-Lite は、字の形どおりに読んで、座標も出す。パとバだけは、助けがいる。	NDLOCR-Lite reads characters exactly as they appear and also outputs coordinates. Only pa and ba require some assistance.
+110	めたん	どっちがいいかは、何を読むか次第。会社の書類を PDF ごと LLM に読ませるなら、段落も図も整理して返してくれる Stockmark。細かい字の違いも、そこでは困らない。原本どおりの字で本を残したいなら、NDLOCR。	Which one is better depends on what you're reading. If you want to have an LLM read company documents as PDFs, choose Stockmark, which will organize paragraphs and diagrams and return them to you. You won't be troubled by even minor differences in characters there either. If you want to preserve the book with the characters exactly as they appear in the original, choose NDLOCR.
+111	ずんだもん	……今回は、LLM がリングに上がって、勝ったのだ。	...This time, the LLM stepped onto the ring and won.
+112	つむぎ	でも、仕事はもらえなかったけどね。	But it didn't get the job, though.
+113	ずんだもん	……それ、ないがしろなのだ。	...that is being neglected.
+114	めたん	動画はここまで。それでは、また次回。	That's all for this video. See you next time.
