@@ -15,6 +15,9 @@ for line in open('review.md'):
     elif m := re.match(r'- 自分の訳：\s*(\S.*)', line):
         chosen = m.group(1)
 if en and chosen: picks.append((en, chosen))
+# review.md の外で人が直した行（訳し直しで残った男言葉など）。review.md より後に書くので、こちらが勝つ
+if os.path.exists('overrides-manual.jsonl'):
+    picks += [(o['source'], o['target']) for o in map(json.loads, open('overrides-manual.jsonl'))]
 with open(out_path, 'w') as f:
     for source, target in picks: f.write(json.dumps({'source': source, 'target': target}, ensure_ascii=False) + '\n')
 print(len(picks), 'overrides ->', out_path)
