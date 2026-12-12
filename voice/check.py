@@ -68,7 +68,7 @@ def transcribe(wav):
 
 
 def spoken_lines(only):
-    """声を合成した行の (行, 保存したクエリ, wav の場所)。お囃子と歌の行は、クエリの accent_phrases が空なので飛ばす。"""
+    """声を合成した行の (行, 保存したクエリ, wav の場所)。お囃子と歌の行は、クエリの accent_phrases が空なので飛ばす（Irodori の行は残す）。"""
     out = []
     for r in synth.load_tsv(episode.path("script.tsv")):
         no = int(r["no"])
@@ -79,7 +79,8 @@ def spoken_lines(only):
             raise SystemExit(f"まだ合成していない行があります: {no}（先に voice/synth.py）")
         with open(base + ".json") as f:
             q = json.load(f)
-        if q["accent_phrases"]:
+        # Irodori の行（第12弾から）は読みのカナがないが、文字起こしでは比べる
+        if q["accent_phrases"] or q.get("irodori"):
             out.append((r, q, base + ".wav"))
     return out
 
@@ -139,7 +140,7 @@ def main():
 
     lines = spoken_lines(only)
     if args.kana:
-        show_kana(lines)
+        show_kana([l for l in lines if l[1]["accent_phrases"]])
     else:
         show_heard(lines, args)
 

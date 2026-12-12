@@ -18,6 +18,18 @@ HERE = Path(__file__).parent
 IRODORI = {"Nano", "伊達"}
 TAG = re.compile(r"\[[^\]]+\]|</?(?:whisper|slow|fast|forceful|soft|emphasis|stress)>")
 
+# Irodori に渡す文だけの読み（字幕は変えない）。voice/check.py の文字起こしで見つけた読み違い（2026-12-12）
+YOMI = {
+    "伊達": "だて",            # 「板橋」「イタチ」になった
+    "MOD": "モッド",           # 「モットー」「も」になった
+    "1,464": "せんよんひゃくろくじゅうよん",
+    "1,361": "せんさんびゃくろくじゅういち",
+    "1,564": "せんごひゃくろくじゅうよん",
+    "10 月の 179 行": "10 月の百七十九行",  # 85 行目が「百七九」になった（17 行目の 179 はそのままで読めた）
+    "2 万 2 千語": "二万二千語",
+    "12B": "じゅうにビー",      # シリーズの読み（CLAUDE.md）
+}
+
 # 「#」行は構成メモで、script.tsv には出力しない。
 DIALOGUE = """# 1. はじめに
 Nano	[cheerful]『ローカル LLM で遊ぼう』第14弾っす！　今回は、いつもの 3 人はお休み。
@@ -99,7 +111,7 @@ Nano	抱える、と、抱く！　同じ字が入ってるっす。
 Nano	あれ、運ぶには裏の意味、ないっすよね。
 伊達	ないよ。言い直しのほうに、含みを移したの。「変な想像しないで」と言われたら、するでしょ。
 Nano	[laughing]しちゃうっす。
-Nano	次。神殿の中で、インセスト、近親相姦って言っちゃって、インセンス、お香の間違いだった、って行。
+Nano	次。神殿の中で、インセスト、近親相姦って言っちゃって、インセンス、お香の間違いだった、ってセリフ。
 伊達	英語は音が似てるけど、日本語だと全然似てない。だから、似た音の組を探す。
 伊達	「どうして神殿の中って、いつも、せいこうの匂いがするのかしら」。で、次の行で、「今、せいこうって言った？　せんこうよ、せんこう」。
 Nano	[quick gasp]せいこうと、せんこう！
@@ -160,6 +172,8 @@ def main():
         w.writerow(("no", "speaker", "text"))
         for i, (speaker, text) in enumerate(lines, 1):
             if speaker in IRODORI:
+                for k, v in YOMI.items():
+                    text = text.replace(k, v)
                 w.writerow((i, speaker, text))
     print(f"wrote {len(lines)} lines, {len(chapters)} chapters")
 
