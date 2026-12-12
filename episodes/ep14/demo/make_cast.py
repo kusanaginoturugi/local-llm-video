@@ -4,7 +4,7 @@
 元の立ち絵（cast/<who>.png、Z-Image-Turbo）に、FLUX.2 klein で作った差分（out/faces/）の口のまわりと目のまわりだけを貼る。
 差分は顔の位置が数ピクセルずれるので、貼る前に顔の部分で位置を合わせる。差分を丸ごと使うと顔が揺れて見える。
 
-  python3 episodes/ep14/demo/make_cast.py   # → cast/<who>_mouth1.png（半開き）・_mouth2.png（開き）・_blink.png、out/faces/<who>_cast.png（確認用）
+  python3 episodes/ep14/demo/make_cast.py   # → cast/<who>_mouth0.png（閉じ。差分から貼るときだけ）・_mouth1.png（半開き）・_mouth2.png（開き）・_blink.png、out/faces/<who>_cast.png（確認用）
 """
 import os
 import numpy as np
@@ -14,8 +14,10 @@ HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CAST, FACES = os.path.join(HERE, 'cast'), os.path.join(HERE, 'out', 'faces')
 # 選んだ差分と、口・目の位置（中心 x, y, 幅, 高さ。832x1216 の元の絵の座標）
 SETUP = {
-    'date': {'mouth1': 'half_s2', 'mouth2': 'open_s2', 'blink': 'blink_s1',
-             'mouth': (410, 530, 150, 90), 'eyes': (420, 400, 330, 130), 'face': (250, 250, 580, 600)},
+    # 伊達さんの口は out/faces2/（年配の男性の口として作り直した、faces.py の MAN_MOUTH）の seed 3。
+    # ひげの濃さを 3 つの口でそろえるため、閉じた口（mouth0）も差分から貼る。元の絵の口は使わない
+    'date': {'dir': 'faces2', 'mouth0': 'closed_s3', 'mouth1': 'half_s3', 'mouth2': 'open_s3', 'blink': 'blink_s1',
+             'mouth': (420, 560, 260, 190), 'eyes': (420, 400, 330, 130), 'face': (250, 250, 580, 600)},
     'nano': {'mouth1': 'half_s1', 'mouth2': 'open_s1', 'blink': 'blink_s1',
              'mouth': (415, 412, 140, 90), 'eyes': (412, 305, 340, 150), 'face': (270, 150, 560, 480)},
 }
@@ -47,9 +49,16 @@ def patch(base, var, face, region):
 
 for who, s in SETUP.items():
     base = Image.open(os.path.join(CAST, f'{who}.png')).convert('RGB')
+    keys = [('mouth1', 'mouth'), ('mouth2', 'mouth'), ('blink', 'eyes')]
+    if 'mouth0' in s:  # 閉じた口も差分に替え、それをほかの絵の土台にする
+        var = Image.open(os.path.join(HERE, 'out', s['dir'], f"{who}_{s['mouth0']}.png")).convert('RGB').resize(base.size)
+        base, shift = patch(base, var, s['face'], s['mouth'])
+        base.save(os.path.join(CAST, f'{who}_mouth0.png'))
+        print(who, 'mouth0', s['mouth0'], 'shift', shift)
     made = [base]
-    for key, region in (('mouth1', 'mouth'), ('mouth2', 'mouth'), ('blink', 'eyes')):
-        var = Image.open(os.path.join(FACES, f'{who}_{s[key]}.png')).convert('RGB').resize(base.size)
+    for key, region in keys:
+        d = os.path.join(HERE, 'out', s['dir']) if key != 'blink' and 'dir' in s else FACES
+        var = Image.open(os.path.join(d, f'{who}_{s[key]}.png')).convert('RGB').resize(base.size)
         im, shift = patch(base, var, s['face'], s[region])
         im.save(os.path.join(CAST, f'{who}_{key}.png'))
         made.append(im)
