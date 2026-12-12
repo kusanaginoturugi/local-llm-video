@@ -19,6 +19,9 @@ THUMBNAIL = {
     "metan": "exp_laugh",
     "zundamon": "exp_surprise2",
     "tsumugi": "exp_laugh3",
+    # YouTube Studio の「テストと比較」用の別案（第12弾と同じ 3 枚）。1 枚目めたん（この型）、
+    # 2 枚目つむぎ：make_thumbnail.py --hero tsumugi:exp_surprise2 --out episodes/ep13/out/video/thumbnail_tsumugi.png
+    # 3 枚目は前の型：make_thumbnail.py --style plain --out episodes/ep13/out/video/thumbnail_plain.png
 }
 
 
