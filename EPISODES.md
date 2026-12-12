@@ -95,4 +95,10 @@
   - Stockmark-OCR は bookscan-epub のパ／バの判定に 3 人目の読み手として入れた
   - サムネイルは YouTube の A/B テストで 3 枚（めたん・つむぎ・前の型）を比べている
 
+- 第14弾：Skyrim の MOD を手元の LLM で訳し直す・美人なのに「俺」!?（`episodes/ep14/`）
+  - 動画: https://youtu.be/NLRygZS83TM
+  - Sofia Follower の話し手を esp から取ってプロンプトに足す（xtranslator-llm-proxy）。計測と判断は `episodes/ep14/notes.md`
+  - 出演は Nano と伊達さん（Irodori-TTS の声、Z-Image-Turbo と FLUX.2 klein の立ち絵、声の大きさで口パク）
+  - サムネイルは YouTube の A/B テストで 3 枚（Nano・伊達さん・「179行→0」）を比べている
+
 第1〜3弾の制作には Claude Code、画面の撮影には Claude in Chrome を使用しました。第4弾の台本・記事・検証・動画の組み立てには Codex GPT-6-Sol、第5・6弾には Claude Code（Claude Opus 5.5）、第8弾の環境構築・Web デモ・台本・演出・動画の組み立てには Gemini（Antigravity）を使用しました。
