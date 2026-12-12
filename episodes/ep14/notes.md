@@ -81,3 +81,14 @@ Sofia のセリフ 217 行（10 月の訳に男言葉があった 182 行＋ほ�
 - 残った 4 行のうち 3 行は、話者の条件に空の条件（formid 0）が混じって「話者 2 人」と扱われ、男言葉の検査が効かなかった。`esp-context.rb` を直して訳し直した。1 行（「貴様」が再試行でも残った）は人の訳（`overrides-manual.jsonl`）。
 - 「私は」はかえって増えた（86 → 119）。省くよう指示しているが効いていない。次の課題。
 - 主人公の選択肢 107 行は男性前提（`XTRANSLATOR_PLAYER_SEX=male`）。
+
+## 出演者：Nano くんと伊達さん（2026-12-12）
+
+- 下ネタの掛け言葉が多いので、VOICEVOX のキャラには読ませない（制作者）。Irodori の男性 2 人：Nano（第12弾の Transcribe 2 Nano、英語の裏の意味をばらす）と、
+  新しく作った吹替翻訳家の伊達さん（日本語で包む）。設定は `voice/asr_bench/characters.md` の 3 と 7。
+- 伊達さんの声：`irodori_voices.py audition --only date` で seed 1〜4。「吹替屋」を Irodori が「スイカ屋」と読むので「ふきかえ屋」と仮名にした。
+- 立ち絵はローカルの画像生成で作る（Live2D の公式サンプルは他人のキャラで、利用条件が下ネタに向かない）。
+  stable-diffusion.cpp（`~/src/oss/stable-diffusion.cpp`、d813f43、CUDA。`/opt/cuda` を指定しないと CUDA が見つからない）＋
+  Z-Image-Turbo Q8（立ち絵、1 枚 12 秒）・FLUX.2 klein 4B Q8（参照画像つきの編集で口を開けた差分、1 枚 10 秒）。全部 Apache 2.0。
+  モデルは `~/.local/share/sd-models/`（`download.sh`）。候補は `demo/portraits.py` で `out/portraits/`。
+- klein の口パク差分は口が開くが、顔の形や目の位置も少し動く。差分を丸ごと差し替えると顔が揺れるので、口のまわりだけ切り貼りする必要がある。
