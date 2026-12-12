@@ -13,13 +13,17 @@ SD = os.path.expanduser('~/src/oss/stable-diffusion.cpp/build/bin/sd-cli')
 M = os.path.expanduser('~/.local/share/sd-models/z-image')
 COMMON = 'Anime illustration, character portrait for a video, upper body, facing the viewer, plain light gray background. '
 STYLE = ' Clean line art, soft cel shading.'
+# 1 回目（2026-12-12）は Nano が「清潔感はあるが整いすぎ」、伊達さんが「伊達男すぎる、裏方にしてはかっこよすぎる」（制作者）。
+# Nano は普通の新人らしく少し崩し、伊達さんは翻訳の裏方らしく地味にした
 PROMPTS = {
-    'nano': 'A cheerful, confident young Japanese man in his early twenties, a new office employee who grew up abroad. '
-            'Short tousled light brown hair, bright eyes, a confident grin with closed mouth. White dress shirt with sleeves rolled up, '
-            'loosened navy tie, a small green-and-yellow beginner badge pinned on his chest.',
-    'date': 'A dandy, charming Japanese man in his late fifties, a veteran translator who wrote Japanese dubbing scripts for classic Hollywood films. '
-            'Swept-back silver-gray hair, a neatly trimmed mustache, a sly knowing smile with closed mouth, relaxed confident posture. '
-            'Dark brown three-piece suit, vest, an open-collared shirt with a silk ascot scarf, a fountain pen in his breast pocket.',
+    'nano': 'An ordinary, friendly young Japanese man in his early twenties, a new office employee who grew up abroad. '
+            'Slightly messy short brown hair with a cowlick, an average-looking face, a cheeky confident grin with closed mouth. '
+            'Slightly wrinkled white shirt with the sleeves pushed up unevenly, a loosened and slightly crooked navy tie, '
+            'an employee ID card on a lanyard, a small green-and-yellow beginner badge pinned on his chest.',
+    'date': 'A modest, good-humored Japanese man in his late fifties, a behind-the-scenes translator who has written Japanese dubbing scripts '
+            'for old Hollywood films for decades. Short, slightly unkempt gray hair, a little stubble, reading glasses pushed up on his forehead, '
+            'a sly knowing smile with closed mouth, laugh lines around the eyes. A worn beige cardigan over a plain collared shirt, '
+            'no tie, a pencil behind his ear, holding a thick dog-eared script.',
 }
 
 ap = argparse.ArgumentParser()
