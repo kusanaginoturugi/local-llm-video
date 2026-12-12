@@ -28,7 +28,8 @@ OUT = os.path.join(HERE, "out", "irodori")
 sys.path.insert(0, IRODORI)
 
 # characters.md の節の番号 → (キー, rally.md の絵文字)
-CHARAS = {1: ("haas", "🏮"), 2: ("kanaria", "🧮"), 3: ("nano", "🔰"), 4: ("whisper", "🌹"), 5: ("parakeet", "🦜"), 6: ("qwen", "📿")}
+CHARAS = {1: ("haas", "🏮"), 2: ("kanaria", "🧮"), 3: ("nano", "🔰"), 4: ("whisper", "🌹"), 5: ("parakeet", "🦜"), 6: ("qwen", "📿"),
+          7: ("date", "🎬")}  # 7 は第14弾の吹替翻訳家（ASR ではない）
 
 
 PICKS = {"haas": 2, "kanaria": 4, "nano": 4, "whisper": 2, "parakeet": 3, "qwen": 1}  # 制作者が選んだ声の候補（2026-12-11）
@@ -56,7 +57,14 @@ def intro_lines():
     text = open(os.path.join(HERE, "rally.md"), encoding="utf-8").read()
     block = re.search(r"紹介のひとこと.*?```text\n(.*?)```", text, re.S).group(1)
     emoji = {e: k for k, e in CHARAS.values()}
-    return {emoji[line.split(" ", 1)[0]]: line.split(" ", 1)[1] for line in block.strip().splitlines()}
+    out = {emoji[line.split(" ", 1)[0]]: line.split(" ", 1)[1] for line in block.strip().splitlines()}
+    # rally.md（第12弾）に出ないキャラは、characters.md の節の「紹介のひとこと」
+    chars = open(os.path.join(HERE, "characters.md"), encoding="utf-8").read()
+    for m in re.finditer(r"(?ms)^## (\d)\. .*?(?=^## |\Z)", chars):
+        key = CHARAS[int(m.group(1))][0]
+        if key not in out and (b := re.search(r"紹介のひとこと.*?```text\n(.*?)```", m.group(0), re.S)):
+            out[key] = b.group(1).strip()
+    return out
 
 
 def rally_lines():
