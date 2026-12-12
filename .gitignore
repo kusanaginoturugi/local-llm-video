@@ -35,3 +35,14 @@ episodes/*/demo/aozora/
 # 第12弾の音声認識の聞き比べ：16kHz にした wav とモデルの生の出力（voice/asr_bench.py で作り直せる）、Kanaria・Transcribe 2.0 Nano を動かす環境（Irodori は out/Irodori-TTS の中）
 voice/asr_bench/out/
 .venv-asr/
+
+# 第13弾の OCR 頂上決戦：ページの画像と PDF、OCR の出力（notes.md の手順で作り直せる）、NDLOCR-Lite 2.0 の環境
+episodes/*/demo/.venv-ndl2/
+episodes/ep13/demo/issun/
+episodes/ep13/demo/doc/pages/
+episodes/ep13/demo/doc/ndl2/
+episodes/ep13/demo/doc/stockmark/
+episodes/ep13/demo/doc/*.pdf
+episodes/ep13/demo/doc/*.log
+episodes/ep13/demo/doc/src/
+episodes/ep13/demo/doc/gold/
