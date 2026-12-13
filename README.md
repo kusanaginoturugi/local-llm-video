@@ -134,7 +134,7 @@ YouTube の解説動画シリーズ「ローカル LLM で遊ぼう」を作っ�
 
 - Python 3（Pillow、numpy）
 - ffmpeg
-- VOICEVOX ENGINE（既定は `http://localhost:50021`。`VOICEVOX_URL` で変えられる）
+- VOICEVOX ENGINE（既定は `http://localhost:50021`。`VOICEVOX_URL` で変えられる）。GPU を空けておくため常駐させず、docker の `voicevox` コンテナを合成するときだけ `docker start voicevox` で起こし、終わったら `docker stop voicevox` で止める。起動が `libnvidia-egl-wayland2.so…: no such file` で失敗したら、NVIDIA のライブラリが更新されて CDI の定義が古くなっているので、`sudo systemctl start nvidia-cdi-refresh.service` を実行してから起こし直す
 - フォント：Noto Sans CJK JP、PlemolJP Console（AUR の `ttf-plemoljp-bin`。第5弾までは Cica）（パスは `video/render.py` の先頭）
 - 第7弾から：公式ショップの Live2D モデル（`assets/live2d/`）と、それを動かす `.venv-live2d`（下の「Live2D」）
 
