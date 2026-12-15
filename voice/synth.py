@@ -23,6 +23,11 @@ Irodori の環境（voice/asr_bench/notes.md の「Irodori」）の Python で v
 まとめて 1 回で作る（モデルを読むのに時間がかかるため）。読みの辞書と yomi は使わない。口パクはしない。
 辞書ではどうしても区切りやアクセントが直らない行は、direction.tsv の kana 列に読みを AquesTalk 風の
 カナ（--kana の表示と同じ記法。' がアクセント、/ が区切り、_ が無声化）で書くと、その行だけ置き換える。
+アクセント（句の区切りと、どこで下がるか）は Mecari（voice/mecari.py）のものにする（第15弾から。VOICEVOX のままだと
+「カ'ッタ/ノダ'」のように句を細かく切り、英字のあとに息継ぎが入って聞くに耐えない、制作者 2026-12-15）。読みと無声化は VOICEVOX のまま。
+Mecari と VOICEVOX で読みが食い違う行は、その行だけ VOICEVOX のアクセントで作る。どちらで作ったかはクエリの accent に残し、
+作り直すときは前と同じほうで作る（公開済みの回の 1 行だけアクセントが変わらないように）。新しい行は Mecari。
+ACCENT=mecari / ACCENT=voicevox で強制できる。Mecari がない環境では、注意を出して VOICEVOX のまま作る。
 """
 import argparse
 import array
@@ -76,6 +81,7 @@ IRODORI_LUFS = -24.0
 IRODORI_PY = os.environ.get("IRODORI_PY", os.path.join(HERE, "asr_bench", "out", "Irodori-TTS", ".venv", "bin", "python"))
 VOICE_RATE = 24000  # VOICEVOX の出力（16bit モノラル）。sound 列の wav はこれに合わせて読み込む
 GAP_SEC = 0.35  # all.wav で行と行の間に入れる無音（direction.tsv の gap で上書き）
+ACCENT = os.environ.get("ACCENT", "")  # mecari / voicevox。空なら accent_for で決める
 
 
 def load_tsv(path):
@@ -243,12 +249,46 @@ def irodori_lines(jobs):
     os.remove(list_path)
 
 
-def make_query(text, spk, kana=None):
+def accent_for(base):
+    """その行のアクセントをどちらで作るか。ACCENT があればそれ、前に作ったクエリがあればそれと同じ（印がなければ VOICEVOX）、
+    なければ Mecari。"""
+    if ACCENT:
+        return ACCENT
+    if os.path.exists(base + ".json"):
+        with open(base + ".json") as f:
+            return json.load(f).get("accent", "voicevox")
+    return "mecari"
+
+
+_MECARI = None
+
+
+def mecari():
+    """voice/mecari.py。Mecari が入っていなければ None（注意は 1 回だけ出す）。"""
+    global _MECARI
+    if _MECARI is None:
+        sys.path.insert(0, HERE)
+        import mecari as m
+        _MECARI = m if m.available() else False
+        if not _MECARI:
+            print(f"Mecari がないので、アクセントは VOICEVOX のまま作る（{m.BIN}。README の「Mecari」）", file=sys.stderr)
+    return _MECARI or None
+
+
+def make_query(text, spk, kana=None, accent="voicevox"):
     q = json.loads(post("/audio_query", {"speaker": spk["id"], "text": text}))
     if kana:
         # direction.tsv の kana 列（AquesTalk 風の記法）で、読みと区切りとアクセントを丸ごと置き換える
         q["accent_phrases"] = json.loads(post("/accent_phrases", {"speaker": spk["id"], "text": kana, "is_kana": "true"}))
         q["kana"] = kana
+    elif accent == "mecari" and mecari():
+        # 読みと無声化は VOICEVOX のまま、句の区切りとアクセントを Mecari にする。読みが食い違えば VOICEVOX のまま
+        merged = mecari().merge(q["kana"], mecari().tokens(text))
+        if merged and merged != q["kana"]:
+            q["accent_phrases"] = json.loads(post("/accent_phrases", {"speaker": spk["id"], "text": merged, "is_kana": "true"}))
+            q["kana"] = merged
+        q["accent"] = "mecari"
+        q["accent_merged"] = merged is not None
     q["speedScale"] = spk["speedScale"]
     if "intonationScale" in spk:
         q["intonationScale"] = spk["intonationScale"]
@@ -292,13 +332,22 @@ def main():
     out_dir = episode.VOICE_OUT
     os.makedirs(out_dir, exist_ok=True)
 
+    def text_of(r):
+        return apply_dict(r["text"], direction.get(r["no"], {}).get("yomi"), words, common)
+
+    def base_of(r):
+        return os.path.join(out_dir, f"{int(r['no']):03d}_{SPEAKERS[r['speaker']]['slug']}")
+
+    if mecari():  # Mecari は呼ぶたびにモデルを読むので、まとめて先に通しておく
+        mecari().prefetch([text_of(r) for r in rows if SPEAKERS[r["speaker"]].get("id")])
+
     if args.kana:
         for r in rows:
             if direction.get(r["no"], {}).get("sound") or SPEAKERS[r["speaker"]].get("irodori"):
                 continue
             if args.kana == "all" or any(c.isascii() and c.isalpha() for c in r["text"]):
-                q = make_query(apply_dict(r["text"], direction.get(r["no"], {}).get("yomi"), words, common),
-                               voice_for(r, direction, styles), direction.get(r["no"], {}).get("kana"))
+                q = make_query(text_of(r), voice_for(r, direction, styles), direction.get(r["no"], {}).get("kana"),
+                               accent_for(base_of(r)))
                 print(f"{r['no']:>3} {r['text']}\n    {q['kana']}")
         return
 
@@ -324,8 +373,7 @@ def main():
             sing_line(base, spk, direction[r["no"]]["sing"])
             print(f"{no:03d} {r['speaker']}: （歌）{direction[r['no']]['sing']}", file=sys.stderr)
             continue
-        q = make_query(apply_dict(r["text"], direction.get(r["no"], {}).get("yomi"), words, common), spk,
-                       direction.get(r["no"], {}).get("kana"))
+        q = make_query(text_of(r), spk, direction.get(r["no"], {}).get("kana"), accent_for(base))
         save_wav(base + ".wav", post("/synthesis", {"speaker": spk["id"]}, q))
         # 口パク用に、モーラごとの長さを含むクエリも残す
         with open(base + ".json", "w") as f:

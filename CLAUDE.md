@@ -49,7 +49,8 @@ Live2D のキャラ（四国めたん・ずんだもん・春日部つむぎ）�
     サムネイルは `"style": "bold"`（第11弾から。2026-12-11 に第1〜10弾・外伝・番外編もこの型に作り直して、Studio で差し替えた）。一覧の大きさ（320x180）で読めない小さい文字は入れない。主役（`"hero"`）の表情は `make_thumbnail.py --hero metan:exp_angry3 --out 〜` で見比べられる
   - `dict.tsv`（その回の読み）/ `subtitles_en.tsv`（英訳。手で直した訳はここに残る）/ `glossary_en.tsv`（その回の英訳の用語）
   - `notes.md`（経緯と「## 読みの確認」）/ `demo/`（撮影・検証の素材）/ `out/`（生成物。git 管理外）
-- `voice/` — `synth.py`（合成 → `out/voice/`）、`check.py`（読みのカナ・文字起こしとの比較）、`dict_common.tsv`（シリーズ共通の読み）
+- `voice/` — `synth.py`（合成 → `out/voice/`）、`check.py`（読みのカナ・文字起こしとの比較）、`dict_common.tsv`（シリーズ共通の読み）、
+  `mecari.py`（Mecari の読みとアクセント。`synth.py` のアクセントと `reading_diff.py --mecari` で使う）
 - `video/` — `render.py`（動画・字幕・概要欄）、`live2d_frames.py`（`.venv-live2d` で動く子プロセス）、`make_thumbnail.py`、
   `translate_srt.py` / `review_en.py`（英語字幕）、`publish_check.py`（公開前の確認）、`look_check.py`（任意）、
   `glossary_en.tsv`（シリーズ共通の英訳の用語）。`*_bench/` は測った記録（`notes.md`）
@@ -77,6 +78,7 @@ EPISODE=ep10 python3 video/render.py       # 前の回を作り直す
 | 使うところ | 既定 | 変え方 | ないとき |
 | --- | --- | --- | --- |
 | 合成（`synth.py`） | VOICEVOX ENGINE `http://localhost:50021` | `VOICEVOX_URL` | 必須 |
+| アクセント（`synth.py`、第15弾から） | Mecari を `~/src/mecari` でビルドしたもの（README の「Mecari」） | `MECARI_BIN` / `MECARI_MODEL`、`ACCENT=voicevox` で使わない | VOICEVOX のアクセントのまま作る（注意が出る） |
 | 第12弾の音声認識 6 台の声（`synth.py`） | Irodori-TTS v5 Small を uv で用意した `voice/asr_bench/out/Irodori-TTS/.venv/bin/python`（`voice/asr_bench/notes.md` の「Irodori」） | `IRODORI_PY` | 第12弾は必須 |
 | 文字起こし（`check.py` の比較） | whisper-server 互換 `http://127.0.0.1:7860/inference`（制作者の音声入力 Haas） | `ASR_URL` | 省く。読みは `--kana` で確かめられる |
 | 英訳（`translate_srt.py`） | llama-server `http://127.0.0.1:8080`、モデル `Hy-MT3-7B` | `LLM_URL` / `TRANSLATE_MODEL` | 英語字幕を省く |
@@ -88,6 +90,10 @@ EPISODE=ep10 python3 video/render.py       # 前の回を作り直す
 
 - 読みの直し：1 か所だけなら `yomi`（`build_direction.py` がある回はそちら）、その回で何度も出るなら `dict.tsv`、シリーズ共通なら `voice/dict_common.tsv`。
   VOICEVOX 本体のユーザー辞書は変えない。数字の読みはシリーズの決まりに合わせる（12B は「ジューニビー」、7B は「ナナビー」）
+- アクセント（句の区切りと、どこで下がるか）は Mecari のもので合成する（第15弾から。VOICEVOX のままだと「のだ」を別の句に切り、英字のあとに息継ぎが入って聞くに耐えない、制作者 2026-12-15）。
+  読みと無声化は VOICEVOX のまま。Mecari と読みが食い違う行は、その行だけ VOICEVOX のアクセントになる（第13弾で 97 行中 8 行）。
+  どちらで作ったかはクエリの `accent` に残り、作り直すときは前と同じほうで作るので、公開済みの回を `--only` で直しても、その行だけアクセントが変わることはない。
+  直したいアクセントがあれば、これまでどおり `kana` 列に書く。記録は `voice/kana_bench/notes.md` の「Mecari」
 - 公開（動画そのものの「公開」ボタン）は制作者が押す
 - 測ったこと・決めたこと・直したことは、その回の `notes.md` に日付付きで書く（制作者の判断なら「制作者」と書く）
 

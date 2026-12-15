@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""VOICEVOX の読み（カナ）と、別の辞書（Sudachi）の読みを突き合わせて、食い違う語を取り出す。
+"""VOICEVOX の読み（カナ）と、別の辞書（Sudachi か Mecari）の読みを突き合わせて、食い違う語を取り出す。
 
 VOICEVOX は OpenJTalk の辞書で読む。Sudachi は別の辞書なので、2 つの読みが食い違う語は、どちらかが読み違えている見込みが高い。
 食い違いはどちらが正しいとは限らない（「訳」を VOICEVOX はヤク、Sudachi はワケと読む。台本の意味ではヤクが正しい）ので、
@@ -8,14 +8,16 @@ VOICEVOX は OpenJTalk の辞書で読む。Sudachi は別の辞書なので、2
   .venv-sudachi/bin/python voice/reading_diff.py "最初の 8 秒から、5 分の 1。"
 
 Sudachi は .venv-sudachi に入れる（README の check.py の説明のところ）。
+Mecari（voice/mecari.py）で比べるときは、mecari.analyze() の 1 行分を diff() の tokens に渡す。Sudachi は要らない。
+
+  python3 voice/reading_diff.py --mecari "最初の 8 秒から、5 分の 1。"
 """
 import difflib
 import json
+import os
 import re
 import sys
 import unicodedata
-
-from sudachipy import Dictionary, SplitMode
 
 _TOKENIZER = None
 
@@ -32,6 +34,7 @@ PARTICLE = {"ハ": "ワ", "ヘ": "エ", "ヲ": "オ"}
 def tokenizer():
     global _TOKENIZER
     if _TOKENIZER is None:
+        from sudachipy import Dictionary, SplitMode
         _TOKENIZER = Dictionary().create(SplitMode.C)
     return _TOKENIZER
 
@@ -81,6 +84,17 @@ def loose(kana, after_number=False):
     return k if after_number else k.translate(DAKU)
 
 
+def same(a, b, after_number, strict=False):
+    """2 つの読みを同じとみなすか。strict は Mecari のとき：文の中で読むので、連濁・促音の違いも見逃さない
+    （伸ばす音の書き方と長さだけそろえる）。MECARI_LOOSE=1 で Sudachi と同じゆるい比べ方にする。"""
+    if strict and os.environ.get("MECARI_LOOSE") != "1":
+        def k(x):
+            x = canon(x).replace("ヅ", "ズ").replace("ヂ", "ジ")
+            return "".join(c for i, c in enumerate(x) if not (i and c in "アイウエオ" and VOWELS.get(x[i - 1]) == c))
+        return k(a) == k(b)
+    return loose(a, after_number) == loose(b, after_number)
+
+
 def plain(kana):
     """VOICEVOX のカナから、アクセント・区切り・無声化の印と句読点を外す。"""
     return re.sub(r"['/_、。？！?!\s]", "", kana)
@@ -101,13 +115,8 @@ def all_kanji(surface):
     return bool(s) and all(c.isdigit() or "一" <= c <= "鿿" or c in "々〆ヶ" for c in s)
 
 
-def diff(text, kana, every=False):
-    """食い違う語の一覧 [{"surface", "sudachi", "voicevox", "after_number"}]。kana は VOICEVOX の audio_query の kana。
-    every=True なら、食い違わない語も含めて、読み違えようがある語をすべて返す（LLM に全部読ませるとき）。"""
-    vv = light(plain(kana))
-    parts, spans = [], []  # Sudachi の読みをつないだ文字列と、語ごとの (始まり, 終わり, 語, 読み)
-    pos = 0
-    prev_num = False
+def sudachi_words(text):
+    """Sudachi の語ごとの (語, 読み, 数字か, 文の中での始まり, 終わり)。読みのない語（記号・英字）は読みを None にする。"""
     for m in tokenizer().tokenize(text):
         pos_tag = m.part_of_speech()[0]
         reading = m.reading_form()
@@ -115,19 +124,47 @@ def diff(text, kana, every=False):
             continue
         is_num = m.part_of_speech()[1] == "数詞" or m.surface().isdigit()
         if pos_tag == "補助記号" or not reading or not is_kana(reading):
-            prev_num = is_num
-            continue  # 記号や、読みのわからない英字は飛ばす（VOICEVOX 側では挿入として扱われる）
+            yield m.surface(), None, is_num, m.begin(), m.end()
+            continue
         if m.surface().startswith("言") and reading.startswith("ユ"):
             reading = "イ" + reading[1:]  # 言う：Sudachi はユウ、VOICEVOX はイウ。どちらも正しい
         if pos_tag == "助詞" and reading in PARTICLE:
             reading = PARTICLE[reading]
+        yield m.surface(), reading, is_num, m.begin(), m.end()
+
+
+def mecari_words(tokens):
+    """Mecari の語を sudachi_words と同じ形にする。読みは発音どおり（助詞の は → ワ）で出てくる。
+    文の中での位置は出てこないので、語の長さと、前に空白があったかから数える。"""
+    pos = 0
+    for t in tokens:
+        pos += t["space"]
+        begin, pos = pos, pos + len(t["surface"])
+        s = unicodedata.normalize("NFKC", t["surface"])
+        pron = t["pron"]
+        if pron and s.startswith("言") and pron.startswith("ユ"):
+            pron = ("イウ" + pron[2:]) if pron.startswith("ユー") else ("イ" + pron[1:])  # 言う：発音どおりのユーで出てくる。VOICEVOX のイウも正しい
+        yield t["surface"], pron, s.isdigit(), begin, pos
+
+
+def diff(text, kana, every=False, tokens=None):
+    """食い違う語の一覧 [{"surface", "sudachi", "voicevox", "after_number"}]。kana は VOICEVOX の audio_query の kana。
+    every=True なら、食い違わない語も含めて、読み違えようがある語をすべて返す（LLM に全部読ませるとき）。"""
+    vv = light(plain(kana))
+    parts, spans = [], []  # 別の辞書の読みをつないだ文字列と、語ごとの (始まり, 終わり, 語, 読み, 数字のあとか, 文の中での終わり)
+    pos = 0
+    prev_num = False
+    for surface, reading, is_num, begin, end in (sudachi_words(text) if tokens is None else mecari_words(tokens)):
+        if reading is None:
+            prev_num = is_num
+            continue  # 記号や、読みのわからない英字は飛ばす（VOICEVOX 側では挿入として扱われる）
         r = light(reading)
         # 漢字・数字の語が続くとき（一＋杯、三日＋三晩）は、ひとまとまりで読むので 1 つにまとめる
-        if spans and all_kanji(m.surface()) and all_kanji(spans[-1][2]) and spans[-1][5] == m.begin():
+        if spans and all_kanji(surface) and all_kanji(spans[-1][2]) and spans[-1][5] == begin:
             p0 = spans.pop()
-            spans.append((p0[0], pos + len(r), p0[2] + m.surface(), p0[3] + reading, p0[4], m.end()))
+            spans.append((p0[0], pos + len(r), p0[2] + surface, p0[3] + reading, p0[4], end))
         else:
-            spans.append((pos, pos + len(r), m.surface(), reading, prev_num, m.end()))
+            spans.append((pos, pos + len(r), surface, reading, prev_num, end))
         parts.append(r)
         pos += len(r)
         prev_num = is_num
@@ -148,7 +185,7 @@ def diff(text, kana, every=False):
         j_end = next((j1 + (end - i1) if tag == "equal" else j2) for tag, i1, i2, j1, j2 in ops if i1 < end <= i2) \
             if any(i1 < end <= i2 for _, i1, i2, _, _ in ops) else len(vv)
         seg = vv[j_start:j_end]
-        if loose(seg, after_number) == loose(reading, after_number) and not every:
+        if same(seg, reading, after_number, strict=tokens is not None) and not every:
             continue
         found.append({"surface": surface, "sudachi": reading, "voicevox": seg, "after_number": after_number})
     return found
@@ -157,8 +194,14 @@ def diff(text, kana, every=False):
 if __name__ == "__main__":
     sys.path.insert(0, __file__.rsplit("/", 1)[0])
     import synth
-    text = sys.argv[1]
+    use_mecari = sys.argv[1] == "--mecari"
+    text = sys.argv[-1]
     kana = json.loads(synth.post("/audio_query", {"speaker": 2, "text": text}))["kana"]
     print(kana)
-    for f in diff(text, kana):
-        print(f"{f['surface']}: VOICEVOX {f['voicevox']} / Sudachi {f['sudachi']}")
+    tokens = None
+    if use_mecari:
+        import mecari
+        tokens = mecari.analyze([text])[0]
+        print(mecari.to_kana(tokens))
+    for f in diff(text, kana, tokens=tokens):
+        print(f"{f['surface']}: VOICEVOX {f['voicevox']} / {'Mecari' if use_mecari else 'Sudachi'} {f['sudachi']}")

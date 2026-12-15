@@ -91,10 +91,14 @@ def current_kana(lines):
     common = [(w["surface"], w["reading"]) for w in synth.load_tsv(os.path.join(HERE, "dict_common.tsv"))]
     direction = {d["no"]: d for d in synth.load_tsv(episode.path("direction.tsv"))}
     styles = synth.style_ids()
+    texts = {r["no"]: synth.apply_dict(r["text"], direction.get(r["no"], {}).get("yomi"), words, common) for r, _, _ in lines}
+    if synth.mecari():
+        synth.mecari().prefetch(texts.values())
     for r, q, _ in lines:
         d = direction.get(r["no"], {})
-        yield r, q, synth.make_query(synth.apply_dict(r["text"], d.get("yomi"), words, common),
-                                     synth.voice_for(r, direction, styles), d.get("kana"))["kana"]
+        # アクセントは、合成したときと同じほう（クエリの accent）で作り直して比べる
+        yield r, q, synth.make_query(texts[r["no"]], synth.voice_for(r, direction, styles), d.get("kana"),
+                                     q.get("accent", "voicevox"))["kana"]
 
 
 def stale_lines():

@@ -8,6 +8,9 @@
   .venv-sudachi/bin/python voice/kana_bench.py sudachi           # Sudachi の読みと食い違う語に印を付けるだけ → sudachi.tsv
   .venv-sudachi/bin/python voice/kana_bench.py sudachi <モデル>  # 食い違う語を LLM に読ませ、VOICEVOX と比べる
                                                                  # → <モデル>.sudachi-read.tsv
+  python3 voice/kana_bench.py mecari                         # Mecari の読みと食い違う語に印を付けるだけ → mecari.tsv
+  python3 voice/kana_bench.py mecari <モデル>                # Mecari と食い違う語を LLM に読ませる → <モデル>.mecari-read.tsv
+  python3 voice/kana_bench.py accent                         # 正しい読みの行で、VOICEVOX と Mecari のアクセントがどれだけ食い違うか
   METHOD=choose ...（同じ）   # 読ませずに、VOICEVOX と Sudachi のどちらの読みか二択で選ばせる → .sudachi-choose.tsv
   METHOD=readall ...（同じ）  # 食い違わない語も含めて、漢字・数字の語を全部読ませる → .sudachi-readall.tsv
 
@@ -210,7 +213,7 @@ def read_word(model, text, surface):
         return json.load(res)["choices"][0]["message"]["content"]
 
 
-def sudachi(model=None):
+def sudachi(model=None, source="sudachi"):
     """Sudachi の読みと食い違う語を取り出す。model があれば、語ごとに VOICEVOX と Sudachi のどちらの読みか選ばせる。
     VOICEVOX の読みを選べばその語は正しい、Sudachi か「どちらも間違い」を選べば読み違いとする。
     A と B のどちらに VOICEVOX を置くかは問題ごとに入れ替える（いつも A を選ぶ癖で点が取れないように）。"""
@@ -218,7 +221,13 @@ def sudachi(model=None):
     import reading_diff
     method = os.environ.get("METHOD", "read")
     cases = synth.load_tsv(CASES)
-    name = "sudachi" if model is None else re.sub(r"[^A-Za-z0-9._-]", "_", model) + f".sudachi-{method}"
+    toks = {}
+    if source == "mecari":
+        import mecari
+        toks = dict(zip((c["id"] for c in cases), mecari.analyze([c["text"] for c in cases])))
+    if source == "mecari" and os.environ.get("MECARI_LOOSE") == "1":
+        source = "mecari-loose"
+    name = source if model is None else re.sub(r"[^A-Za-z0-9._-]", "_", model) + f".{source}-{method}"
     path = os.path.join(OUT, name + ".tsv")
     fields = ["id", "label", "verdict", "word", "read", "correct", "seconds", "raw"]
     with open(path, "w", newline="") as f:
@@ -226,7 +235,8 @@ def sudachi(model=None):
         w.writeheader()
         for i, c in enumerate(cases, 1):
             t = time.time()
-            flags = reading_diff.diff(c["text"], c["kana"], every=model is not None and method == "readall")
+            flags = reading_diff.diff(c["text"], c["kana"], every=model is not None and method == "readall",
+                                      tokens=toks.get(c["id"]))
             bad, notes = [], []
             for fl in flags:
                 vv, su = reading_diff.canon(fl["voicevox"]), reading_diff.canon(fl["sudachi"])
@@ -271,6 +281,59 @@ def sudachi(model=None):
     print(path)
 
 
+def pitches(kana):
+    """AquesTalk 風のカナを、モーラごとの (モーラ, 高いか, 句の頭か) にする。東京式：句の頭は低く（核が頭なら高く）、
+    核まで高く、核のあとは低い。VOICEVOX は平板も句の最後に ' を付けるので、句の中では尾高と同じに見える。"""
+    import mecari
+    out = []
+    for ph in re.split(r"[/、。？！?!]", kana.replace("_", "")):
+        if not ph:
+            continue
+        m = mecari.morae(ph.replace("'", ""))
+        a = len(mecari.morae(ph.split("'")[0])) if "'" in ph else len(m)
+        for i, mora in enumerate(m, 1):
+            out.append((mora, (i == 1 and a == 1) or (1 < i <= a), i == 1))
+    return out
+
+
+def accent():
+    """読みの正しい行（label ok）で、VOICEVOX と Mecari のアクセントを比べる。読みの同じモーラだけを見る。
+    食い違いの多い行から accent.tsv に書く（聞き比べる行を選ぶのに使う）。"""
+    import difflib
+    import mecari
+    cases = [c for c in synth.load_tsv(CASES) if c["label"] == "ok"]
+    toks = mecari.analyze([c["text"] for c in cases])
+    total = same_pitch = same_head = lines_same = 0
+    rows = []
+    for c, t in zip(cases, toks):
+        mk = mecari.to_kana(t)
+        a, b = pitches(c["kana"]), pitches(mk)
+        sm = difflib.SequenceMatcher(None, [x[0] for x in a], [x[0] for x in b], autojunk=False)
+        n = diff_p = diff_h = 0
+        for tag, i1, i2, j1, j2 in sm.get_opcodes():
+            if tag != "equal":
+                continue
+            for x, y in zip(a[i1:i2], b[j1:j2]):
+                n += 1
+                diff_p += x[1] != y[1]
+                diff_h += x[2] != y[2]
+        total += n
+        same_pitch += n - diff_p
+        same_head += n - diff_h
+        lines_same += diff_p == 0
+        rows.append({"id": c["id"], "morae": n, "pitch_diff": diff_p, "phrase_diff": diff_h,
+                     "text": c["text"], "voicevox": c["kana"], "mecari": mk})
+    print(f"行: {len(cases)}（アクセントが全部同じ {lines_same} 行）")
+    print(f"読みの同じモーラ: {total}、高低が同じ {same_pitch}（{same_pitch / total:.1%}）、句の頭が同じ {same_head}（{same_head / total:.1%}）")
+    rows.sort(key=lambda r: -r["pitch_diff"])
+    path = os.path.join(OUT, "accent.tsv")
+    with open(path, "w", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=list(rows[0]), delimiter="\t")
+        w.writeheader()
+        w.writerows(rows)
+    print(path)
+
+
 def same(r):
     kata = lambda t: "".join(chr(ord(c) + 0x60) if "ぁ" <= c <= "ゖ" else c for c in plain(t)).replace("ー", "")  # noqa: E731
     return r["verdict"] == "ng" and r["read"] and kata(r["read"]) == kata(r["correct"])
@@ -280,7 +343,7 @@ def score():
     cases = {c["id"]: c for c in synth.load_tsv(CASES)}
     print("モデル\t読み違いを見つけた\t語まで当てた\t正しい行を間違いと言った\t1 問の秒数")
     for name in sorted(os.listdir(OUT)):
-        if name == "cases.tsv" or not name.endswith(".tsv"):
+        if name in ("cases.tsv", "accent.tsv") or not name.endswith(".tsv"):
             continue
         res = synth.load_tsv(os.path.join(OUT, name))
         ng = [r for r in res if r["label"] == "ng"]
@@ -300,4 +363,6 @@ def score():
 if __name__ == "__main__":
     cmd = sys.argv[1] if len(sys.argv) > 1 else "score"
     {"build": build, "run": lambda: run(sys.argv[2]), "score": score,
-     "sudachi": lambda: sudachi(sys.argv[2] if len(sys.argv) > 2 else None)}[cmd]()
+     "sudachi": lambda: sudachi(sys.argv[2] if len(sys.argv) > 2 else None),
+     "mecari": lambda: sudachi(sys.argv[2] if len(sys.argv) > 2 else None, "mecari"),
+     "accent": accent}[cmd]()

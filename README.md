@@ -198,6 +198,11 @@ VOICEVOX 本体のユーザー辞書は変更しません。英字の語は単�
 
 - `python3 voice/check.py --kana`：合成した読み（カナ）を全行出します。「5分の1」を「ゴフンノイチ」と読むような、同じ字の読み違いはここでしか見つかりません。辞書や読みを直したのにまだ合成し直していない行には「※合成し直し」と付きます。
 - 手元の LLM に読みを確かめさせる実験（`voice/kana_bench.py`、記録は `voice/kana_bench/notes.md`）。別の辞書の読みと突き合わせる `voice/reading_diff.py` は Sudachi を使います：`python3 -m venv .venv-sudachi && .venv-sudachi/bin/pip install sudachipy sudachidict_core`
+- Mecari（Google の読みとアクセントの予測、Apache 2.0）：第15弾から、`voice/synth.py` はアクセント（句の区切りと、どこで下がるか）を Mecari のものにして合成します（読みは VOICEVOX のまま。ないときは VOICEVOX のアクセントのまま作ります）。
+  読みの突き合わせにも使えます（`voice/mecari.py`、`python3 voice/reading_diff.py --mecari "文"`）。
+  ビルドには bazelisk・clang・libc++ が要ります（Arch なら `pacman -S bazelisk clang libc++`）。Gloop が libstdc++ を受け付けないので、Bazel の自動設定に libc++ を渡します。
+  `git clone https://github.com/google/mecari ~/src/mecari && cd ~/src/mecari && CC=clang CXX=clang++ BAZEL_CXXOPTS=-stdlib=libc++ BAZEL_LINKOPTS=-stdlib=libc++:-lm BAZEL_LINKLIBS=-lc++ bazelisk build -c opt //mecari:mecari_analyze_main`（初回は 5 分ほど）。
+  モデルは [Releases](https://github.com/google/mecari/releases) の `mecari_prons_pitch.bin.xz` を `~/src/mecari-models/` に置いて `unxz` します。場所は `MECARI_BIN`・`MECARI_MODEL` で変えられます。
 - `python3 voice/check.py`：合成した声を文字起こしのサーバー（既定は音声入力で常駐している Haas の whisper-server 互換の口 `http://127.0.0.1:7860/inference`。`ASR_URL` で変えられる）に送り、台本とずれている行を、ずれの大きい順に出します（第1弾では「Qwen 3」が「クエン酸」と書き取られて見つかりました）。英語をカタカナで書き取るだけのずれも出るので、上から耳で確かめてください。
 
 確認用に、`video/render.py --preview 30`（先頭 30 秒）、`--start 1000 --preview 40`（1000 秒から 40 秒）、`--still 64`（64 行目の 1 コマ）、`--description`（概要欄だけ）が使えます。
