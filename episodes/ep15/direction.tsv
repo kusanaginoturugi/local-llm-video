@@ -119,11 +119,13 @@ no	speaker	style	intonation	speed	gap	motion	react	sound	yomi	kana	memo
 118	つむぎ						exp_surprise				
 119	めたん						exp_1				
 120	めたん						exp_1				
-121	ずんだもん						exp_laugh				
-122	めたん				0.5		exp_laugh+mtnBody_point				
-123	めたん						exp_1		行の=ぎょうの;「ビザ」=「びざ」;「ン」=「うん」		
-124	つむぎ						exp_1				
-125	めたん				0.4		exp_shy				
-126	ずんだもん						exp_laugh+mtnBody_laugh				
-127	Luna				0.4						
-128	めたん						exp_laugh				
+121	めたん						exp_shy				
+122	めたん						exp_1+mtnBody_point				
+123	ずんだもん						exp_laugh				
+124	めたん				0.5		exp_laugh+mtnBody_point				
+125	めたん						exp_1		行の=ぎょうの;「ビザ」=「びざ」;「ン」=「うん」		
+126	つむぎ						exp_1				
+127	めたん				0.4		exp_shy				
+128	ずんだもん						exp_laugh+mtnBody_laugh				
+129	Luna				0.4						
+130	めたん						exp_laugh				

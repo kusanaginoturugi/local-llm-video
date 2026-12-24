@@ -51,9 +51,10 @@ SCREENS = {
     113: "決着の再実行",
     117: "再実行：5 本とも直した",
     119: "外れを 2 回続けて引く確率",
-    123: "パイプラインの宿題",
-    126: "Luna たんの成績表",
-    128: "エンディング",
+    121: "遅い PC にだけあったメモ",
+    125: "パイプラインの宿題",
+    128: "Luna たんの成績表",
+    130: "エンディング",
 }
 
 GAP = {
@@ -83,9 +84,9 @@ GAP = {
     109: 0.3,
     112: 0.6,
     117: 0.3,
-    122: 0.5,
-    125: 0.4,
+    124: 0.5,
     127: 0.4,
+    129: 0.4,
 }
 
 MOTION = {
@@ -101,7 +102,7 @@ MOTION = {
 
 # 読み（synth.py と check.py --kana で確かめて足す）
 YOMI = {
-    123: "行の=ぎょうの;「ビザ」=「びざ」;「ン」=「うん」",
+    125: "行の=ぎょうの;「ビザ」=「びざ」;「ン」=「うん」",
 }
 
 # 行ごとのカナ（AquesTalk 風）。合成して聞いてから足す
@@ -224,19 +225,21 @@ REACT = {
     118: "exp_surprise",
     119: "exp_1",
     120: "exp_1",
-    121: "exp_laugh",
-    122: "exp_laugh+mtnBody_point",
+    121: "exp_shy",
+    122: "exp_1+mtnBody_point",
+    123: "exp_laugh",
+    124: "exp_laugh+mtnBody_point",
     # 9. 締め
-    123: "exp_1",
-    124: "exp_1",
-    125: "exp_shy",
-    126: "exp_laugh+mtnBody_laugh",
-    128: "exp_laugh",
+    125: "exp_1",
+    126: "exp_1",
+    127: "exp_shy",
+    128: "exp_laugh+mtnBody_laugh",
+    130: "exp_laugh",
 }
 
 
 def main():
-    assert len(LINES) == 128, f"expected 128 lines, got {len(LINES)}"
+    assert len(LINES) == 130, f"expected 130 lines, got {len(LINES)}"
     for i, (speaker, _) in enumerate(LINES, 1):
         assert speaker != "Luna" or i not in REACT, f"line {i}: Luna has no Live2D"
     with (HERE / "screens.tsv").open("w", newline="") as f:
