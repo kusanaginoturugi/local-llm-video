@@ -84,44 +84,46 @@ no	speaker	style	intonation	speed	gap	motion	react	sound	yomi	kana	memo
 83	ずんだもん						exp_sad3				
 84	Luna										
 85	つむぎ				0.5		exp_laugh				
-86	めたん						exp_1+mtnBody_point				
-87	めたん						exp_sad				
-88	Luna										
-89	めたん						exp_angry				
-90	つむぎ						exp_laugh2				
-91	めたん						exp_sad2				
-92	Luna										
-93	めたん						exp_sad3+mtnFace_sad				
-94	ずんだもん						exp_sad				
-95	めたん						exp_laugh+mtnBody_point				
-96	Luna				0.3						
-97	つむぎ				0.2	jump	exp_surprise2				
-98	めたん						exp_laugh2				
-99	Luna				0.3	jump					
-100	ずんだもん						exp_laugh+mtnBody_laugh				
-101	めたん						exp_1				
-102	Luna				0.4						
+86	めたん						exp_sad				
+87	つむぎ						exp_surprise				
+88	めたん						exp_1+mtnBody_point				
+89	めたん						exp_sad				
+90	Luna										
+91	めたん						exp_angry				
+92	つむぎ						exp_laugh2				
+93	めたん						exp_sad2				
+94	Luna										
+95	めたん						exp_sad3+mtnFace_sad				
+96	ずんだもん						exp_sad				
+97	めたん						exp_laugh+mtnBody_point				
+98	Luna				0.3						
+99	つむぎ				0.2	jump	exp_surprise2				
+100	めたん						exp_laugh2				
+101	Luna				0.3	jump					
+102	ずんだもん						exp_laugh+mtnBody_laugh				
 103	めたん						exp_1				
-104	めたん						exp_sad3				
-105	Luna										
-106	めたん						exp_shy				
-107	つむぎ				0.3		exp_laugh3				
-108	めたん						exp_shy2				
-109	Luna										
-110	めたん				0.6		exp_angry2				
-111	つむぎ						exp_1				
-112	めたん						exp_1+mtnBody_point				
-113	めたん						exp_1				
-114	ずんだもん						pose_Jaw+mtnBody_think				
-115	めたん				0.3	jump	exp_laugh2+mtnBody_point				
-116	つむぎ						exp_surprise				
-117	めたん						exp_1				
-118	めたん						exp_1				
-119	ずんだもん						exp_laugh				
-120	めたん				0.5		exp_laugh+mtnBody_point				
-121	めたん						exp_1		行の=ぎょうの		
-122	つむぎ						exp_1				
-123	めたん				0.4		exp_shy				
-124	ずんだもん						exp_laugh+mtnBody_laugh				
-125	Luna				0.4						
-126	めたん						exp_laugh				
+104	Luna				0.4						
+105	めたん						exp_1				
+106	めたん						exp_sad3				
+107	Luna										
+108	めたん						exp_shy				
+109	つむぎ				0.3		exp_laugh3				
+110	めたん						exp_shy2				
+111	Luna										
+112	めたん				0.6		exp_angry2				
+113	つむぎ						exp_1				
+114	めたん						exp_1+mtnBody_point				
+115	めたん						exp_1				
+116	ずんだもん						pose_Jaw+mtnBody_think				
+117	めたん				0.3	jump	exp_laugh2+mtnBody_point				
+118	つむぎ						exp_surprise				
+119	めたん						exp_1				
+120	めたん						exp_1				
+121	ずんだもん						exp_laugh				
+122	めたん				0.5		exp_laugh+mtnBody_point				
+123	めたん						exp_1		行の=ぎょうの;「ビザ」=「びざ」;「ン」=「うん」		
+124	つむぎ						exp_1				
+125	めたん				0.4		exp_shy				
+126	ずんだもん						exp_laugh+mtnBody_laugh				
+127	Luna				0.4						
+128	めたん						exp_laugh				
