@@ -11,6 +11,10 @@ THUMBNAIL = {
     "hook": ("遅い PC のほうが", "点が高い！？"),
     "accent": (230, 60, 60),
     "hero": ("zundamon", "exp_surprise2"),
+    "variants": {
+        "luna": {"hook": ("いちばん安い AI が", "留年の危機！？"), "hero": ("metan", "exp_sad4")},
+        "gap": {"hook": ("同じ AI・同じ指示で", "点が 4 倍ちがう！？"), "hero": ("tsumugi", "exp_surprise2")},
+    },
     # 前の型で作るときに使う（make_thumbnail.py が読む）
     "color": (235, 150, 120),
     "title": "クラウド LLM",
