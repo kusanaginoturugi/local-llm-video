@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
-"""合成した声が台本どおりに読めているかを確かめる。見方は 2 つある。
+"""合成した声が台本どおりに読めているかを確かめる。見方は 3 つある。
 
   python3 voice/check.py --kana     # 合成した読み（カナ）を全行出す。読み違いは、まずここで字で探す
   python3 voice/check.py            # 文字起こしして、台本との似ている度合いが低い行から 20 行を表示
+  python3 voice/check.py --llm nemetron-bolt --only 75  # 台本だけで別に読ませ、合成カナと違う語を出す
   python3 voice/check.py --all      # 文字起こしの全行を表示
   python3 voice/check.py --only 33  # 指定した行だけ（--kana と一緒にも使える）
 
@@ -126,6 +127,58 @@ def show_kana(lines):
         print(f"\n辞書や読みが合成したときと違う行: {','.join(stale)}（voice/synth.py --only {','.join(stale)}）")
 
 
+READ_IN_CONTEXT = """台詞の「{surface}」が文中で何を意味するかをまず短く書き、その意味に合う読みを全角カタカナで答えてください。
+後ろの名詞や動詞を手がかりに、同じ漢字の別の読みも検討してください。対象語だけの読みを、送り仮名・促音を含めて答えてください。
+台詞：{text}
+JSON だけで答えてください：{{"meaning":"この文での意味","reading":"カタカナ"}}"""
+
+
+def predict_reading(model, text, surface):
+    import kana_bench
+    import mecari
+    import reading_diff
+
+    raw = kana_bench.read_word(model, text, surface, prompt=READ_IN_CONTEXT)
+    try:
+        reading = json.loads(raw)["reading"]
+    except (ValueError, KeyError, TypeError):
+        return None
+    if isinstance(reading, str):
+        kana = mecari.kata(reading.strip())
+        if kana and reading_diff.is_kana(kana):
+            return kana
+    return None
+
+
+def show_reading_diffs(lines, model):
+    """辞書と合成の読みが一致する語も含め、台本と対象語だけを LLM に渡す。"""
+    import mecari
+    import reading_diff
+
+    mismatches = invalid = checked = 0
+    tokens = mecari.analyze([r["text"] for r, _, _ in lines])
+    for (r, q, _), words in zip(lines, tokens, strict=True):
+        text = r["text"]
+        for word in reading_diff.diff(text, q["kana"], every=True, tokens=words):
+            surface = word["surface"]
+            context = text
+            if text.count(surface) > 1:
+                # 「空の箱と空の色」のように同じ語が複数あるときは、今回の位置を示す。
+                end = word["end"]
+                context = text[:end - len(surface)] + "【" + surface + "】" + text[end:]
+            checked += 1
+            predicted = predict_reading(model, context, surface)
+            actual = word["voicevox"]
+            if not predicted or not actual:
+                invalid += 1
+            elif reading_diff.same(actual, predicted, word["after_number"], strict=True):
+                continue
+            else:
+                mismatches += 1
+            print(f"{r['no']:>3} {r['speaker']}：{context}\n    {surface}  合成: {actual or '抽出不能'}  予測: {predicted or '判定不能'}", flush=True)
+    print(f"VOICEVOX {len(lines)} 行・{checked} 語を確認。読みの違い {mismatches} 件、判定不能 {invalid} 件（{model}）")
+
+
 def show_heard(lines, args):
     results = []
     for r, _, wav in lines:
@@ -143,7 +196,9 @@ def show_heard(lines, args):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--kana", action="store_true", help="合成した読み（カナ）を全行表示する")
+    mode = ap.add_mutually_exclusive_group()
+    mode.add_argument("--llm", metavar="MODEL", help="台本から読みを予測し、合成時のカナと食い違う語を表示する（Mecari が必要）")
+    mode.add_argument("--kana", action="store_true", help="合成した読み（カナ）を全行表示する")
     ap.add_argument("--all", action="store_true", help="文字起こしの全行を表示する")
     ap.add_argument("--top", type=int, default=20, help="文字起こしで表示する行数（既定 20）")
     ap.add_argument("--only", help="調べる行番号（カンマ区切り）")
@@ -151,8 +206,25 @@ def main():
     only = {int(n) for n in args.only.split(",")} if args.only else None
 
     lines = spoken_lines(only)
+    voiced = [line for line in lines if line[1]["accent_phrases"]]
     if args.kana:
-        show_kana([l for l in lines if l[1]["accent_phrases"]])
+        show_kana(voiced)
+    elif args.llm:
+        if not voiced:
+            sys.exit("確認できる VOICEVOX の行がありません")
+        if os.environ.get("LLM_URL"):
+            show_reading_diffs(voiced, args.llm)
+        else:
+            # 親シェルの EXIT trap で専用サーバーを止める。子には接続先を渡す。
+            lib = os.environ.get("LLM_BATCH_LIB", os.path.join(HERE, "../../llamacpp-settings/bin/llm-batch.sh"))
+            command = """
+                . "$1"
+                start_batch_llm "$2"
+                shift 2
+                LLM_URL="$batch_base" "$@"
+            """
+            sys.exit(subprocess.call(["sh", "-ec", command, "check.py", lib, args.llm,
+                                      sys.executable, *sys.orig_argv[1:]]))
     else:
         show_heard(lines, args)
 

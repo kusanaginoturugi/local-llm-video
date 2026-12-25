@@ -148,7 +148,7 @@ def mecari_words(tokens):
 
 
 def diff(text, kana, every=False, tokens=None):
-    """食い違う語の一覧 [{"surface", "sudachi", "voicevox", "after_number"}]。kana は VOICEVOX の audio_query の kana。
+    """食い違う語の一覧 [{"surface", "sudachi", "voicevox", "after_number", "end"}]。kana は VOICEVOX の audio_query の kana。
     every=True なら、食い違わない語も含めて、読み違えようがある語をすべて返す（LLM に全部読ませるとき）。"""
     vv = light(plain(kana))
     parts, spans = [], []  # 別の辞書の読みをつないだ文字列と、語ごとの (始まり, 終わり, 語, 読み, 数字のあとか, 文の中での終わり)
@@ -172,7 +172,7 @@ def diff(text, kana, every=False, tokens=None):
     su_c = su
     ops = difflib.SequenceMatcher(None, su_c, vv, autojunk=False).get_opcodes()
     found = []
-    for start, end, surface, reading, after_number, _ in spans:
+    for start, end, surface, reading, after_number, text_end in spans:
         if not needs_check(surface):
             continue
         bad = [(i1, i2, j1, j2) for tag, i1, i2, j1, j2 in ops if tag != "equal"
@@ -187,7 +187,8 @@ def diff(text, kana, every=False, tokens=None):
         seg = vv[j_start:j_end]
         if same(seg, reading, after_number, strict=tokens is not None) and not every:
             continue
-        found.append({"surface": surface, "sudachi": reading, "voicevox": seg, "after_number": after_number})
+        found.append({"surface": surface, "sudachi": reading, "voicevox": seg, "after_number": after_number,
+                      "end": text_end})
     return found
 
 

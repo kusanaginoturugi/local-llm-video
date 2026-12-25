@@ -11,6 +11,8 @@ HIDDEN = {19, 20, 21, 22, 25, 26, 27, 28, 40, 41, 42, 43, 45, 46, 47, 71, 72, 79
 
 hit, miss, false, empty, secs = [], [], [], [], []
 rows = [ln.rstrip("\n").split("\t") for ln in open(sys.argv[1])]
+if sorted(int(row[0]) for row in rows) != list(range(1, 93)):
+    sys.exit("ep10 は 001〜092 が各 1 件必要です。欠落・重複を確認してください。")
 for no, sec, ans in rows:
     no, ans = int(no), json.loads(ans)
     secs.append(float(sec))

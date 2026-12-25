@@ -202,9 +202,9 @@ READ = """次の文の中の「{surface}」は、この文ではどう読みま�
 JSON だけで答えてください。例: {{"reading": "カタカナ"}}"""
 
 
-def read_word(model, text, surface):
+def read_word(model, text, surface, prompt=READ):
     body = {"model": model, "temperature": 0, "max_tokens": 4096,
-            "messages": [{"role": "user", "content": READ.format(text=text, surface=surface)}],
+            "messages": [{"role": "user", "content": prompt.format(text=text, surface=surface)}],
             "response_format": {"type": "json_object"},
             "chat_template_kwargs": {"enable_thinking": False}}
     req = urllib.request.Request(f"{LLM}/v1/chat/completions", data=json.dumps(body).encode(), method="POST",

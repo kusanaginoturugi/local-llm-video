@@ -81,9 +81,9 @@ EPISODE=ep10 python3 video/render.py       # 前の回を作り直す
 | アクセント（`synth.py`、第15弾から） | Mecari を `~/src/mecari` でビルドしたもの（README の「Mecari」） | `MECARI_BIN` / `MECARI_MODEL`、`ACCENT=voicevox` で使わない | VOICEVOX のアクセントのまま作る（注意が出る） |
 | 第12弾の音声認識 6 台の声（`synth.py`） | Irodori-TTS v5 Small を uv で用意した `voice/asr_bench/out/Irodori-TTS/.venv/bin/python`（`voice/asr_bench/notes.md` の「Irodori」） | `IRODORI_PY` | 第12弾は必須 |
 | 文字起こし（`check.py` の比較） | whisper-server 互換 `http://127.0.0.1:7860/inference`（制作者の音声入力 Haas） | `ASR_URL` | 省く。読みは `--kana` で確かめられる |
-| 英訳（`translate_srt.py`） | llama-server `http://127.0.0.1:8080`、モデル `Hy-MT3-7B` | `LLM_URL` / `TRANSLATE_MODEL` | 英語字幕を省く |
+| 英訳（`translate_srt.py`） | llama-server `http://127.0.0.1:8080`、モデル `plamo-3-translate-0.8b` | `LLM_URL` / `TRANSLATE_MODEL` | 英語字幕を省く |
 | 英訳の見直し（`review_en.py`） | `agy`（Antigravity の CLI）の `gemini-4-hydrogen-medium` | `REVIEW_MODEL` | エージェントが全行を見比べる |
-| 隠れた文字探し（`look_check.py`、任意） | llama-server の gemma-4-12B | `LLM_URL` / `LOOK_MODEL` | 使わなくてよい |
+| 隠れた文字探し（`look_check.py`、任意） | 検査専用 llama-server の Qwen3.5-4B | `LLM_URL` / `LOOK_MODEL` | 使わなくてよい |
 | 映像のエンコード（`render.py`） | NVENC（NVIDIA） | `VCODEC=x264` | x264 にする |
 
 ## 作業上の決まり
@@ -123,22 +123,26 @@ EPISODE=ep10 python3 video/render.py       # 前の回を作り直す
    - 数字と助数詞（5分の1 → ゴフン、1本・3升・一枚など）
    - 1 字の漢字で読みが何通りもあるもの（章 → アキラ、度 → タビ、方、生、行、上手、今日、一日など）
    - 人名・地名・古い言葉・専門用語（連濁するかどうかも：速記本、四斗樽など）
+   続けて毎回 `python3 voice/check.py --llm nemetron-bolt` を `--only` なしで実行し、VOICEVOX の全行を調べる。
+   辞書と合成の両方が「空のコマンド」を「ソラ」と読む場合もある。読みの違いと判定不能の候補を台本の文脈と照らし、誤検出は除く。
 2. 直すときは、1 か所だけなら `direction.tsv` の `yomi` 列（`build_direction.py` で作る回は、そちらに書く）、その回で何度も出るなら `dict.tsv`、シリーズ共通なら `voice/dict_common.tsv`。
    直したら `voice/synth.py --only 行番号` で合成し直し、もう一度 `--kana` で「※合成し直し」が出ないことを確かめる。
+   読みを直した行は `python3 voice/check.py --llm nemetron-bolt --only 行番号` でも再確認する。
 3. `python3 voice/check.py` で文字起こしと比べる（音声入力で常駐している Haas に送る）。ずれの大きい行のうち、
    `--kana` の読みが正しいのに書き取りがずれている行は、聞き取りにくい言い方の候補として制作者に伝える。
 4. 何行見て、何を直したか（直さなかったが迷ったものも）を、その回の `notes.md` に「## 読みの確認」の見出しで書く。
+   `--llm` のモデル名、確認行数、読みの違いと判定不能の件数も記録する。実行できなかった場合は理由と未確認の範囲を書く。
    この見出しがないと、`video/render.py` で公開用の動画を作るときに注意が出る。
-5. `python3 video/translate_srt.py` で英語字幕を作る（手元の Hy-MT3-7B、92 行で 30 秒ほど）。訳はその回の `subtitles_en.tsv` に入るので、
+5. `python3 video/translate_srt.py` で英語字幕を作る（ブラウザ翻訳と共用の PLaMo 3 Translate 0.8B）。訳はその回の `subtitles_en.tsv` に入るので、
    続けて `python3 video/review_en.py` で、agy の gemini-4-hydrogen-medium に見直させる（1〜2 分）。全行は読まずに、挙がった行だけを日本語と見比べ、
    採る直しを `subtitles_en.tsv` に書いて、`translate_srt.py --srt` で SRT を作り直す（Opus に全行を読ませるのはもったいない、制作者 2026-12-06）。
    ep10 では、意味の間違い 7 行のうち 6 行を拾い、外れは 12 行中 1 行だった。見逃しやすいのは「水が止まらない」のような言い回しの取り違え。
-   Hy-MT3 は、話し手と動作の主語を取り違えやすい（AI がやったことを「I」、モデルがやる問題を「I'll fix」にする）。日本語が変わっていない行は訳し直さないので、直した訳は残る。
+   `TRANSLATE_MODEL=Hy-MT3-7B` で別の訳も試せる。Hy-MT3 は、話し手と動作の主語を取り違えやすい（AI がやったことを「I」、モデルがやる問題を「I'll fix」にする）。日本語が変わっていない行は訳し直さないので、直した訳は残る。
    シリーズ共通の用語（キャラの名前など）は `video/glossary_en.tsv`、その回だけのものはその回の `glossary_en.tsv` に書く。
 6. `python3 video/publish_check.py` で、動画・音量・字幕・英語字幕・概要欄（「これまでの回」の URL）・サムネイル・読みの確認・合成し直しがそろっているかを確かめる。NG が残っていたら公開しない。
 7. 最後に、制作者が画面を見ずに音だけで通して聞く。エージェントはここまで済んだことを伝えて、頼む。
 
-手元の LLM（gemma-4-12B など）に読みを確かめさせる案は、測ったうえで見送った（2026-11-30、`voice/kana_bench/notes.md`）。
+手元の LLM（gemma-4-12B など）だけで読みを確かめる案は、測ったうえで見送った（2026-11-30、`voice/kana_bench/notes.md`）。
 英字の読み違いはよく見つけるが、いちばん大事な漢字の読み違い（訳、行、一枚上、面の皮など）を見逃す。読みの確認は Claude か Gemini がやる。
 
 ## 動画の音量
@@ -153,9 +157,9 @@ YouTube は大きい動画を下げるが、小さい動画は上げない。第
 
 ## 見た目の確認（必須ではない）
 
-`python3 video/look_check.py` で、キャラに隠れて読めないスライドの文字を手元の gemma-4-12B に探させられる（約 8 分。ほかの LLM は下ろしてよい、制作者の了承済み）。
+`python3 video/look_check.py` で、キャラに隠れて読めないスライドの文字を手元の Qwen3.5-4B に探させられる（第10弾の 92 コマで約 3 分、静止画の生成を除く）。常駐モデルは降ろさない。
 多少隠れても声で説明しているので問題ない、というのが制作者の考え（2026-12-06）。公開の条件にはしない。
-グラフの項目名や表のように、隠れると意味が分からなくなる画面が多い回に使う。出た怪しいコマは取り違えも混ざるので、画像を見て確かめる。
+グラフの項目名や表のように、隠れると意味が分からなくなる画面が多い回に使う。結果は `out/video/look.tsv` に記録する。
 測った記録は `video/look_bench/notes.md`。
 
 ## YouTube Studio への入力（Claude in Chrome）

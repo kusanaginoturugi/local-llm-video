@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""字幕を手元の Hy-MT3-7B で英語に訳し、YouTube 用の英語字幕（SRT）を作る。
+"""字幕を手元の PLaMo 3 Translate 0.8B で英語に訳し、YouTube 用の英語字幕（SRT）を作る。
 
   python3 video/translate_srt.py           # いちばん新しい回
   EPISODE=ep11 python3 video/translate_srt.py
@@ -10,8 +10,8 @@
    日本語が変わっていない行は訳し直さないので、手で直した訳は残る。
 2. subtitles_en.tsv から out/video/subtitles.en.srt を作る（時刻は日本語の字幕と同じ）。
 
-ep10 で PLaMo 3 Translate 0.8B と比べ、意味の間違いが 15 行から 9 行に減ったので Hy-MT3-7B にした
-（video/translate_bench/notes.md）。TRANSLATE_MODEL=plamo-3-translate-0.8b で PLaMo にも戻せる。
+ブラウザ翻訳と同じ常駐モデルを使う。TRANSLATE_MODEL=Hy-MT3-7B で Hy-MT3 に切り替えられる。
+第10弾の比較結果は video/translate_bench/notes.md を参照。
 訳したあとは video/review_en.py で怪しい行を挙げさせ、エージェントがその行だけ確かめて subtitles_en.tsv を直す。
 用語集はシリーズ共通の video/glossary_en.tsv と、その回の glossary_en.tsv（あれば）。
 
@@ -29,7 +29,7 @@ sys.path.insert(0, os.path.dirname(HERE))
 import episode  # noqa: E402
 
 LLM = os.environ.get("LLM_URL", "http://127.0.0.1:8080")
-MODEL = os.environ.get("TRANSLATE_MODEL", "Hy-MT3-7B")
+MODEL = os.environ.get("TRANSLATE_MODEL", "plamo-3-translate-0.8b")
 TIMELINE = os.path.join(episode.VOICE_OUT, "timeline.tsv")
 TSV = episode.path("subtitles_en.tsv")
 SRT = os.path.join(episode.VIDEO_OUT, "subtitles.en.srt")

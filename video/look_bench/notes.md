@@ -3,6 +3,49 @@
 `python3 video/render.py --stills` で全行の 1 コマを `out/video/stills/` に書き出し、`look.py` で手元の LLM に
 「キャラに隠れて読めないスライドの文字があるか」を聞く。
 
+## 保存した回答を再採点する
+
+リポジトリ直下で実行する。画像や GPU は不要。各 TSV は行番号、左右の判定と聞き直しを合わせた処理時間（秒）、最終回答の JSON 文字列の順。聞き直しで覆った判定は `false` に直してあり、理由は回答の後ろに残る。
+
+```sh
+cd video/look_bench
+python3 score.py qwen3.5-4b-q4km.crop-verify.tsv
+python3 score.py gemma-4-12b-q4kxl.ep10-rerun.crop-verify.tsv
+awk -F, 'FNR==1 || $2+0<m {m=$2+0} ENDFILE {print FILENAME, m, "MiB"}' *.vram.csv  # gawk
+```
+
+採点は 001〜092 が各 1 件あることを確認し、左下か右下の一方でも隠れありなら、そのコマを 1 件と数える。正解は下の 19 件。隠れた文字列や左右の位置が正しいかは採点しない。単位はコマで、同じスライドが続いていてもまとめない。
+
+## 同じ条件で測る
+
+リポジトリ直下で実行する。第10弾の `out/voice/`（音声とタイムライン）と Live2D 素材はローカルに用意する。
+静止画がすでにある場合は先に `sha256sum -c --quiet video/look_bench/ep10-stills.sha256` で照合し、一致すれば再生成を省く。
+`--stills` は出力先の PNG を消して作り直す。生成結果が違う場合は、今回の記録と区別して比較対象のモデルも同じ画像で測り直す。
+
+```sh
+EPISODE=ep10 python3 video/render.py --stills
+```
+
+常駐側の `127.0.0.1:8080` に PLaMo を載せておく。ブラウザで 1 回訳せばよい。専用サーバーの起動前に、常駐側で測定対象のモデルが未ロードであることを確認する。
+下は Bash で実行する。モデルは初回だけ取得する。各実行の第 3 引数には未作成の出力先を指定する。
+
+```bash
+q=$(hf download unsloth/Qwen3.5-4B-GGUF --revision e87f176479d0855a907a41277aca2f8ee7a09523 \
+    Qwen3.5-4B-Q4_K_M.gguf mmproj-F16.gguf | sed -n 's/^path=//p')
+g=$(hf download dahara1/gemma-4-12B-it-qat-UD-japanese-imatrix --revision ea590005b7e144273c14e6d5f71b9e4e790ea155 \
+    gemma-4-12B-it-qat-ja-UD-Q4_K_XL.gguf mmproj-gemma-4-12b-it-qat-BF16.gguf | sed -n 's/^path=//p')
+video/look_bench/run_ep10.sh "$q/Qwen3.5-4B-Q4_K_M.gguf" "$q/mmproj-F16.gguf" /tmp/ep10-qwen4 -ngl all
+video/look_bench/run_ep10.sh "$g/gemma-4-12B-it-qat-ja-UD-Q4_K_XL.gguf" \
+    "$g/mmproj-gemma-4-12b-it-qat-BF16.gguf" /tmp/ep10-gemma12 --fit on --fit-target 640 -fa on -ctk q8_0 -ctv q8_0
+```
+
+新しいモデルでは本体と対応する画像用 GGUF、出力先、GPU 関連のオプションを差し替える。
+[run_ep10.sh](run_ep10.sh) は画像のハッシュを起動前と採点前に検証する。左右各 800×600 を `look.py` の同じ質問で調べ、隠れありのときだけ聞き直す。A（キャラによる隠れ）だけを採る。温度 0、上限 800 トークン。
+開始 4 秒後に PLaMo へ「画像を確認しています。」を送り、応答を保存する。画像モデルは終了時に停止する。
+
+出力先の `settings.txt` に起動引数・版・ハッシュ、`server.log` に起動と推論のログ、`translation.txt` に訳、`results.tsv` に回答、`score.txt` に採点結果が残る。
+`vram.csv` は使用量と空き容量（MiB）の順。比較記録にはモデル名・量子化・日付を添え、回答と VRAM ログは別名で保存する。
+
 ## 正解（ep10、Claude Code が 92 コマを見て付けた）
 
 キャラがスライドの文字を隠している行（6 画面・19 コマ）：
@@ -51,8 +94,28 @@
 - 3 モデルの中では gemma-4-12B（切り抜いて聞き直す）だけが見逃しなし。E4B と Qwen3-VL-8B は VRAM の空きが要るので、
   ほかのモデルを下ろしてから測った（llama-server の POST /models/unload）。
 
+## PLaMo と同居させた比較（2026-12-25）
+
+作業ツリーの HEAD は `6d69906`、llama-server は build 13368（`7b923e60af`）。両モデルで「画像を確認しています。」に「I'm reviewing the images.」と返った。
+[Qwen の VRAM ログ](qwen3.5-4b-q4km.vram.csv)・[Gemma の VRAM ログ](gemma-4-12b-q4kxl.ep10-rerun.vram.csv)・[入力の SHA-256](ep10-stills.sha256)
+
+第10弾の音声とタイムラインから `EPISODE=ep10 python3 video/render.py --stills` で 92 コマを再生成。
+両モデルに同じ PNG（SHA-256 で照合）を使い、`CROP=1 VERIFY=1` で測った。正解は従来の `score.py` を使用。
+RTX 3060 12 GiB で PLaMo 3 Translate 0.8B を常駐させ、画像モデルを 1 つずつ専用の `/usr/bin/llama-server` で実行した。
+両方ともコンテキスト 4096、並列数 1、思考オフ。12B は KV キャッシュを q8_0 にして自動で GPU に収まるよう調整した。
+空き VRAM は PC 全体を 0.5 秒ごとに測った最小値。時間はモデル起動を除く。
+
+| モデル・測定結果 | 検出 | 見逃し | 誤検出 | 1 コマ平均 | 最小空き VRAM |
+|---|---:|---:|---:|---:|---:|
+| [Qwen3.5-4B Q4_K_M、mmproj F16](qwen3.5-4b-q4km.crop-verify.tsv) | 14/19 | 5 | 9/73 | 2.0 秒 | 3,856 MiB |
+| [Gemma 4 12B UD-Q4_K_XL、mmproj BF16](gemma-4-12b-q4kxl.ep10-rerun.crop-verify.tsv) | 19/19 | 0 | 15/73 | 4.1 秒 | 514 MiB |
+
+- Qwen が見逃した 22・40・42・45・46 は、いずれも最初の左右の質問で両方とも隠れなしと答えた。聞き直しには進んでいない。
+- 12B はこの回で見逃しゼロだが、正常な 15 コマでも警告した。全自動で公開を止めると、この回ではどちらのモデルも誤検出で止まる。
+- 両方とも画像判定中に常駐側の PLaMo で日英翻訳ができた。12B でも今回の条件なら PLaMo を下ろさずに済む。
+
 ## 残り
 
-- 画像を読めるほかのモデルでも測る（gemma-4-E4B など。いつも GPU に載せているので、速ければ publish_check に入れやすい）
+- 新しいモデルを試すときは、今回の既定 Qwen3.5-4B と、見逃しのなかった Gemma 4 12B の両方と比べる。
 - ほかの回（ep07〜09、sp02）でも、同じやり方で見逃しがないか確かめる
 - 隠れの検出は、スライドだけの絵とキャラの絵の重なりを座標で測るやり方もある。LLM と比べる

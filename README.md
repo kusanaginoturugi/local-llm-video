@@ -30,7 +30,7 @@ flowchart TD
   end
 
   subgraph S4["英語字幕"]
-    mt["英訳<br>Hy-MT3-7B"]:::local
+    mt["英訳<br>PLaMo 3 Translate 0.8B"]:::local
     review["怪しい行を挙げる<br>Gemini 4 Hydrogen（agy）"]:::cloud
     fix["挙がった行だけ確かめて直す"]:::agent
   end
@@ -72,7 +72,7 @@ flowchart TD
 | 声 | VOICEVOX ENGINE（四国めたん・ずんだもん・春日部つむぎ） |
 | キャラクターの動き | Live2D（live2d-py、坂本アヒル式のモデル） |
 | 読みの確認 | エージェント（Claude か Gemini）が、合成した読み（カナ）を字で見る。文字起こし（whisper-server 互換）との比較も使う |
-| 英語字幕の翻訳 | 手元の Hy-MT3-7B（llama-server） |
+| 英語字幕の翻訳 | 手元の PLaMo 3 Translate 0.8B（llama-server） |
 | 英語字幕の見直し | Gemini 4 Hydrogen（agy）が怪しい行を挙げ、エージェントがその行だけ確かめる |
 | 隠れた文字探し（任意） | 手元の gemma-4-12B |
 | 動画・音量 | ffmpeg（声を −14 LUFS にそろえてから BGM を重ねる） |
@@ -120,8 +120,8 @@ YouTube の解説動画シリーズ「ローカル LLM で遊ぼう」を作っ�
 | `video/termrec.py` | コマンドを仮想の端末で動かして出力と時刻を記録し、あとで動画にする（pyte が必要） |
 | `video/live2d_frames.py` | 第7弾から：Live2D のめたんとずんだもんを台本の時間どおりに動かし、`render.py` に 1 コマずつ渡す |
 | `video/render.py` | 動画 `video.mp4`、概要欄 `description.txt`、字幕 `subtitles.srt` を作る（字幕だけなら `--srt`） |
-| `video/look_check.py` | 全行の 1 コマを書き出し、キャラに隠れて読めないスライドの文字を手元の gemma-4-12B に探させる（必須ではない） |
-| `video/translate_srt.py` | 字幕を手元の Hy-MT3-7B で英語に訳し、`subtitles_en.tsv` と英語字幕 `subtitles.en.srt` を作る |
+| `video/look_check.py` | 全行の 1 コマを書き出し、キャラに隠れて読めないスライドの文字を手元の Qwen3.5-4B に探させる（必須ではない） |
+| `video/translate_srt.py` | 字幕を手元の PLaMo 3 Translate 0.8B で英語に訳し、`subtitles_en.tsv` と英語字幕 `subtitles.en.srt` を作る |
 | `video/review_en.py` | 英訳を agy の gemini-4-hydrogen-medium に見直させ、意味の変わっている行と直した訳を一覧にする |
 | `video/publish_check.py` | 公開前に、動画・音量・字幕・概要欄・サムネイル・読みの確認・合成し直しを、まとめて確かめる |
 | `video/make_thumbnail.py` | サムネイル `thumbnail.png`（1280x720）を作る |
@@ -129,6 +129,13 @@ YouTube の解説動画シリーズ「ローカル LLM で遊ぼう」を作っ�
 | `assets/fetch_bgm.sh` | BGM（魔王魂）を取ってくる |
 | `assets/live2d/` | 公式ショップの Live2D モデル（坂本アヒル式）。リポジトリには入れない |
 | `assets/bg/rgb_desk.jpg` | 背景写真（CC0） |
+
+### 文字の隠れを調べる（任意）
+
+初回に `hf download unsloth/Qwen3.5-4B-GGUF Qwen3.5-4B-Q4_K_M.gguf mmproj-F16.gguf` で本体と画像用ファイルを取得する。
+`python3 video/look_check.py` は専用の `/usr/bin/llama-server` を起動し、全コマを調べてから停止する。常駐の翻訳モデルはそのまま使える。
+起動直前に `nvidia-smi` で空き VRAM を表示する。4,500 MiB 未満ならモデルを読み込む前に終了し、取得できない環境では警告して続行する。
+既存のサーバーを使うときは `LLM_URL` にベース URL を、別のモデルを使うときは `LOOK_MODEL` にそのサーバーのモデル名を指定する。
 
 ## 必要なもの
 
@@ -196,7 +203,13 @@ VOICEVOX 本体のユーザー辞書は変更しません。英字の語は単�
 
 耳が VOICEVOX の読み方に慣れると、聞き間違えやすい読みに気づきにくくなります。公開の前に `voice/check.py` で 2 通りに確かめます（手順は `CLAUDE.md` の「合成したあと、公開する前に」）。
 
-- `python3 voice/check.py --kana`：合成した読み（カナ）を全行出します。「5分の1」を「ゴフンノイチ」と読むような、同じ字の読み違いはここでしか見つかりません。辞書や読みを直したのにまだ合成し直していない行には「※合成し直し」と付きます。
+- `python3 voice/check.py --kana`：合成した読み（カナ）を全行出します。「5分の1」を「ゴフンノイチ」と読むような、同じ字の読み違いもカナなら見つけられます。辞書や読みを直したのにまだ合成し直していない行には「※合成し直し」と付きます。
+- `EPISODE=ep15 python3 voice/check.py --llm nemetron-bolt --only 75,76,91`：読み違いの候補を探す補助用です。`--only` を省くと全行のうち VOICEVOX の台詞が対象になります。
+  Mecari で台本を語に分け、漢字・数字・英字などを含む語を一つずつ、台本の文脈からどういう意味でどう読むか LLM に聞きます。
+  合成時のカナと辞書の読みは伏せます。たとえば「空のコマンド」を「ソラノコマンド」と読んだとき、LLM が「カラ」と答えれば行番号と両方の読みが出ます。
+  予測自体も間違えるので、結果は確認候補です。判定不能の語も表示し、辞書や音声は書き換えません。
+  Mecari と隣の `llamacpp-settings/bin/llm-batch.sh` を使います（場所は `LLM_BATCH_LIB` で変更可）。1 回の確認で専用サーバーを 1 回起動し、終了時に停止します。
+  既存サーバーを使う場合は `LLM_URL=http://127.0.0.1:8080` のように指定します。
 - 手元の LLM に読みを確かめさせる実験（`voice/kana_bench.py`、記録は `voice/kana_bench/notes.md`）。別の辞書の読みと突き合わせる `voice/reading_diff.py` は Sudachi を使います：`python3 -m venv .venv-sudachi && .venv-sudachi/bin/pip install sudachipy sudachidict_core`
 - Mecari（Google の読みとアクセントの予測、Apache 2.0）：第15弾から、`voice/synth.py` はアクセント（句の区切りと、どこで下がるか）を Mecari のものにして合成します（読みは VOICEVOX のまま。ないときは VOICEVOX のアクセントのまま作ります）。
   読みの突き合わせにも使えます（`voice/mecari.py`、`python3 voice/reading_diff.py --mecari "文"`）。
