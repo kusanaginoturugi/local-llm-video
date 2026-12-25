@@ -68,7 +68,8 @@ COLOR = {"めたん": (234, 96, 160), "ずんだもん": (110, 190, 70),
          # 第12弾の音声認識 6 台（Irodori-TTS の声）
          "Haas": (235, 120, 70), "Kanaria": (205, 170, 95), "Nano": (80, 200, 225),
          "Whisper": (225, 85, 120), "Parakeet": (190, 220, 80), "Qwen": (175, 135, 215),
-         "伊達": (200, 160, 110)}  # 第14弾の吹替翻訳家
+         "伊達": (200, 160, 110),  # 第14弾の吹替翻訳家
+         "Luna": (150, 140, 230)}  # 第15弾。声はひまりなので、色もひまりと同じ
 SLUG = {"めたん": "metan", "ずんだもん": "zundamon"}
 # Live2D で動かすキャラ（第7弾と番外編から）。つむぎも坂本アヒル式の Live2D にした
 L2D_SLUG = {**SLUG, "つむぎ": "tsumugi"}
@@ -77,7 +78,7 @@ VOICE_SLUG = {**SLUG, "パソコンのめたん": "pc_metan", "パソコンの�
               "ひまり": "himari", "つむぎ": "tsumugi", "お囃子": "ohayashi",
               "ミオ": "mio", "ユカ": "yuka", "ケンジ": "kenji", "オレ": "ore",
               **{k: "asr_" + k.lower() for k in ("Haas", "Kanaria", "Nano", "Whisper", "Parakeet", "Qwen")},
-              "伊達": "date"}
+              "伊達": "date", "Luna": "luna"}
 FADE = 0.4  # 章の変わり目で、見出しの前後をフェードでつなぐ秒数
 ANNOTATE_ONCE = True  # False にすると、用語が出るたびに毎回読みを添える
 BGM = os.path.join(ROOT, "assets", "bgm", "maou_loop_bgm_acoustic51.mp3")  # 魔王魂「アコースティック51」ループ版

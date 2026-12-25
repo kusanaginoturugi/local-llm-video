@@ -75,6 +75,8 @@ SPEAKERS = {
     "Qwen": {"slug": "asr_qwen", "id": None, "speedScale": 1.0, "pan": 0.0, "irodori": "qwen"},
     # 第14弾の吹替翻訳家（voice/asr_bench/characters.md の 7）
     "伊達": {"slug": "date", "id": None, "speedScale": 1.0, "pan": 0.0, "irodori": "date"},
+    # 第15弾の GPT-6 Luna（必修の単位があぶない学生）。声は冥鳴ひまり（2026-12-24 の試聴で決定）。中央から鳴らす
+    "Luna": {"slug": "luna", "id": 14, "speedScale": 1.0, "pan": 0.0},
 }
 # Irodori の声は VOICEVOX より 8 dB ほど大きい（ep12 で Irodori −16 LUFS 前後、VOICEVOX −24 前後）ので、行ごとにここへそろえる
 IRODORI_LUFS = -24.0
